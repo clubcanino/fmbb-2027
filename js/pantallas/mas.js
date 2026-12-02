@@ -1,5 +1,5 @@
 import { t, IDIOMAS, idiomaActual, cargarIdioma, guardarIdioma, aplicarTraducciones } from "../i18n.js";
-import { el } from "../ui.js";
+import { el, montar } from "../ui.js";
 
 const ICONO = { secretaria: "📋", oficina: "🪪", veterinario: "🩺", aparcamiento: "🅿️", paseo: "🐾", aseos: "🚻", restauracion: "🍽️", feria: "🎪", encuentro: "📍", canicross: "🏃" };
 
@@ -8,7 +8,7 @@ export function pantallaMas(raiz, ctx) {
   const tipos = [...new Set(datos.puntos.map((p) => p.tipo))];
   const tipo = tipos.includes(ctx.params[0]) ? ctx.params[0] : null;
   const puntos = tipo ? datos.puntos.filter((p) => p.tipo === tipo) : datos.puntos;
-  raiz.append(
+  montar(raiz, 
     el("h2", {}, t("mas.titulo")),
     el("h3", {}, t("mas.plano")),
     el("div", { class: "chips" },

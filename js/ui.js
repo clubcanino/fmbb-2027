@@ -1,5 +1,16 @@
 import { t } from "./i18n.js";
 
+/** Aplana listas de hijos y quita null, undefined y false (DOM.append los pintaría como texto). */
+export function hijosLimpios(hijos) {
+  return hijos.flat(Infinity).filter((h) => h != null && h !== false);
+}
+
+/** Añade hijos a un nodo sin que los null se conviertan en texto. */
+export function montar(raiz, ...hijos) {
+  raiz.append(...hijosLimpios(hijos).map((h) => (h instanceof Node ? h : document.createTextNode(String(h)))));
+  return raiz;
+}
+
 /** Crea un elemento: el("div", {class: "x", onclick: fn}, hijos...). */
 export function el(tag, atributos = {}, ...hijos) {
   const nodo = document.createElement(tag);
@@ -11,11 +22,7 @@ export function el(tag, atributos = {}, ...hijos) {
     else if (k === "style" && typeof v === "object") Object.assign(nodo.style, v);
     else nodo.setAttribute(k, v === true ? "" : v);
   }
-  for (const h of hijos.flat()) {
-    if (h == null || h === false) continue;
-    nodo.append(h instanceof Node ? h : document.createTextNode(String(h)));
-  }
-  return nodo;
+  return montar(nodo, ...hijos);
 }
 
 /** Bandera emoji a partir del código ISO-2. */

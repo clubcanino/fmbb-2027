@@ -36,3 +36,11 @@ test("sin calificaciones devuelve una lista vacía", () => {
   d.calificaciones = [];
   assert.deepEqual(clasificar("igp", null, d), []);
 });
+
+test("varias calificaciones del mismo binomio (varias fases) se suman en una sola fila", () => {
+  const d = datos();
+  d.salidas.push({ id: "s1b", disciplinaId: "igp", binomioId: "b1", estado: "terminado" });
+  d.calificaciones.push({ salidaId: "s1b", total: 20, detalle: {} });
+  const c = clasificar("igp", null, d);
+  assert.deepEqual(c.map((x) => [x.puesto, x.binomio.id, x.total]), [[1, "b1", 300], [2, "b2", 295], [3, "b3", 280]]);
+});

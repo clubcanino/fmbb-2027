@@ -1,5 +1,5 @@
 import { t } from "../i18n.js";
-import { el, bandera, nombrePais, fichaBinomio, titulo, etiquetaEstado } from "../ui.js";
+import { el, bandera, nombrePais, fichaBinomio, titulo, etiquetaEstado, montar } from "../ui.js";
 
 function listaPaises(datos) {
   const cuenta = new Map();
@@ -13,7 +13,7 @@ function fichaCompleta(b, datos, raiz) {
   const salidas = datos.salidas.filter((s) => s.binomioId === b.id).sort((x, y) => (x.dia + x.horaPrevista).localeCompare(y.dia + y.horaPrevista));
   const calif = new Map(datos.calificaciones.map((c) => [c.salidaId, c]));
   const dato = (clave, valor) => el("div", { class: "fila" }, el("span", { class: "secundario-texto", style: { minWidth: "7rem" } }, t(clave)), el("span", { style: { fontWeight: 600 } }, valor));
-  raiz.append(
+  montar(raiz, 
     titulo(t("equipos.ficha"), `#/equipos/pais/${b.pais}`),
     el("div", { class: "tarjeta" },
       el("div", { style: { display: "flex", gap: "1rem", alignItems: "center" } },
@@ -40,17 +40,17 @@ export function pantallaEquipos(raiz, ctx) {
   if (params[0] === "pais" && params[1]) {
     const pais = params[1].toUpperCase();
     const bs = datos.binomios.filter((b) => b.pais === pais);
-    raiz.append(titulo(`${bandera(pais)} ${nombrePais(pais)}`, "#/equipos"));
+    montar(raiz, titulo(`${bandera(pais)} ${nombrePais(pais)}`, "#/equipos"));
     for (const d of datos.disciplinas) {
       const lista = bs.filter((b) => b.disciplinaId === d.id).sort((a, b) => a.dorsal - b.dorsal);
       if (!lista.length) continue;
-      raiz.append(el("h3", {}, d.nombre), el("div", { class: "tarjeta" }, lista.map((b) => el("a", { class: "fila", href: `#/equipos/${b.id}`, style: { textDecoration: "none", color: "inherit" } }, el("div", { style: { flex: 1 } }, fichaBinomio(b, { categoria: true })), "›"))));
+      montar(raiz, el("h3", {}, d.nombre), el("div", { class: "tarjeta" }, lista.map((b) => el("a", { class: "fila", href: `#/equipos/${b.id}`, style: { textDecoration: "none", color: "inherit" } }, el("div", { style: { flex: 1 } }, fichaBinomio(b, { categoria: true })), "›"))));
     }
     return;
   }
   const b = params[0] && datos.binomios.find((x) => x.id === params[0]);
   if (b) return fichaCompleta(b, datos, raiz);
-  raiz.append(
+  montar(raiz, 
     el("h2", {}, t("equipos.titulo")),
     el("div", { class: "secundario-texto" }, t("equipos.porPais")),
     el("div", { class: "tarjeta" }, listaPaises(datos).map((p) => el("a", { class: "fila", href: `#/equipos/pais/${p.pais}`, style: { textDecoration: "none", color: "inherit" } },

@@ -1,5 +1,5 @@
 import { t, idiomaActual } from "../i18n.js";
-import { el, titulo, formatoDia } from "../ui.js";
+import { el, titulo, formatoDia, montar } from "../ui.js";
 
 function dias(datos) {
   const lista = new Set(datos.salidas.map((s) => s.dia).concat(datos.actividades.map((a) => a.dia)));
@@ -33,7 +33,7 @@ export function pantallaHorarios(raiz, ctx) {
   const disciplinas = new Map(datos.disciplinas.map((d) => [d.id, d]));
   const enlace = (d, disc) => `#/horarios/${d}${disc ? "/" + disc : ""}`;
 
-  raiz.append(
+  montar(raiz, 
     el("h2", {}, t("horarios.titulo")),
     el("div", { class: "chips" }, listaDias.map((d) => el("a", { class: `chip${d === dia ? " activo" : ""}`, href: enlace(d, disciplinaId) }, formatoDia(d, idioma)))),
     el("div", { class: "chips" },

@@ -1,5 +1,5 @@
 import { t, idiomaActual } from "../i18n.js";
-import { el, fichaBinomio, etiquetaEstado, titulo, horaCorta } from "../ui.js";
+import { el, fichaBinomio, etiquetaEstado, titulo, horaCorta, montar } from "../ui.js";
 import { estadoCampo, ordenDelDia, horaRealEstimada } from "../estado.js";
 
 function textoRetraso(e) {
@@ -72,10 +72,10 @@ export function pantallaAhora(raiz, ctx) {
   const campoId = ctx.params[0];
   const campo = datos.campos.find((c) => c.id === campoId);
   if (campo) {
-    raiz.append(plano(datos, estados, campo.id), ordenSalida(campo, estados.get(campo.id), datos));
+    montar(raiz, plano(datos, estados, campo.id), ordenSalida(campo, estados.get(campo.id), datos));
     return;
   }
-  raiz.append(
+  montar(raiz, 
     el("h2", {}, t("ahora.titulo")),
     plano(datos, estados, null),
     ...datos.campos.map((c) => tarjetaCampo(c, estados.get(c.id), datos)),

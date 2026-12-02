@@ -1,5 +1,5 @@
 import { t } from "../i18n.js";
-import { el, bandera } from "../ui.js";
+import { el, bandera, montar } from "../ui.js";
 import { clasificar } from "../clasificacion.js";
 
 export function pantallaResultados(raiz, ctx) {
@@ -8,7 +8,7 @@ export function pantallaResultados(raiz, ctx) {
   const categoria = disc.categorias.includes(params[1]) ? params[1] : null;
   const enlace = (d, c) => `#/resultados/${d}${c ? "/" + encodeURIComponent(c) : ""}`;
   const filas = clasificar(disc.id, categoria, datos);
-  raiz.append(
+  montar(raiz, 
     el("h2", {}, t("resultados.titulo")),
     el("div", { class: "chips" }, datos.disciplinas.map((d) => el("a", { class: `chip${d.id === disc.id ? " activo" : ""}`, href: enlace(d.id, null) }, d.nombre))),
     disc.categorias.length > 1 ? el("div", { class: "chips" },

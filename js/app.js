@@ -9,9 +9,19 @@ import { pantallaMas } from "./pantallas/mas.js";
 
 const DATOS_URL = "datos/ejemplo/nacionales-2027.json";
 
+function avisoRed() {
+  const aviso = document.getElementById("aviso-red");
+  const pintar = () => { aviso.hidden = navigator.onLine; aviso.textContent = t("comun.sinConexion"); };
+  window.addEventListener("online", pintar);
+  window.addEventListener("offline", pintar);
+  pintar();
+}
+
 async function arrancar() {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Sin service worker:", e.message));
   await cargarIdioma(detectarIdioma(navigator.language, idiomaGuardado()));
   aplicarTraducciones(document);
+  avisoRed();
   const datos = await cargarDatos(DATOS_URL);
   const errores = validarDatos(datos);
   if (errores.length) console.warn("Datos con errores:", errores);
