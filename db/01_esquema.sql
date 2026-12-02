@@ -154,9 +154,11 @@ create table if not exists accion (
   antes jsonb,
   autor uuid not null,
   hora_movil timestamptz,
-  creada_en timestamptz not null default now(),
+  creada_en timestamptz not null default clock_timestamp(),
   deshecha boolean not null default false
 );
+-- clock_timestamp(): dentro de una misma transacción (pruebas, lotes) cada acción lleva su instante real y el orden de «deshacer» es el correcto
+alter table accion alter column creada_en set default clock_timestamp();
 create index if not exists accion_autor_disciplina on accion (autor, campeonato_id, disciplina_id, creada_en desc);
 
 -- Correcciones propuestas por los jefes de equipo (fotos, nombres); las aprueba el administrador.

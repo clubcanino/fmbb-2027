@@ -43,7 +43,7 @@ returns binomio_correccion language plpgsql security definer set search_path = p
 declare p perfil; b binomio; r binomio_correccion; permitidos text[] := array['guia','perro','variedad','foto_url'];
 begin
   p := mi_perfil();
-  if p is null or p.rol not in ('jefe_equipo','admin') then raise exception 'Sin permiso' using errcode = '42501'; end if;
+  if p.id is null or p.rol not in ('jefe_equipo','admin') then raise exception 'Sin permiso' using errcode = '42501'; end if;
   select * into b from binomio where id = p_binomio;
   if b is null then raise exception 'Binomio inexistente'; end if;
   if p.rol = 'jefe_equipo' and b.pais <> p.pais then raise exception 'Solo puedes corregir binomios de tu país (%)', p.pais using errcode = '42501'; end if;
@@ -240,4 +240,5 @@ grant execute on function admin_resuelve_correccion(uuid, boolean) to authentica
 revoke all on function mi_perfil() from public, anon;
 grant execute on function mi_perfil() to authenticated;
 grant execute on function es_admin() to anon, authenticated;
+grant execute on function tiene_perfil() to authenticated;
 grant execute on function puede_operar(text) to authenticated;

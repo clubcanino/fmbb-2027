@@ -46,9 +46,12 @@ begin
 
   -- 1. Jefe de equipo de FR: no puede tocar ES, ni directamente ni por función
   perform set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated"}', true);
-  update binomio set guia = 'HACKEADO' where id = b_es;
-  get diagnostics n = row_count;
-  if n <> 0 then raise exception 'RLS permitió un update directo al jefe de equipo'; end if;
+  -- Un update directo debe fallar por privilegios o, como mucho, no tocar ninguna fila (RLS)
+  begin
+    update binomio set guia = 'HACKEADO' where id = b_es;
+    get diagnostics n = row_count;
+    if n <> 0 then raise exception 'RLS permitió un update directo al jefe de equipo'; end if;
+  exception when insufficient_privilege then null; end;
   fallo := false;
   begin
     perform jefe_corrige_binomio(b_es, '{"guia":"Otro"}'::jsonb);
@@ -64,7 +67,7 @@ begin
 
   -- 4. Usuario sin perfil: no puede nada
   perform set_config('request.jwt.claims', '{"sub":"33333333-3333-3333-3333-333333333333","role":"authenticated"}', true);
-  if mi_perfil() is not null then raise exception 'mi_perfil devolvió algo para un usuario sin perfil'; end if;
+  if tiene_perfil() or (mi_perfil()).id is not null then raise exception 'mi_perfil devolvió algo para un usuario sin perfil'; end if;
   fallo := false;
   begin
     perform aplicar_accion(jsonb_build_object('id', gen_random_uuid(), 'campeonatoId', 'nacionales-2027', 'disciplinaId', 'igp', 'salidaId', s1, 'tipo', 'entra'));
@@ -77,7 +80,8 @@ begin
   if (select estado from salida where id = s1) <> 'enPista' then raise exception 'entra no puso la salida en pista'; end if;
   r := aplicar_accion(jsonb_build_object('id', 'aaaaaaaa-0000-0000-0000-000000000001', 'campeonatoId', 'nacionales-2027', 'disciplinaId', 'igp', 'salidaId', s1, 'tipo', 'entra'));
   if coalesce((r->>'repetida')::boolean, false) is not true then raise exception 'la acción repetida no se detectó: %', r; end if;
-  if (select count(*) from accion where id = 'aaaaaaaa-0000-0000-0000-000000000001') <> 1 then raise exception 'la acción repetida se registró dos veces'; end if;
+  select count(*) into n from accion where id = 'aaaaaaaa-0000-0000-0000-000000000001';
+  if n <> 1 then raise exception 'la acción repetida: % filas visibles (respuesta %; perfil %)', n, r, (select rol from perfil where user_id = auth.uid()); end if;
   r := aplicar_accion(jsonb_build_object('id', 'aaaaaaaa-0000-0000-0000-000000000002', 'campeonatoId', 'nacionales-2027', 'disciplinaId', 'igp', 'salidaId', s1, 'tipo', 'termina'));
   if (select estado from salida where id = s1) <> 'terminado' then raise exception 'termina no cerró la salida'; end if;
   if (select estado from salida where binomio_id = b_fr) <> 'enPista' then raise exception 'al terminar, el siguiente no pasó a pista'; end if;
