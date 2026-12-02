@@ -3,6 +3,15 @@ export const ZOOM_MIN = 1, ZOOM_MAX = 4;
 
 export function limitarZoom(z) { return Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z)); }
 
+// En pantallas estrechas (móvil) el plano entero queda pequeño: se arranca ampliado ×1,8 centrado en la zona deportiva
+// (el 32 % de la anchura y el 60 % de la altura del plano completo, donde están los campos); doble toque vuelve al plano entero.
+export const ZOOM_MOVIL = 1.8, ANCHO_ESTRECHO = 600, CENTRO_DEPORTIVO = { x: 0.32, y: 0.6 };
+export function encuadreInicial({ anchoMarco, altoMarco }) {
+  if (anchoMarco >= ANCHO_ESTRECHO) return { z: 1, scrollLeft: 0, scrollTop: 0 };
+  const z = ZOOM_MOVIL, ancho = anchoMarco * z, alto = altoMarco * z;
+  return { z, scrollLeft: Math.round(CENTRO_DEPORTIVO.x * ancho - anchoMarco / 2), scrollTop: Math.round(CENTRO_DEPORTIVO.y * alto - altoMarco / 2) };
+}
+
 /** Scroll necesario para que el punto (x, y) del marco siga bajo el dedo tras cambiar el zoom. */
 export function desplazamientoTrasZoom({ scrollLeft, scrollTop, x, y, zAntes, zDespues }) {
   const k = zDespues / zAntes;
@@ -51,6 +60,14 @@ export function hacerAmpliable(marco, plano, { textos = {} } = {}) {
     const ahora = Date.now();
     if (ahora - ultimoToque < 350) { const r = marco.getBoundingClientRect(); aplicar(z > 1 ? 1 : 2.5, e.clientX - r.left, e.clientY - r.top); }
     ultimoToque = ahora;
+  });
+  // Encuadre inicial cuando el marco ya está en la página (en móvil, ampliado sobre la zona deportiva)
+  requestAnimationFrame(() => {
+    if (!marco.isConnected || z !== 1) return;
+    const e = encuadreInicial({ anchoMarco: marco.clientWidth, altoMarco: marco.clientHeight });
+    if (e.z === 1) return;
+    aplicar(e.z, 0, 0);
+    marco.scrollLeft = e.scrollLeft; marco.scrollTop = e.scrollTop;
   });
   return { zoom: aplicar, nivel: () => z };
 }

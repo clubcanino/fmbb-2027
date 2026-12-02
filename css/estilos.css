@@ -194,3 +194,10 @@ table.clasificacion td.num { text-align: right; font-variant-numeric: tabular-nu
 /* El plano ocupa todo el ancho de la pantalla (sin los márgenes laterales) para verse más grande */
 .plano-marco { margin-left: -1rem; margin-right: -1rem; border-radius: 0; }
 @media (min-width: 992px) { .plano-marco { margin-left: 0; margin-right: 0; border-radius: 12px; } }
+
+/* Tarjetas plegables (details/summary): una línea cerrada, el contenido al tocar */
+details.plegable { padding: 0.6rem 0.9rem; }
+details.plegable > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; min-height: 32px; }
+details.plegable > summary::-webkit-details-marker { display: none; }
+details.plegable > summary::after { content: "›"; margin-left: auto; font-size: 1.4rem; line-height: 1; color: var(--rojo); transform: rotate(90deg); transition: transform 0.15s; }
+details.plegable[open] > summary::after { transform: rotate(-90deg); }

@@ -25,8 +25,9 @@ export function tarjetaCeremonia(ctx) {
       lugar ? el("div", { style: { marginTop: "0.3rem" } }, botonesNavegacion(lugar.lat, lugar.lng, texto(lugar.nombre))) : null,
     );
   };
-  return el("div", { class: "tarjeta", style: { borderLeft: "6px solid var(--amarillo)" } },
-    el("h3", {}, "🎉 ", t("ceremonia.titulo")),
+  // Plegada por defecto: una línea con el título y la fecha; se despliega si se quiere
+  return el("details", { class: "tarjeta plegable", style: { borderLeft: "6px solid var(--amarillo)" } },
+    el("summary", {}, el("span", { class: "guia" }, "🎉 ", t("ceremonia.titulo")), el("span", { class: "secundario-texto" }, " · ", formatoDia(ceremonia.dia, idioma), " · ", ceremonia.hora)),
     encuentro ? fila(encuentro, t("ceremonia.encuentro")) : null,
     fila(ceremonia, t("ceremonia.donde")),
   );
