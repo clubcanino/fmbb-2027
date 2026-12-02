@@ -377,5 +377,11 @@
     "deportes": "Sports Department",
     "webOficial": "Official website",
     "pendiente": "Information being prepared"
+  },
+  "ayuntamiento": {
+    "titulo": "San Fernando City Council",
+    "ayuda": "Host institution of the championship at Bahía Sur.",
+    "comoLlegar": "Getting to San Fernando (Tourism)",
+    "ciudadDeportiva": "Bahía Sur Sports Complex"
   }
 }

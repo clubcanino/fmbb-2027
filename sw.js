@@ -1,5 +1,5 @@
 // Service worker: la app funciona sin cobertura. Caché primero para la app; red primero para los datos.
-const VERSION = "e1-45af8538";
+const VERSION = "e1-ea4c8b00";
 const CACHE = `fmbb-${VERSION}`;
 const PRECACHE = [
   "./",
@@ -37,6 +37,7 @@ const PRECACHE = [
   "js/pantallas/oficina.js",
   "js/pantallas/premiaciones.js",
   "js/pantallas/viajes.js",
+  "js/pantallas/ayuntamiento.js",
   "js/seguimiento.js",
   "js/feria.js",
   "js/zoom.js",
@@ -56,6 +57,7 @@ const PRECACHE = [
   "assets/iconos/icono-512.png",
   "marca/logos/campeonato_spain_2027-peq.png",
   "marca/logos/franja_institucional-peq.png",
+  "marca/logos/san_fernando-peq.png",
   "datos/ejemplo/nacionales-2027.json",
 ];
 const RED_PRIMERO = /\/datos\/|\/rest\/v1\/rpc\/datos_campeonato/;

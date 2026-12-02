@@ -377,5 +377,11 @@
     "deportes": "Sportamt",
     "webOficial": "Offizielle Website",
     "pendiente": "Information in Vorbereitung"
+  },
+  "ayuntamiento": {
+    "titulo": "Stadtverwaltung San Fernando",
+    "ayuda": "Gastgebende Institution der Meisterschaft in Bahía Sur.",
+    "comoLlegar": "Anreise nach San Fernando (Tourismus)",
+    "ciudadDeportiva": "Sportzentrum Bahía Sur"
   }
 }

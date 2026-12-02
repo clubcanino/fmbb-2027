@@ -377,5 +377,11 @@
     "deportes": "Service des sports",
     "webOficial": "Site officiel",
     "pendiente": "Information en préparation"
+  },
+  "ayuntamiento": {
+    "titulo": "Mairie de San Fernando",
+    "ayuda": "Institution hôte du championnat à Bahía Sur.",
+    "comoLlegar": "Venir à San Fernando (Tourisme)",
+    "ciudadDeportiva": "Cité sportive Bahía Sur"
   }
 }

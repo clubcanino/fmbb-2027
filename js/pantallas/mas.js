@@ -61,6 +61,7 @@ const AZULEJOS = [
   { id: "oficina", icono: "🪪", clave: "oficina.titulo", href: "#/oficina" },
   { id: "premiaciones", icono: "🏆", clave: "premiaciones.titulo", href: "#/premiaciones" },
   { id: "viajes", icono: "✈️", clave: "viajes.titulo", href: "#/viajes" },
+  { id: "ayuntamiento", logo: "marca/logos/san_fernando-peq.png", clave: "ayuntamiento.titulo", href: "#/ayuntamiento" },
   { id: "feria", icono: "🎪", clave: "feria.titulo" },
   { id: "restauracion", icono: "🍽️", clave: "restauracion.titulo" },
   { id: "enlaces", icono: "🔗", clave: "mas.enlaces" },
@@ -74,7 +75,7 @@ function menu(ctx) {
   return [
     el("h2", {}, t("mas.titulo")),
     el("div", { class: "azulejos" }, AZULEJOS.map((a) => el("a", { class: "azulejo", href: a.href || `#/mas/${a.id}` },
-      el("span", { class: "icono" }, a.icono, a.id === "avisos" && nAvisos ? el("span", { class: "contador" }, nAvisos) : null),
+      el("span", { class: "icono" }, a.logo ? el("img", { src: a.logo, alt: "", style: { width: "40px", height: "40px", objectFit: "contain" } }) : a.icono, a.id === "avisos" && nAvisos ? el("span", { class: "contador" }, nAvisos) : null),
       el("span", { class: "nombre" }, t(a.clave))))),
     el("div", { class: "franja", style: { marginTop: "1rem" } }, el("img", { src: "marca/logos/franja_institucional-peq.png", alt: "CEPPB · FMBB · FCI · RSCE · San Fernando" })),
     el("p", { class: "secundario-texto", style: { textAlign: "center" } }, t("mas.version"), " e5"),

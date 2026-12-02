@@ -377,5 +377,11 @@
     "deportes": "Delegación de Deportes",
     "webOficial": "Web oficial",
     "pendiente": "Información en preparación"
+  },
+  "ayuntamiento": {
+    "titulo": "Ayuntamiento de San Fernando",
+    "ayuda": "Institución anfitriona del campeonato en Bahía Sur.",
+    "comoLlegar": "Cómo llegar a San Fernando (Turismo)",
+    "ciudadDeportiva": "Ciudad Deportiva Bahía Sur"
   }
 }
