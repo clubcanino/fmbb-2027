@@ -73,8 +73,8 @@ async function arrancar() {
   ctx.recargarDatos = async () => { ctx.datos = await cargarDatos(DATOS_URL, cargadorDatos); refresco?.marcar(ctx.datos); pintar(); };
   // Directo: con datos del servidor, se consulta cada 10 s mientras la pestaña está a la vista
   if (!esEjemplo(origen)) {
-    // Solo repinta solo las pantallas públicas; administración y pista recargan ellas mismas
-    const publica = () => !["admin", "pista"].includes(seccionDesdeHash(location.hash));
+    // Repinta las pantallas públicas y el panel de pista (así dos operadores se ven); administración no, tiene formularios
+    const publica = () => seccionDesdeHash(location.hash) !== "admin";
     refresco = iniciarRefresco({ cargar: () => cargarDatos(DATOS_URL, cargadorDatos), alCambiar: (nuevos) => { ctx.datos = nuevos; pintar(); }, puedeRepintar: publica });
     refresco.marcar(datos);
   }
