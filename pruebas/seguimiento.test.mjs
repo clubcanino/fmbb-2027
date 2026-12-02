@@ -38,6 +38,7 @@ test("la agenda junta binomio y país sin duplicar y ordena por hora estimada", 
 test("un binomio con fases en varios días da una entrada por fase, en orden de día", () => {
   const d = ejemplo();
   const b = d.binomios.find((x) => x.disciplinaId === "igp");
+  for (const s of d.salidas) if (s.binomioId === b.id) { s.estado = "pendiente"; s.horaEntrada = null; s.horaSalida = null; }
   const a = agenda(d, { binomios: [b.id], paises: [], disciplinas: [] }, new Date("2027-02-18T08:00:00+01:00"));
   assert.deepEqual(a.map((e) => e.salida.fase), ["A", "B", "C"]);
   assert.ok(a[0].salida.dia < a[2].salida.dia);
