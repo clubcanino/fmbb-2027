@@ -102,7 +102,6 @@ function seccionPlano(ctx) {
       el("img", { src: "assets/plano.jpg", alt: datos.campeonato.sede, width: 1600, height: 828 }),
       puntos.map((p) => el("span", { class: "servicio", style: { left: `${p.x}%`, top: `${p.y}%` }, title: p.nombre }, ICONO[p.tipo] || "•")),
     )),
-    el("p", { class: "plano-pista" }, t("ahora.deslizar")),
     datos.geo ? botonPosicion(dibujo, datos.geo, 1) : null,
     el("div", { class: "tarjeta" }, puntos.map((p) => el("div", { class: "fila" }, el("span", { class: "bandera" }, ICONO[p.tipo] || "•"), el("div", { style: { flex: 1 } }, el("div", { class: "guia" }, p.nombre), el("div", { class: "secundario-texto" }, t(`servicio.${p.tipo}`))), p.lat != null ? el("a", { href: enlaceGoogleMaps(p.lat, p.lng), target: "_blank", rel: "noopener", class: "boton secundario", style: { minHeight: "40px", padding: "0 0.7rem" } }, "🗺") : null))),
   ];

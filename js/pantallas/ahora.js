@@ -112,7 +112,7 @@ export function pantallaAhora(raiz, ctx) {
   const campoId = ctx.params[0];
   const campo = datos.campos.find((c) => c.id === campoId);
   if (campo) {
-    montar(raiz, marcoPlano(plano(datos, estados, campo.id)), el("p", { class: "plano-pista" }, t("ahora.deslizar")), ordenSalida(campo, estados.get(campo.id), datos));
+    montar(raiz, marcoPlano(plano(datos, estados, campo.id)), ordenSalida(campo, estados.get(campo.id), datos));
     return;
   }
   const dibujo = plano(datos, estados, null);
@@ -123,7 +123,6 @@ export function pantallaAhora(raiz, ctx) {
     avisoAgenda(ctx),
     tarjetaCeremonia(ctx),
     marcoPlano(dibujo),
-    el("p", { class: "plano-pista" }, t("ahora.deslizar")),
     datos.geo ? botonPosicion(dibujo, datos.geo, 1) : null,
     ...datos.campos.map((c) => tarjetaCampo(c, estados.get(c.id), datos)),
   );

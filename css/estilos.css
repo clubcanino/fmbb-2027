@@ -190,3 +190,7 @@ table.clasificacion td.num { text-align: right; font-variant-numeric: tabular-nu
 .azulejo:active { background: var(--claro); }
 
 .expositor.patrocinador img { border-radius: 10px; background: var(--blanco); }
+
+/* El plano ocupa todo el ancho de la pantalla (sin los márgenes laterales) para verse más grande */
+.plano-marco { margin-left: -1rem; margin-right: -1rem; border-radius: 0; }
+@media (min-width: 992px) { .plano-marco { margin-left: 0; margin-right: 0; border-radius: 12px; } }
