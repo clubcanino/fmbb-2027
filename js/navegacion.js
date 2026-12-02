@@ -20,14 +20,14 @@ export async function cargarLugares() {
 }
 const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 /** Lugar conocido por nombre o alias (para actividades cuyo «lugar» es texto). */
-export function lugarPorNombre(texto) {
+export function lugarPorNombre(nombreLugar) {
   if (!lugares) return null;
-  const n = norm(texto);
+  const n = norm(nombreLugar);
   return lugares.find((l) => norm(texto(l.nombre, "es")) === n || (l.alias || []).some((a) => norm(a) === n || n.includes(norm(a)))) || null;
 }
 
 export function botonesNavegacion(lat, lng, nombre) {
   const e = enlacesNavegacion(lat, lng, nombre);
-  const b = (href, texto) => el("a", { class: "boton secundario", href, target: "_blank", rel: "noopener", style: { minHeight: "40px", padding: "0 0.8rem", fontSize: "0.9rem" } }, texto);
+  const b = (href, rotulo) => el("a", { class: "boton secundario", href, target: "_blank", rel: "noopener", style: { minHeight: "40px", padding: "0 0.8rem", fontSize: "0.9rem" } }, rotulo);
   return el("div", { style: { display: "flex", gap: "0.4rem", flexWrap: "wrap" } }, b(e.google, "🗺 Google Maps"), b(e.apple, "🍎 " + t("navegacion.apple")), b(e.waze, "🚗 Waze"));
 }

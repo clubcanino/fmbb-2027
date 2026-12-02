@@ -10,7 +10,7 @@ async function cargar() {
   return cache;
 }
 
-const boton = (href, texto, clase = "secundario") => el("a", { class: `boton ${clase}`, href, target: href.startsWith("tel:") ? null : "_blank", rel: "noopener", style: { minHeight: "40px", padding: "0 0.8rem", fontSize: "0.9rem" } }, texto);
+const boton = (href, rotulo, clase = "secundario") => el("a", { class: `boton ${clase}`, href, target: href.startsWith("tel:") ? null : "_blank", rel: "noopener", style: { minHeight: "40px", padding: "0 0.8rem", fontSize: "0.9rem" } }, rotulo);
 const tel = (n) => `tel:${String(n).replace(/\s/g, "").startsWith("+") ? String(n).replace(/\s/g, "") : "+34" + String(n).replace(/\s/g, "")}`;
 
 function lista(titulo_, icono, entradas) {

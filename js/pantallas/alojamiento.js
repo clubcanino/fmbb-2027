@@ -7,7 +7,7 @@ import { texto } from "../texto.js";
 
 let cache = null;
 async function cargar() { if (cache) return cache; try { const r = await fetch("datos/alojamiento.json", { cache: "no-cache" }); cache = r.ok ? await r.json() : { alojamientos: [] }; } catch { cache = { alojamientos: [] }; } return cache; }
-const boton = (href, texto, clase = "secundario") => el("a", { class: `boton ${clase}`, href, target: /^https?:/.test(href) ? "_blank" : null, rel: "noopener", style: { minHeight: "40px", padding: "0 0.8rem", fontSize: "0.9rem" } }, texto);
+const boton = (href, rotulo, clase = "secundario") => el("a", { class: `boton ${clase}`, href, target: /^https?:/.test(href) ? "_blank" : null, rel: "noopener", style: { minHeight: "40px", padding: "0 0.8rem", fontSize: "0.9rem" } }, rotulo);
 
 function tarjeta(a) {
   const sinContacto = !a.telefono && !a.whatsapp && !a.email && !a.web && !a.reserva;

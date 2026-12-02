@@ -9,7 +9,7 @@ async function cargar() {
   try { const r = await fetch("datos/viajes.json", { cache: "no-cache" }); cache = r.ok ? (await r.json()).ayuntamiento || {} : {}; } catch { cache = {}; }
   return cache;
 }
-const boton = (href, texto, clase = "secundario") => el("a", { class: `boton ${clase}`, href, target: href.startsWith("tel:") ? null : "_blank", rel: "noopener", style: { minHeight: "48px" } }, texto);
+const boton = (href, rotulo, clase = "secundario") => el("a", { class: `boton ${clase}`, href, target: href.startsWith("tel:") ? null : "_blank", rel: "noopener", style: { minHeight: "48px" } }, rotulo);
 const tel = (n) => `tel:+34${String(n).replace(/\D/g, "")}`;
 
 export function pantallaAyuntamiento(raiz, ctx) {

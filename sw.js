@@ -1,5 +1,5 @@
 // Service worker: la app funciona sin cobertura. Caché primero para la app; red primero para los datos.
-const VERSION = "e1-cd5540a9";
+const VERSION = "e1-0429e660";
 const CACHE = `fmbb-${VERSION}`;
 const PRECACHE = [
   "./",
@@ -70,7 +70,8 @@ const PRECACHE = [
   "marca/logos/san_fernando-peq.png",
   "datos/ejemplo/nacionales-2027.json",
 ];
-const RED_PRIMERO = /\/datos\/|\/rest\/v1\/rpc\/datos_campeonato/;
+// Los datos/*.json versionados van en el precache con el código (si no, en una actualización se mezclan datos nuevos con código viejo).
+const RED_PRIMERO = /\/datos\/ejemplo\/|\/rest\/v1\/rpc\/datos_campeonato/;
 
 self.addEventListener("install", (e) => {
   // cache: "reload" salta la caché HTTP del navegador: así una versión nueva nunca guarda archivos de la anterior.

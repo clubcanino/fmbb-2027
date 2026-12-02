@@ -20,8 +20,8 @@ function seccionFeria(feria) {
   ];
 }
 
-function botonEnlace(href, texto, clase = "secundario") {
-  return el("a", { class: `boton ${clase}`, href, target: href.startsWith("tel:") || href.startsWith("mailto:") ? null : "_blank", rel: "noopener", style: { minHeight: "40px", padding: "0 0.8rem", fontSize: "0.9rem" } }, texto);
+function botonEnlace(href, rotulo, clase = "secundario") {
+  return el("a", { class: `boton ${clase}`, href, target: href.startsWith("tel:") || href.startsWith("mailto:") ? null : "_blank", rel: "noopener", style: { minHeight: "40px", padding: "0 0.8rem", fontSize: "0.9rem" } }, rotulo);
 }
 
 function tarjetaLocal(l) {

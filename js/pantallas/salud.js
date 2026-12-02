@@ -7,7 +7,7 @@ let cache = null;
 async function cargar() { if (cache) return cache; try { const r = await fetch("datos/salud.json", { cache: "no-cache" }); cache = r.ok ? await r.json() : { urgencias: [], veterinarias: [] }; } catch { cache = { urgencias: [], veterinarias: [] }; } return cache; }
 const limpio = (n) => String(n).replace(/[\s-]/g, "");
 const tel = (n) => `tel:${limpio(n).startsWith("+") ? limpio(n) : limpio(n).length <= 4 ? limpio(n) : "+34" + limpio(n)}`;
-const boton = (href, texto, clase = "secundario") => el("a", { class: `boton ${clase}`, href, target: /^https?:/.test(href) ? "_blank" : null, rel: "noopener", style: { minHeight: "40px", padding: "0 0.8rem", fontSize: "0.9rem" } }, texto);
+const boton = (href, rotulo, clase = "secundario") => el("a", { class: `boton ${clase}`, href, target: /^https?:/.test(href) ? "_blank" : null, rel: "noopener", style: { minHeight: "40px", padding: "0 0.8rem", fontSize: "0.9rem" } }, rotulo);
 const ICONO = { emergencias: "🚨", hospital: "🏥", centroSalud: "🩺", policia: "👮", guardiaCivil: "👮", proteccionCivil: "🦺", cruzRoja: "➕", farmacia: "💊" };
 
 function tarjeta(u, esVet) {
