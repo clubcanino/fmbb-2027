@@ -4,6 +4,7 @@ import { leerParticipantes, leerSorteo, hojaDesdeLibro } from "../importar/leer.
 import { revisar, aplicarPlan, planAJson } from "../importar/revisar.js";
 import { sesionActual, enviarEnlace, salir, miPerfil, rpc, escucharSesion } from "../sesion.js";
 import { CAMPEONATO_ACTUAL, SUPABASE_URL } from "../config.js";
+import { pantallaCuentas } from "./admin-cuentas.js";
 
 const estado = { participantes: null, sorteo: null, plan: null, pestana: "errores", fallo: {}, sesion: undefined, perfil: null, mensaje: "" };
 let escuchando = false;
@@ -167,9 +168,14 @@ export function pantallaAdmin(raiz, ctx) {
     return;
   }
   if (!estado.sesion) return pantallaEntrada(raiz, repintar);
+  if (ctx.params[0] === "cuentas") return pantallaCuentas(raiz, { ...ctx, perfil: estado.perfil });
   const plan = estado.plan;
   montar(raiz,
-    titulo(t("admin.importar"), "#/mas"),
+    titulo(t("admin.menu"), "#/mas"),
+    el("div", { class: "chips" },
+      el("a", { class: "chip activo", href: "#/admin/importar" }, t("admin.importar")),
+      estado.perfil?.rol === "admin" ? el("a", { class: "chip", href: "#/admin/cuentas" }, t("admin.cuentas")) : null,
+    ),
     el("div", { class: "secundario-texto", style: { display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" } },
       t("admin.sesion", { correo: estado.sesion.user.email, rol: estado.perfil?.rol || "—" }),
       el("button", { class: "secundario", style: { minHeight: "36px" }, onclick: async () => { await salir(); estado.sesion = null; estado.perfil = null; repintar(); } }, t("admin.salir")),
