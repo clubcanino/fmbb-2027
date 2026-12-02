@@ -29,7 +29,7 @@ export function hacerAmpliable(marco, plano, { textos = {} } = {}) {
     if (!(e.ctrlKey || e.metaKey)) return;
     e.preventDefault();
     const r = marco.getBoundingClientRect();
-    aplicar(z * Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top);
+    aplicar(z * Math.exp(-e.deltaY * 0.004), e.clientX - r.left, e.clientY - r.top);
   }, { passive: false });
   // Safari (Mac): eventos de gesto del trackpad
   let gestoZ = 1;
