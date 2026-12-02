@@ -41,3 +41,7 @@ Marcada por Santi sobre el plano ilustrado. El plano que usa la app es `plano_ba
 | Zona rosa (toda la derecha) | Canicross; el cuadrado rosa es el arco de salida |
 
 Sin asignar por Santi (decisión provisional de la app): Belleza en lila 2 (exposición de estructura). Agility va en su pista (lila 1); el campo de obediencia no se usa en febrero.
+
+## Coordenadas reales (Google Maps y «Dónde estoy»)
+
+El plano es un dibujo, no un mapa a escala. La app lo «calibra» con tres puntos de OpenStreetMap (02-12-2026): centro del Estadio Iberoamericano (36.47012, −6.20745), campo de fútbol de césped artificial (36.46988, −6.20930) y centro comercial Bahía Sur (36.47063, −6.21047). Con eso cada campo y servicio tiene un enlace a Google Maps y el móvil se sitúa sobre el plano de forma aproximada. **Está por comprobar sobre el terreno** (`geo.comprobadaSobreElTerreno: false` en los datos): el día que Santi esté en Bahía Sur, con «Dónde estoy» en el estadio, el campo de fútbol y el centro comercial se corrigen los tres puntos y se vuelve a calcular.

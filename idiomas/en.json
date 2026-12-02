@@ -203,5 +203,16 @@
     "ausentes": "Missing",
     "ausentesAyuda": "In the app but not in the Excel file. They are not deleted: withdrawals are recorded from administration.",
     "conErrores": "Rows with errors are left out."
+  },
+  "geo": {
+    "miPosicion": "Where am I",
+    "buscando": "Finding your position…",
+    "enZona": "You are at Bahía Sur (approximate position)",
+    "fueraPlano": "You are in the area, but off the map",
+    "noLlegado": "Not there yet: you are {km} km away",
+    "comoLlegar": "Directions",
+    "verMapa": "Open in Google Maps",
+    "sinGps": "Your phone did not give a position. Check the location permission.",
+    "sinSoporte": "This browser does not support location"
   }
 }

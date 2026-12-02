@@ -203,5 +203,16 @@
     "ausentes": "Absents",
     "ausentesAyuda": "Présents dans l'app mais pas dans le fichier Excel. Ils ne sont pas supprimés : les retraits se saisissent depuis l'administration.",
     "conErrores": "Les lignes en erreur sont laissées de côté."
+  },
+  "geo": {
+    "miPosicion": "Où suis-je",
+    "buscando": "Recherche de votre position…",
+    "enZona": "Vous êtes à Bahía Sur (position approximative)",
+    "fueraPlano": "Vous êtes dans la zone, mais hors du plan",
+    "noLlegado": "Pas encore arrivé : vous êtes à {km} km",
+    "comoLlegar": "Itinéraire",
+    "verMapa": "Ouvrir dans Google Maps",
+    "sinGps": "Votre téléphone n'a pas donné de position. Vérifiez l'autorisation de localisation.",
+    "sinSoporte": "Ce navigateur ne permet pas la localisation"
   }
 }

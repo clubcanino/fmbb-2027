@@ -203,5 +203,16 @@
     "ausentes": "Fehlend",
     "ausentesAyuda": "In der App, aber nicht in der Excel-Datei. Sie werden nicht gelöscht: Rückzüge werden in der Verwaltung erfasst.",
     "conErrores": "Zeilen mit Fehlern bleiben außen vor."
+  },
+  "geo": {
+    "miPosicion": "Wo bin ich",
+    "buscando": "Position wird gesucht…",
+    "enZona": "Du bist in Bahía Sur (ungefähre Position)",
+    "fueraPlano": "Du bist im Gelände, aber außerhalb des Plans",
+    "noLlegado": "Noch nicht da: du bist {km} km entfernt",
+    "comoLlegar": "Route",
+    "verMapa": "In Google Maps öffnen",
+    "sinGps": "Dein Handy liefert keine Position. Prüfe die Standortfreigabe.",
+    "sinSoporte": "Dieser Browser unterstützt keine Ortung"
   }
 }

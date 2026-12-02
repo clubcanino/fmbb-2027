@@ -55,10 +55,12 @@
   {
    "id": "estadio",
    "nombre": "Estadio",
-   "x": 40.0,
+   "x": 40,
    "y": 84,
    "etiqueta": "arriba",
-   "videoUrl": "https://example.org/directo/estadio"
+   "videoUrl": "https://example.org/directo/estadio",
+   "lat": 36.47012,
+   "lng": -6.20745
   },
   {
    "id": "futbol",
@@ -66,7 +68,9 @@
    "x": 57.5,
    "y": 66,
    "etiqueta": "derecha",
-   "videoUrl": "https://example.org/directo/futbol"
+   "videoUrl": "https://example.org/directo/futbol",
+   "lat": 36.46988,
+   "lng": -6.2093
   },
   {
    "id": "obediencia",
@@ -74,7 +78,9 @@
    "x": 62.5,
    "y": 55,
    "etiqueta": "derecha",
-   "videoUrl": null
+   "videoUrl": null,
+   "lat": 36.46953,
+   "lng": -6.210044
   },
   {
    "id": "pista-agility",
@@ -82,15 +88,19 @@
    "x": 55.5,
    "y": 55,
    "etiqueta": "izquierda",
-   "videoUrl": null
+   "videoUrl": null,
+   "lat": 36.469281,
+   "lng": -6.209569
   },
   {
    "id": "estructura",
    "nombre": "Sala de exposición",
-   "x": 60.0,
+   "x": 60,
    "y": 87,
    "etiqueta": "derecha",
-   "videoUrl": null
+   "videoUrl": null,
+   "lat": 36.470977,
+   "lng": -6.208696
   }
  ],
  "binomios": [
@@ -1880,56 +1890,72 @@
    "tipo": "village",
    "nombre": "Village y atención al visitante y al competidor",
    "x": 35.5,
-   "y": 74
+   "y": 74,
+   "lat": 36.470324,
+   "lng": -6.209118
   },
   {
    "id": "p2",
    "tipo": "premiaciones",
    "nombre": "Concentración y premiaciones",
    "x": 36,
-   "y": 87
+   "y": 87,
+   "lat": 36.470977,
+   "lng": -6.208696
   },
   {
    "id": "p3",
    "tipo": "feria",
    "nombre": "Feria del Perro (stands)",
    "x": 45.5,
-   "y": 68
+   "y": 68,
+   "lat": 36.47063,
+   "lng": -6.21047
   },
   {
    "id": "p4",
    "tipo": "hotel",
    "nombre": "Hotel",
    "x": 34,
-   "y": 38
+   "y": 38,
+   "lat": 36.468506,
+   "lng": -6.210275
   },
   {
    "id": "p5",
    "tipo": "aparcamiento",
    "nombre": "Aparcamiento controlado",
    "x": 13.6,
-   "y": 19
+   "y": 19,
+   "lat": 36.466381,
+   "lng": -6.208668
   },
   {
    "id": "p6",
    "tipo": "caravanas",
    "nombre": "Aparcamiento de caravanas",
    "x": 70,
-   "y": 82
+   "y": 82,
+   "lat": 36.472759,
+   "lng": -6.212724
   },
   {
    "id": "p7",
    "tipo": "canicross",
    "nombre": "Zona de Canicross",
    "x": 83,
-   "y": 48
+   "y": 48,
+   "lat": 36.471899,
+   "lng": -6.215446
   },
   {
    "id": "p8",
    "tipo": "arco",
    "nombre": "Arco de salida del Canicross",
    "x": 68.4,
-   "y": 63
+   "y": 63,
+   "lat": 36.471751,
+   "lng": -6.213243
   }
  ],
  "enlaces": [
@@ -1966,5 +1992,36 @@
    "texto": "Aviso de ejemplo: la secretaría abre a las 08:00."
   }
  ],
- "demoAhora": "2027-02-20T09:50:00+01:00"
+ "demoAhora": "2027-02-20T09:50:00+01:00",
+ "geo": {
+  "calibracion": [
+   {
+    "nombre": "Estadio Iberoamericano (centro)",
+    "lat": 36.47012,
+    "lng": -6.20745,
+    "x": 24,
+    "y": 84
+   },
+   {
+    "nombre": "Campo de fútbol (césped artificial)",
+    "lat": 36.46988,
+    "lng": -6.2093,
+    "x": 34.5,
+    "y": 66
+   },
+   {
+    "nombre": "Centro comercial Bahía Sur",
+    "lat": 36.47063,
+    "lng": -6.21047,
+    "x": 45.5,
+    "y": 68
+   }
+  ],
+  "centro": {
+   "lat": 36.47012,
+   "lng": -6.20745
+  },
+  "radioMetros": 1500,
+  "comprobadaSobreElTerreno": false
+ }
 }

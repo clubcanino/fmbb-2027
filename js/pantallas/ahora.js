@@ -1,6 +1,8 @@
 import { t, idiomaActual } from "../i18n.js";
 import { el, fichaBinomio, etiquetaEstado, titulo, horaCorta, montar } from "../ui.js";
 import { estadoCampo, ordenDelDia, horaRealEstimada } from "../estado.js";
+import { botonPosicion } from "../posicion.js";
+import { enlaceGoogleMaps } from "../geo.js";
 
 function textoRetraso(e) {
   if (e.sinActividad) return t("ahora.sinActividad");
@@ -45,6 +47,7 @@ function tarjetaCampo(c, e, datos) {
     el("div", { style: { display: "flex", gap: "0.5rem", marginTop: "0.6rem", flexWrap: "wrap" } },
       el("a", { class: "boton secundario", href: `#/ahora/${c.id}` }, t("ahora.ordenSalida")),
       c.videoUrl ? el("a", { class: "boton", href: c.videoUrl, target: "_blank", rel: "noopener" }, "▶ ", t("ahora.verDirecto")) : null,
+      c.lat != null ? el("a", { class: "boton secundario", href: enlaceGoogleMaps(c.lat, c.lng), target: "_blank", rel: "noopener" }, "🗺 ", t("geo.verMapa")) : null,
     ),
   );
 }
@@ -56,7 +59,10 @@ function ordenSalida(campo, e, datos) {
   return el("div", {},
     titulo(`${campo.nombre}${disc ? " · " + disc.nombre : ""}`, "#/ahora"),
     el("div", { class: "secundario-texto" }, textoRetraso(e), e.estimado && !e.sinActividad ? ` · ${t("ahora.estimado")}` : ""),
-    campo.videoUrl ? el("p", {}, el("a", { class: "boton", href: campo.videoUrl, target: "_blank", rel: "noopener" }, "▶ ", t("ahora.verDirecto"))) : null,
+    el("p", { style: { display: "flex", gap: "0.5rem", flexWrap: "wrap" } },
+      campo.videoUrl ? el("a", { class: "boton", href: campo.videoUrl, target: "_blank", rel: "noopener" }, "▶ ", t("ahora.verDirecto")) : null,
+      campo.lat != null ? el("a", { class: "boton secundario", href: enlaceGoogleMaps(campo.lat, campo.lng), target: "_blank", rel: "noopener" }, "🗺 ", t("geo.verMapa")) : null,
+    ),
     lista.length === 0 ? el("p", { class: "vacio" }, t("ahora.sinActividad")) :
     el("div", { class: "tarjeta" }, lista.map((s) => el("div", { class: "fila" },
       el("span", { class: "hora" }, s.estado === "pendiente" ? horaCorta(horaRealEstimada(s, e.retrasoMin), idioma) : s.horaPrevista),
@@ -76,9 +82,11 @@ export function pantallaAhora(raiz, ctx) {
     montar(raiz, plano(datos, estados, campo.id), ordenSalida(campo, estados.get(campo.id), datos));
     return;
   }
-  montar(raiz, 
+  const dibujo = plano(datos, estados, null);
+  montar(raiz,
     el("h2", {}, t("ahora.titulo")),
-    plano(datos, estados, null),
+    dibujo,
+    datos.geo ? botonPosicion(dibujo, datos.geo, 1 / 0.6) : null,
     ...datos.campos.map((c) => tarjetaCampo(c, estados.get(c.id), datos)),
   );
 }

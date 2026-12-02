@@ -30,3 +30,8 @@
   .plano .campo-punto .globo { font-size: 0.7rem; padding: 0.15rem 0.4rem; }
   .plano .campo-punto .globo small { display: none; }
 }
+
+.plano .usuario {
+  position: absolute; transform: translate(-50%, -50%); width: 18px; height: 18px; border-radius: 50%;
+  background: #1A73E8; border: 3px solid var(--blanco); box-shadow: 0 0 0 6px rgba(26, 115, 232, 0.25), var(--sombra);
+}

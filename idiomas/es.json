@@ -203,5 +203,16 @@
     "ausentes": "Ausentes",
     "ausentesAyuda": "Están en la app y no vienen en el Excel. No se borran: si alguien se retira, se marca desde administración.",
     "conErrores": "Las filas con error se dejan fuera."
+  },
+  "geo": {
+    "miPosicion": "Dónde estoy",
+    "buscando": "Buscando tu posición…",
+    "enZona": "Estás en Bahía Sur (posición aproximada)",
+    "fueraPlano": "Estás en la zona, pero fuera del plano",
+    "noLlegado": "Aún no has llegado: estás a {km} km",
+    "comoLlegar": "Cómo llegar",
+    "verMapa": "Ver en Google Maps",
+    "sinGps": "Tu móvil no da la posición. Comprueba el permiso de ubicación.",
+    "sinSoporte": "Este navegador no permite la ubicación"
   }
 }

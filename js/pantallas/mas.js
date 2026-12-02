@@ -1,10 +1,13 @@
 import { t, IDIOMAS, idiomaActual, cargarIdioma, guardarIdioma, aplicarTraducciones } from "../i18n.js";
 import { el, montar } from "../ui.js";
+import { botonPosicion } from "../posicion.js";
+import { enlaceGoogleMaps } from "../geo.js";
 
 const ICONO = { secretaria: "📋", oficina: "🪪", veterinario: "🩺", aparcamiento: "🅿️", paseo: "🐾", aseos: "🚻", restauracion: "🍽️", feria: "🎪", encuentro: "📍", canicross: "🏃", hotel: "🏨", village: "🪪", premiaciones: "🏆", caravanas: "🚐", arco: "🏁" };
 
 export function pantallaMas(raiz, ctx) {
   const { datos } = ctx;
+  let dibujo;
   const tipos = [...new Set(datos.puntos.map((p) => p.tipo))];
   const tipo = tipos.includes(ctx.params[0]) ? ctx.params[0] : null;
   const puntos = tipo ? datos.puntos.filter((p) => p.tipo === tipo) : datos.puntos;
@@ -15,11 +18,12 @@ export function pantallaMas(raiz, ctx) {
       el("a", { class: `chip${tipo ? "" : " activo"}`, href: "#/mas" }, t("comun.todas")),
       tipos.map((x) => el("a", { class: `chip${x === tipo ? " activo" : ""}`, href: `#/mas/${x}` }, ICONO[x] || "•", " ", t(`servicio.${x}`))),
     ),
-    el("div", { class: "plano" },
+    dibujo = el("div", { class: "plano" },
       el("img", { src: "assets/plano-movil.jpg", srcset: "assets/plano-movil.jpg 800w, assets/plano.jpg 1600w", sizes: "(min-width: 960px) 928px, 100vw", alt: datos.campeonato.sede, width: 1600, height: 828 }),
       puntos.map((p) => el("span", { class: "servicio", style: { left: `${p.x}%`, top: `${p.y}%` }, title: p.nombre }, ICONO[p.tipo] || "•")),
     ),
-    el("div", { class: "tarjeta" }, puntos.map((p) => el("div", { class: "fila" }, el("span", { class: "bandera" }, ICONO[p.tipo] || "•"), el("div", {}, el("div", { class: "guia" }, p.nombre), el("div", { class: "secundario-texto" }, t(`servicio.${p.tipo}`)))))),
+    datos.geo ? botonPosicion(dibujo, datos.geo, 1) : null,
+    el("div", { class: "tarjeta" }, puntos.map((p) => el("div", { class: "fila" }, el("span", { class: "bandera" }, ICONO[p.tipo] || "•"), el("div", { style: { flex: 1 } }, el("div", { class: "guia" }, p.nombre), el("div", { class: "secundario-texto" }, t(`servicio.${p.tipo}`))), p.lat != null ? el("a", { href: enlaceGoogleMaps(p.lat, p.lng), target: "_blank", rel: "noopener", class: "boton secundario", style: { minHeight: "40px", padding: "0 0.7rem" } }, "🗺") : null))),
     el("h3", {}, t("mas.enlaces")),
     el("div", { class: "tarjeta" }, datos.enlaces.map((e) => el("a", { class: "fila", href: e.url, target: "_blank", rel: "noopener", style: { textDecoration: "none" } }, el("span", { style: { flex: 1, fontWeight: 600 } }, e.nombre), "↗"))),
     el("h3", {}, t("mas.avisos")),
