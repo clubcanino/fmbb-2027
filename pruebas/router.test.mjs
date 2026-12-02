@@ -42,3 +42,5 @@ test("la oficina virtual y las premiaciones tienen sección", () => {
 test("Viajes tiene sección", () => { assert.equal(seccionDesdeHash("#/viajes"), "viajes"); });
 
 test("El Ayuntamiento tiene sección", () => { assert.equal(seccionDesdeHash("#/ayuntamiento"), "ayuntamiento"); });
+
+test("Alojamiento y Salud tienen sección", () => { assert.equal(seccionDesdeHash("#/alojamiento"), "alojamiento"); assert.equal(seccionDesdeHash("#/salud"), "salud"); });

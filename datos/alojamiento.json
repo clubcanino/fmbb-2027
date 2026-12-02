@@ -1,0 +1,7 @@
+{
+  "nota": "Alojamientos con acuerdo directo con el CEPPB para los Campeonatos Nacionales y el Mundial FMBB 2027. Las condiciones se gestionan con cada establecimiento.",
+  "alojamientos": [
+    { "nombre": "Hotel Bahía Sur", "tipo": "Hotel 4*", "zona": "bahiaSur", "direccion": "Centro Comercial Bahía Sur, Avda. Caño Herrera s/n, San Fernando", "telefono": "956880086", "whatsapp": "34630931659", "email": "reservas@hotelbahiasur.com", "web": "https://www.hotelbahiasur.com", "reserva": null, "nota": "En el propio recinto, encima del centro comercial. Reservas directas con el hotel indicando «FMBB 2027 / CEPPB».", "acuerdo": true },
+    { "nombre": "Apartamentos BS · Bahía Sur", "tipo": "Apartamentos turísticos", "zona": "bahiaSur", "direccion": "Bahía Sur, San Fernando", "telefono": null, "whatsapp": null, "email": null, "web": null, "reserva": null, "nota": "Apartamentos junto al recinto. Contacto pendiente de confirmar.", "acuerdo": true }
+  ]
+}

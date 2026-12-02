@@ -60,6 +60,8 @@ const AZULEJOS = [
   { id: "agenda", icono: "★", clave: "agenda.titulo", href: "#/agenda" },
   { id: "oficina", icono: "🪪", clave: "oficina.titulo", href: "#/oficina" },
   { id: "premiaciones", icono: "🏆", clave: "premiaciones.titulo", href: "#/premiaciones" },
+  { id: "alojamiento", icono: "🏨", clave: "alojamiento.titulo", href: "#/alojamiento" },
+  { id: "salud", icono: "🚑", clave: "salud.titulo", href: "#/salud" },
   { id: "viajes", icono: "✈️", clave: "viajes.titulo", href: "#/viajes" },
   { id: "ayuntamiento", logo: "marca/logos/san_fernando-peq.png", clave: "ayuntamiento.titulo", href: "#/ayuntamiento" },
   { id: "feria", icono: "🎪", clave: "feria.titulo" },

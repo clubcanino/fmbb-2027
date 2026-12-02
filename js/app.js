@@ -15,6 +15,8 @@ import { pantallaOficina } from "./pantallas/oficina.js";
 import { pantallaPremiaciones } from "./pantallas/premiaciones.js";
 import { pantallaViajes } from "./pantallas/viajes.js";
 import { pantallaAyuntamiento } from "./pantallas/ayuntamiento.js";
+import { pantallaAlojamiento } from "./pantallas/alojamiento.js";
+import { pantallaSalud } from "./pantallas/salud.js";
 
 const DATOS_URL = urlDatos();
 const DATOS_EJEMPLO = "datos/ejemplo/nacionales-2027.json";
@@ -106,6 +108,8 @@ async function arrancar() {
     premiaciones: pantallaPremiaciones,
     viajes: pantallaViajes,
     ayuntamiento: pantallaAyuntamiento,
+    alojamiento: pantallaAlojamiento,
+    salud: pantallaSalud,
   }, document.getElementById("pantalla"), ctx);
 }
 

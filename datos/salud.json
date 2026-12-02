@@ -1,0 +1,7 @@
+{
+  "comprobado": null,
+  "urgencias": [
+    { "nombre": "Emergencias", "tipo": "emergencias", "direccion": null, "telefono": "112", "web": null, "nota": "Número único de emergencias en toda Europa, gratuito, 24 h" }
+  ],
+  "veterinarias": []
+}
