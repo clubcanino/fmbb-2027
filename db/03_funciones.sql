@@ -1,0 +1,242 @@
+-- App FMBB 2027 · 03 Funciones. Todas security definer: comprueban el perfil y escriben por el usuario.
+
+-- ---------- Cuentas ----------
+
+-- Al entrar por primera vez, el usuario se ata al perfil que el administrador creó con su correo.
+-- El correo del administrador inicial se crea solo como admin aceptado.
+create or replace function atar_perfil_al_entrar()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if lower(new.email) = 'pres.ceppb@gmail.com' then
+    insert into perfil (user_id, correo, nombre, rol, aceptado)
+    values (new.id, lower(new.email), 'Santiago Díaz Fandiño', 'admin', true)
+    on conflict (correo) do update set user_id = excluded.user_id, rol = 'admin', aceptado = true;
+  else
+    update perfil set user_id = new.id where lower(correo) = lower(new.email) and user_id is null;
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists atar_perfil on auth.users;
+create trigger atar_perfil after insert on auth.users for each row execute function atar_perfil_al_entrar();
+
+-- Nadie se asciende: perfiles solo por esta función y solo el administrador.
+create or replace function admin_perfil(p_correo text, p_rol text, p_pais text default null, p_disciplinas text[] default '{}', p_aceptado boolean default true)
+returns perfil language plpgsql security definer set search_path = public as $$
+declare r perfil; u uuid;
+begin
+  if not es_admin() then raise exception 'Solo el administrador gestiona cuentas' using errcode = '42501'; end if;
+  if p_rol = 'jefe_equipo' and (p_pais is null or p_pais !~ '^[A-Z]{2}$') then raise exception 'Un jefe de equipo necesita país (código de dos letras)'; end if;
+  select id into u from auth.users where lower(email) = lower(p_correo) limit 1;
+  insert into perfil (user_id, correo, rol, pais, disciplinas, aceptado)
+  values (u, lower(p_correo), p_rol, p_pais, coalesce(p_disciplinas, '{}'), p_aceptado)
+  on conflict (correo) do update
+    set rol = excluded.rol, pais = excluded.pais, disciplinas = excluded.disciplinas, aceptado = excluded.aceptado,
+        user_id = coalesce(perfil.user_id, excluded.user_id)
+  returning * into r;
+  return r;
+end $$;
+
+-- El jefe de equipo propone cambios de los binomios de su país; el administrador los aprueba.
+create or replace function jefe_corrige_binomio(p_binomio uuid, p_cambios jsonb)
+returns binomio_correccion language plpgsql security definer set search_path = public as $$
+declare p perfil; b binomio; r binomio_correccion; permitidos text[] := array['guia','perro','variedad','foto_url'];
+begin
+  p := mi_perfil();
+  if p is null or p.rol not in ('jefe_equipo','admin') then raise exception 'Sin permiso' using errcode = '42501'; end if;
+  select * into b from binomio where id = p_binomio;
+  if b is null then raise exception 'Binomio inexistente'; end if;
+  if p.rol = 'jefe_equipo' and b.pais <> p.pais then raise exception 'Solo puedes corregir binomios de tu país (%)', p.pais using errcode = '42501'; end if;
+  if exists (select 1 from jsonb_object_keys(p_cambios) k where k <> all (permitidos)) then raise exception 'Solo se pueden cambiar guía, perro, variedad y foto'; end if;
+  insert into binomio_correccion (binomio_id, cambios, autor) values (p_binomio, p_cambios, auth.uid()) returning * into r;
+  return r;
+end $$;
+
+create or replace function admin_resuelve_correccion(p_id uuid, p_aprobar boolean)
+returns void language plpgsql security definer set search_path = public as $$
+declare c binomio_correccion;
+begin
+  if not es_admin() then raise exception 'Solo el administrador' using errcode = '42501'; end if;
+  select * into c from binomio_correccion where id = p_id and estado = 'pendiente';
+  if c is null then raise exception 'Corrección inexistente o ya resuelta'; end if;
+  if p_aprobar then
+    update binomio set
+      guia = coalesce(c.cambios->>'guia', guia), perro = coalesce(c.cambios->>'perro', perro),
+      variedad = coalesce(c.cambios->>'variedad', variedad), foto_url = coalesce(c.cambios->>'foto_url', foto_url),
+      actualizado_en = now()
+    where id = c.binomio_id;
+  end if;
+  update binomio_correccion set estado = case when p_aprobar then 'aprobada' else 'rechazada' end, resuelta_en = now() where id = p_id;
+end $$;
+
+-- ---------- Datos para la app (misma forma que datos/ejemplo/*.json) ----------
+
+create or replace function datos_campeonato(p_id text)
+returns jsonb language sql stable security definer set search_path = public as $$
+  select jsonb_build_object(
+    'campeonato', (select jsonb_build_object('id', c.id, 'nombre', c.nombre, 'sede', c.sede, 'desde', to_char(c.desde, 'YYYY-MM-DD'), 'hasta', to_char(c.hasta, 'YYYY-MM-DD')) from campeonato c where c.id = p_id),
+    'geo', (select c.geo from campeonato c where c.id = p_id),
+    'disciplinas', coalesce((select jsonb_agg(jsonb_build_object('id', d.id, 'nombre', d.nombre, 'tipo', d.tipo, 'campoId', d.campo_id, 'categorias', d.categorias) order by d.orden, d.id) from disciplina d where d.campeonato_id = p_id), '[]'::jsonb),
+    'campos', coalesce((select jsonb_agg(jsonb_build_object('id', k.id, 'nombre', k.nombre, 'x', k.x, 'y', k.y, 'etiqueta', k.etiqueta, 'videoUrl', k.video_url, 'lat', k.lat, 'lng', k.lng) order by k.id) from campo k where k.campeonato_id = p_id), '[]'::jsonb),
+    'binomios', coalesce((select jsonb_agg(jsonb_build_object('id', b.id, 'disciplinaId', b.disciplina_id, 'dorsal', b.dorsal, 'pais', b.pais, 'guia', b.guia, 'perro', b.perro, 'variedad', b.variedad, 'categoria', b.categoria, 'fotoUrl', b.foto_url, 'estado', b.estado) order by b.disciplina_id, b.dorsal) from binomio b where b.campeonato_id = p_id), '[]'::jsonb),
+    'salidas', coalesce((select jsonb_agg(jsonb_build_object('id', s.id, 'disciplinaId', s.disciplina_id, 'binomioId', s.binomio_id, 'fase', s.fase, 'dia', to_char(s.dia, 'YYYY-MM-DD'), 'campoId', s.campo_id, 'orden', s.orden, 'horaPrevista', to_char(s.hora_prevista, 'HH24:MI'), 'estado', s.estado, 'horaEntrada', s.hora_entrada, 'horaSalida', s.hora_salida) order by s.dia, s.campo_id, s.orden) from salida s where s.campeonato_id = p_id), '[]'::jsonb),
+    'calificaciones', coalesce((select jsonb_agg(jsonb_build_object('salidaId', q.salida_id, 'total', q.total, 'detalle', q.detalle)) from calificacion q join salida s on s.id = q.salida_id where s.campeonato_id = p_id), '[]'::jsonb),
+    'actividades', coalesce((select jsonb_agg(jsonb_build_object('id', a.id, 'nombre', a.nombre, 'dia', to_char(a.dia, 'YYYY-MM-DD'), 'hora', to_char(a.hora, 'HH24:MI'), 'lugar', a.lugar) order by a.dia, a.hora) from actividad a where a.campeonato_id = p_id), '[]'::jsonb),
+    'puntos', coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'tipo', p.tipo, 'nombre', p.nombre, 'x', p.x, 'y', p.y, 'lat', p.lat, 'lng', p.lng)) from punto_plano p where p.campeonato_id = p_id), '[]'::jsonb),
+    'enlaces', coalesce((select jsonb_agg(jsonb_build_object('id', e.id, 'nombre', e.nombre, 'url', e.url) order by e.orden) from enlace e where e.campeonato_id = p_id), '[]'::jsonb),
+    'avisos', coalesce((select jsonb_agg(jsonb_build_object('id', v.id, 'fecha', v.fecha, 'texto', v.texto, 'disciplinaId', v.disciplina_id) order by v.fecha desc) from aviso v where v.campeonato_id = p_id and v.publicado), '[]'::jsonb),
+    'generado', now()
+  );
+$$;
+
+-- ---------- Importación (plantillas de Excel) ----------
+-- p_json: {"binomios":[{disciplinaId,dorsal,pais,categoria,guia,perro,variedad}], "salidas":[{disciplinaId,dorsal,fase,dia,campoId,orden,horaPrevista}]}
+-- Crea o actualiza; no toca fotos, estados, calificaciones ni seguidores. Todo o nada.
+create or replace function importar(p_campeonato text, p_json jsonb)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  b jsonb; s jsonb; n_crear int := 0; n_cambiar int := 0; n_igual int := 0; existente binomio; existente_s salida; bid uuid; k text;
+begin
+  if not es_admin() then raise exception 'Solo el administrador puede importar' using errcode = '42501'; end if;
+  if not exists (select 1 from campeonato where id = p_campeonato) then raise exception 'Campeonato % inexistente', p_campeonato; end if;
+
+  -- Dorsal repetido dentro del propio archivo: se para antes de tocar nada
+  if (select count(*) - count(distinct (x->>'disciplinaId') || '#' || (x->>'dorsal')) from jsonb_array_elements(coalesce(p_json->'binomios', '[]'::jsonb)) x) > 0 then
+    raise exception 'Dorsal repetido dentro del archivo de participantes';
+  end if;
+  if (select count(*) - count(distinct (x->>'disciplinaId') || '#' || (x->>'dorsal') || '#' || lower(coalesce(x->>'fase','Único'))) from jsonb_array_elements(coalesce(p_json->'salidas', '[]'::jsonb)) x) > 0 then
+    raise exception 'Salida repetida (mismo dorsal y fase) dentro del archivo de sorteo';
+  end if;
+
+  for b in select * from jsonb_array_elements(coalesce(p_json->'binomios', '[]'::jsonb)) loop
+    if not exists (select 1 from disciplina where campeonato_id = p_campeonato and id = b->>'disciplinaId') then
+      raise exception 'Disciplina % no existe en %', b->>'disciplinaId', p_campeonato;
+    end if;
+    select * into existente from binomio where campeonato_id = p_campeonato and disciplina_id = b->>'disciplinaId' and dorsal = (b->>'dorsal')::int;
+    if existente is null then
+      insert into binomio (campeonato_id, disciplina_id, dorsal, pais, guia, perro, variedad, categoria)
+      values (p_campeonato, b->>'disciplinaId', (b->>'dorsal')::int, upper(b->>'pais'), b->>'guia', b->>'perro', nullif(b->>'variedad',''), nullif(b->>'categoria',''));
+      n_crear := n_crear + 1;
+    elsif existente.pais is distinct from upper(b->>'pais') or existente.guia is distinct from (b->>'guia') or existente.perro is distinct from (b->>'perro')
+          or existente.variedad is distinct from nullif(b->>'variedad','') or existente.categoria is distinct from nullif(b->>'categoria','') then
+      update binomio set pais = upper(b->>'pais'), guia = b->>'guia', perro = b->>'perro', variedad = nullif(b->>'variedad',''), categoria = nullif(b->>'categoria',''), actualizado_en = now()
+      where id = existente.id;
+      n_cambiar := n_cambiar + 1;
+    else
+      n_igual := n_igual + 1;
+    end if;
+  end loop;
+
+  for s in select * from jsonb_array_elements(coalesce(p_json->'salidas', '[]'::jsonb)) loop
+    select id into bid from binomio where campeonato_id = p_campeonato and disciplina_id = s->>'disciplinaId' and dorsal = (s->>'dorsal')::int;
+    if bid is null then raise exception 'El dorsal % de % no está en participantes', s->>'dorsal', s->>'disciplinaId'; end if;
+    if not exists (select 1 from campo where campeonato_id = p_campeonato and id = s->>'campoId') then raise exception 'El campo % no existe', s->>'campoId'; end if;
+    select * into existente_s from salida where binomio_id = bid and lower(fase) = lower(coalesce(s->>'fase','Único'));
+    if existente_s is null then
+      insert into salida (campeonato_id, disciplina_id, binomio_id, fase, dia, campo_id, orden, hora_prevista)
+      values (p_campeonato, s->>'disciplinaId', bid, coalesce(s->>'fase','Único'), (s->>'dia')::date, s->>'campoId', (s->>'orden')::int, (s->>'horaPrevista')::time);
+      n_crear := n_crear + 1;
+    elsif existente_s.dia <> (s->>'dia')::date or existente_s.campo_id <> (s->>'campoId') or existente_s.orden <> (s->>'orden')::int or existente_s.hora_prevista <> (s->>'horaPrevista')::time then
+      update salida set dia = (s->>'dia')::date, campo_id = s->>'campoId', orden = (s->>'orden')::int, hora_prevista = (s->>'horaPrevista')::time, actualizado_en = now()
+      where id = existente_s.id;
+      n_cambiar := n_cambiar + 1;
+    else
+      n_igual := n_igual + 1;
+    end if;
+  end loop;
+
+  insert into accion (id, campeonato_id, tipo, datos, autor)
+  values (gen_random_uuid(), p_campeonato, 'importar', jsonb_build_object('creados', n_crear, 'cambiados', n_cambiar, 'iguales', n_igual), auth.uid());
+  return jsonb_build_object('creados', n_crear, 'cambiados', n_cambiar, 'iguales', n_igual);
+end $$;
+
+-- ---------- Acciones de pista ----------
+-- p: {"id": uuid del móvil, "campeonatoId", "disciplinaId", "salidaId", "tipo", "datos": {...}, "horaMovil": iso}
+-- Tipos: entra, termina, salta, reincorpora, noPresentado, retirado, descalificado, calificar, deshacer.
+-- (retraso y pausa llegan con el panel de operador, entrega 3.)
+create or replace function aplicar_accion(p jsonb)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  s salida; q calificacion; a accion; insertada boolean; hora timestamptz; ultima accion; antes jsonb; siguiente uuid;
+begin
+  if (p->>'disciplinaId') is null or not puede_operar(p->>'disciplinaId') then
+    raise exception 'Sin permiso para operar en esta disciplina' using errcode = '42501';
+  end if;
+  hora := coalesce((p->>'horaMovil')::timestamptz, now());
+
+  insert into accion (id, campeonato_id, disciplina_id, salida_id, tipo, datos, autor, hora_movil)
+  values ((p->>'id')::uuid, p->>'campeonatoId', p->>'disciplinaId', (p->>'salidaId')::uuid, p->>'tipo', coalesce(p->'datos', '{}'::jsonb), auth.uid(), hora)
+  on conflict (id) do nothing;
+  get diagnostics insertada = row_count > 0;
+  if not insertada then return jsonb_build_object('repetida', true); end if;
+
+  if p->>'tipo' = 'deshacer' then
+    select * into ultima from accion where autor = auth.uid() and campeonato_id = p->>'campeonatoId' and disciplina_id = p->>'disciplinaId'
+      and tipo not in ('deshacer','importar') and not deshecha order by creada_en desc limit 1;
+    if ultima is null then raise exception 'Nada que deshacer'; end if;
+    if ultima.tipo = 'calificar' then
+      if ultima.antes is null or ultima.antes = 'null'::jsonb then delete from calificacion where salida_id = ultima.salida_id;
+      else update calificacion set total = (ultima.antes->>'total')::numeric, detalle = ultima.antes->'detalle', actualizado_en = now() where salida_id = ultima.salida_id; end if;
+    else
+      update salida set estado = ultima.antes->>'estado', hora_entrada = (ultima.antes->>'hora_entrada')::timestamptz, hora_salida = (ultima.antes->>'hora_salida')::timestamptz, actualizado_en = now()
+      where id = ultima.salida_id;
+      if (ultima.datos->>'siguienteId') is not null then
+        update salida set estado = 'pendiente', hora_entrada = null, actualizado_en = now() where id = (ultima.datos->>'siguienteId')::uuid and estado = 'enPista';
+      end if;
+    end if;
+    update accion set deshecha = true where id = ultima.id;
+    update accion set datos = datos || jsonb_build_object('deshizo', ultima.id) where id = (p->>'id')::uuid;
+    return jsonb_build_object('deshecha', ultima.id, 'tipo', ultima.tipo);
+  end if;
+
+  select * into s from salida where id = (p->>'salidaId')::uuid and disciplina_id = p->>'disciplinaId';
+  if s is null then raise exception 'Salida inexistente'; end if;
+
+  if p->>'tipo' = 'calificar' then
+    select * into q from calificacion where salida_id = s.id;
+    antes := case when q is null then 'null'::jsonb else jsonb_build_object('total', q.total, 'detalle', q.detalle) end;
+    insert into calificacion (salida_id, total, detalle) values (s.id, (p->'datos'->>'total')::numeric, coalesce(p->'datos'->'detalle', '{}'::jsonb))
+    on conflict (salida_id) do update set total = excluded.total, detalle = excluded.detalle, actualizado_en = now();
+    update accion set antes = antes where id = (p->>'id')::uuid;
+    return jsonb_build_object('ok', true);
+  end if;
+
+  antes := jsonb_build_object('estado', s.estado, 'hora_entrada', s.hora_entrada, 'hora_salida', s.hora_salida);
+  case p->>'tipo'
+    when 'entra' then update salida set estado = 'enPista', hora_entrada = hora, actualizado_en = now() where id = s.id;
+    when 'termina' then
+      update salida set estado = 'terminado', hora_salida = hora, hora_entrada = coalesce(hora_entrada, hora), actualizado_en = now() where id = s.id;
+      -- el siguiente pendiente del mismo campo y día pasa a pista
+      select id into siguiente from salida where campeonato_id = s.campeonato_id and campo_id = s.campo_id and dia = s.dia and estado = 'pendiente' and orden > s.orden order by orden limit 1;
+      if siguiente is not null then
+        update salida set estado = 'enPista', hora_entrada = hora, actualizado_en = now() where id = siguiente;
+        update accion set datos = datos || jsonb_build_object('siguienteId', siguiente) where id = (p->>'id')::uuid;
+      end if;
+    when 'salta' then update salida set estado = 'saltado', actualizado_en = now() where id = s.id;
+    when 'reincorpora' then update salida set estado = 'pendiente', hora_entrada = null, hora_salida = null, actualizado_en = now() where id = s.id;
+    when 'noPresentado' then update salida set estado = 'noPresentado', actualizado_en = now() where id = s.id;
+    when 'retirado' then update salida set estado = 'retirado', actualizado_en = now() where id = s.id;
+    when 'descalificado' then update salida set estado = 'descalificado', actualizado_en = now() where id = s.id;
+    else raise exception 'Tipo de acción desconocido: %', p->>'tipo';
+  end case;
+  update accion set antes = antes where id = (p->>'id')::uuid;
+  return jsonb_build_object('ok', true);
+end $$;
+
+-- Permisos de ejecución: el público solo lee datos; lo demás, usuarios identificados (las funciones comprueban el perfil).
+revoke all on function datos_campeonato(text) from public;
+grant execute on function datos_campeonato(text) to anon, authenticated;
+revoke all on function importar(text, jsonb) from public, anon;
+grant execute on function importar(text, jsonb) to authenticated;
+revoke all on function aplicar_accion(jsonb) from public, anon;
+grant execute on function aplicar_accion(jsonb) to authenticated;
+revoke all on function admin_perfil(text, text, text, text[], boolean) from public, anon;
+grant execute on function admin_perfil(text, text, text, text[], boolean) to authenticated;
+revoke all on function jefe_corrige_binomio(uuid, jsonb) from public, anon;
+grant execute on function jefe_corrige_binomio(uuid, jsonb) to authenticated;
+revoke all on function admin_resuelve_correccion(uuid, boolean) from public, anon;
+grant execute on function admin_resuelve_correccion(uuid, boolean) to authenticated;
+revoke all on function mi_perfil() from public, anon;
+grant execute on function mi_perfil() to authenticated;
+grant execute on function es_admin() to anon, authenticated;
+grant execute on function puede_operar(text) to authenticated;

@@ -7,3 +7,4 @@ node_modules/
 .superpowers/
 herramientas/recortar
 pruebas/recursos/*.xlsx
+db/_todo.sql

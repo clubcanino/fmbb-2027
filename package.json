@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node --test \"pruebas/*.test.mjs\"",
     "servir": "python3 -m http.server 8780",
-    "huella": "node herramientas/huella-sw.mjs"
+    "huella": "node herramientas/huella-sw.mjs",
+    "sql": "node herramientas/datos-iniciales-sql.mjs && node herramientas/juntar-sql.mjs"
   }
 }
