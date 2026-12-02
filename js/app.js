@@ -2,7 +2,7 @@ import { cargarIdioma, detectarIdioma, idiomaGuardado, guardarIdioma, idiomaActu
 import { cargarDatos, validarDatos } from "./datos.js";
 import { urlDatos, esEjemplo, cargadorDatos } from "./supabase.js";
 import { iniciarRefresco } from "./refresco.js";
-import { iniciarRouter } from "./router.js";
+import { iniciarRouter, seccionDesdeHash } from "./router.js";
 import { pantallaAhora } from "./pantallas/ahora.js";
 import { pantallaHorarios } from "./pantallas/horarios.js";
 import { pantallaEquipos } from "./pantallas/equipos.js";
@@ -73,7 +73,9 @@ async function arrancar() {
   ctx.recargarDatos = async () => { ctx.datos = await cargarDatos(DATOS_URL, cargadorDatos); refresco?.marcar(ctx.datos); pintar(); };
   // Directo: con datos del servidor, se consulta cada 10 s mientras la pestaña está a la vista
   if (!esEjemplo(origen)) {
-    refresco = iniciarRefresco({ cargar: () => cargarDatos(DATOS_URL, cargadorDatos), alCambiar: (nuevos) => { ctx.datos = nuevos; pintar(); } });
+    // Solo repinta solo las pantallas públicas; administración y pista recargan ellas mismas
+    const publica = () => !["admin", "pista"].includes(seccionDesdeHash(location.hash));
+    refresco = iniciarRefresco({ cargar: () => cargarDatos(DATOS_URL, cargadorDatos), alCambiar: (nuevos) => { ctx.datos = nuevos; pintar(); }, puedeRepintar: publica });
     refresco.marcar(datos);
   }
   // Selector de idioma de la cabecera: cambia y repinta sin recargar

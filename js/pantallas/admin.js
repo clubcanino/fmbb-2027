@@ -196,7 +196,7 @@ export function pantallaAdmin(raiz, ctx) {
     return;
   }
   if (!estado.sesion) return pantallaEntrada(raiz, repintar);
-  if (ctx.params[0] === "cuentas") return pantallaCuentas(raiz, { ...ctx, perfil: estado.perfil });
+  if (ctx.params[0] === "cuentas") return pantallaCuentas(raiz, Object.assign(Object.create(ctx), { perfil: estado.perfil }));
   const plan = estado.plan;
   montar(raiz,
     titulo(t("admin.menu"), "#/mas"),
