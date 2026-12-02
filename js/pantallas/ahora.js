@@ -60,7 +60,7 @@ function tarjetaCampo(c, e, datos) {
   const idioma = idiomaActual();
   return el("div", { class: "tarjeta" },
     el("div", { class: "cabecera" },
-      el("h3", {}, c.nombre, disc ? ` · ${disc.nombre}` : ""),
+      el("h3", {}, c.nombre, disc && disc.nombre !== c.nombre ? ` · ${disc.nombre}` : ""),
       el("span", { class: `etiqueta ${e.retrasoMin > 0 ? "naranja" : "verde"}${e.sinActividad ? " gris" : ""}` }, textoRetraso(e)),
     ),
     e.estimado && !e.sinActividad ? el("div", { class: "secundario-texto" }, t("ahora.estimado")) : null,
@@ -83,7 +83,7 @@ function ordenSalida(campo, e, datos) {
   const lista = disc ? ordenDelDia(disc.id, e.dia, datos).filter((s) => s.campoId === campo.id) : [];
   const idioma = idiomaActual();
   return el("div", {},
-    titulo(`${campo.nombre}${disc ? " · " + disc.nombre : ""}`, campo.id === "estructura" ? "#/premiaciones" : "#/ahora"),
+    titulo(`${campo.nombre}${disc && disc.nombre !== campo.nombre ? " · " + disc.nombre : ""}`, campo.id === "estructura" ? "#/premiaciones" : "#/ahora"),
     el("div", { class: "secundario-texto" }, textoRetraso(e), e.estimado && !e.sinActividad ? ` · ${t("ahora.estimado")}` : ""),
     el("div", { class: "tarjeta" },
       el("div", { class: "secundario-texto" }, t("campo.enPistaAhora")),

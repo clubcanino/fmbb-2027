@@ -30,8 +30,8 @@ Marcada por Santi sobre el plano ilustrado. El plano que usa la app es `plano_ba
 |---|---|
 | Verde 2 (franja grande junto a la playa) | Hotel |
 | Verde 1 (pista pequeña) | Campo de obediencia |
-| Lila 1 (pista pequeña contigua) | Pista de Agility (corrección de Santi, 02-12-2026) |
-| Campo de fútbol (sin marcar) | Se deja tal cual: campo de Mondioring |
+| Lila 1 (pista pequeña contigua) | Agility (pista lila 1) (corrección de Santi, 02-12-2026) |
+| Mondioring (campo de fútbol) (sin marcar) | Se deja tal cual: campo de Mondioring |
 | Rojo 1 (estadio) | Ceremonia de apertura y competición de IGP |
 | Rojo 2 (edificio junto al estadio) | Village y atención al visitante y al competidor |
 | Lila 2 (edificio alargado junto al estadio) | Concentración, premiaciones y exposición de estructura |

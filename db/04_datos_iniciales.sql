@@ -5,13 +5,13 @@ insert into campeonato (id, nombre, sede, desde, hasta, geo, actual, oficina) va
 on conflict (id) do update set nombre = excluded.nombre, sede = excluded.sede, desde = excluded.desde, hasta = excluded.hasta, geo = excluded.geo, oficina = coalesce(campeonato.oficina, excluded.oficina);
 insert into campo (campeonato_id, id, nombre, x, y, etiqueta, video_url, lat, lng) values ('nacionales-2027', 'estadio', 'Estadio', 40, 84, 'arriba', 'https://example.org/directo/estadio', 36.47012, -6.20745)
 on conflict (campeonato_id, id) do update set nombre = excluded.nombre, x = excluded.x, y = excluded.y, etiqueta = excluded.etiqueta, lat = excluded.lat, lng = excluded.lng;
-insert into campo (campeonato_id, id, nombre, x, y, etiqueta, video_url, lat, lng) values ('nacionales-2027', 'futbol', 'Campo de fútbol', 57.5, 66, 'derecha', 'https://example.org/directo/futbol', 36.46988, -6.2093)
+insert into campo (campeonato_id, id, nombre, x, y, etiqueta, video_url, lat, lng) values ('nacionales-2027', 'futbol', 'Mondioring', 57.5, 66, 'derecha', 'https://example.org/directo/futbol', 36.46988, -6.2093)
 on conflict (campeonato_id, id) do update set nombre = excluded.nombre, x = excluded.x, y = excluded.y, etiqueta = excluded.etiqueta, lat = excluded.lat, lng = excluded.lng;
-insert into campo (campeonato_id, id, nombre, x, y, etiqueta, video_url, lat, lng) values ('nacionales-2027', 'obediencia', 'Campo de obediencia', 62.5, 55, 'derecha', null, 36.46953, -6.210044)
+insert into campo (campeonato_id, id, nombre, x, y, etiqueta, video_url, lat, lng) values ('nacionales-2027', 'obediencia', 'Obediencia', 62.5, 55, 'derecha', null, 36.46953, -6.210044)
 on conflict (campeonato_id, id) do update set nombre = excluded.nombre, x = excluded.x, y = excluded.y, etiqueta = excluded.etiqueta, lat = excluded.lat, lng = excluded.lng;
-insert into campo (campeonato_id, id, nombre, x, y, etiqueta, video_url, lat, lng) values ('nacionales-2027', 'pista-agility', 'Pista de Agility', 55.5, 55, 'izquierda', null, 36.469281, -6.209569)
+insert into campo (campeonato_id, id, nombre, x, y, etiqueta, video_url, lat, lng) values ('nacionales-2027', 'pista-agility', 'Agility', 55.5, 55, 'izquierda', null, 36.469281, -6.209569)
 on conflict (campeonato_id, id) do update set nombre = excluded.nombre, x = excluded.x, y = excluded.y, etiqueta = excluded.etiqueta, lat = excluded.lat, lng = excluded.lng;
-insert into campo (campeonato_id, id, nombre, x, y, etiqueta, video_url, lat, lng) values ('nacionales-2027', 'estructura', 'Sala de exposición', 60, 87, 'derecha', null, 36.470977, -6.208696)
+insert into campo (campeonato_id, id, nombre, x, y, etiqueta, video_url, lat, lng) values ('nacionales-2027', 'estructura', 'Pabellón cubierto', 60, 87, 'derecha', null, 36.470977, -6.208696)
 on conflict (campeonato_id, id) do update set nombre = excluded.nombre, x = excluded.x, y = excluded.y, etiqueta = excluded.etiqueta, lat = excluded.lat, lng = excluded.lng;
 insert into disciplina (campeonato_id, id, nombre, tipo, campo_id, categorias, orden) values ('nacionales-2027', 'igp', 'IGP', 'IGP', 'estadio', '["IGP 3"]'::jsonb, 0)
 on conflict (campeonato_id, id) do update set nombre = excluded.nombre, tipo = excluded.tipo, campo_id = excluded.campo_id, categorias = excluded.categorias, orden = excluded.orden;

@@ -105,7 +105,7 @@ function panel(ctx, repintar) {
   const clasePendientes = !navigator.onLine ? "sinred" : estado.pendientes ? "pendiente" : "";
   return [
     el("div", { class: "pista-cabecera" },
-      titulo(`${d?.nombre || disc} · ${campo?.nombre || ""}`, "#/pista"),
+      titulo(campo?.nombre && campo.nombre !== d?.nombre ? `${d?.nombre || disc} · ${campo.nombre}` : `${d?.nombre || disc}`, "#/pista"),
       el("span", { class: `pista-red ${clasePendientes}` }, !navigator.onLine ? t("pista.sinRed") : estado.enviando ? t("pista.enviando") : estado.pendientes ? t("pista.pendientes", { n: estado.pendientes }) : t("pista.todoEnviado")),
     ),
     el("div", { class: "secundario-texto" }, formatoDia(dia, idioma), " · ", e.retrasoMin > 0 ? t("ahora.retraso", { n: e.retrasoMin }) : t("ahora.sinRetraso"),

@@ -80,7 +80,7 @@
   },
   {
    "id": "futbol",
-   "nombre": "Campo de fútbol",
+   "nombre": "Mondioring",
    "x": 57.5,
    "y": 66,
    "etiqueta": "derecha",
@@ -90,7 +90,7 @@
   },
   {
    "id": "obediencia",
-   "nombre": "Campo de obediencia",
+   "nombre": "Obediencia",
    "x": 62.5,
    "y": 55,
    "etiqueta": "derecha",
@@ -100,7 +100,7 @@
   },
   {
    "id": "pista-agility",
-   "nombre": "Pista de Agility",
+   "nombre": "Agility",
    "x": 55.5,
    "y": 55,
    "etiqueta": "izquierda",
@@ -110,7 +110,7 @@
   },
   {
    "id": "estructura",
-   "nombre": "Sala de exposición",
+   "nombre": "Pabellón cubierto",
    "x": 60,
    "y": 87,
    "etiqueta": "derecha",

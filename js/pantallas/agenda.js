@@ -31,7 +31,7 @@ function entrada(e, ahora, idioma) {
       el("b", {}, enPista ? "●" : cuentaAtras(ms)),
       el("small", {}, enPista ? t("agenda.ahoraMismo") : `${formatoDia(e.salida.dia, idioma)} ${horaCorta(e.horaEstimada, idioma)}`),
     ),
-    el("div", {}, fichaBinomio(e.binomio), el("div", { class: "donde" }, `${e.disciplina?.nombre || ""} · ${e.salida.fase} · ${e.campo?.nombre || ""} · `, enPista ? t("agenda.ahoraMismo") : e.pendientesDelante ? t("agenda.porDelante", { n: e.pendientesDelante }) : t("agenda.nadiePorDelante"), e.estimado && !enPista ? ` · ${t("ahora.estimado")}` : "")),
+    el("div", {}, fichaBinomio(e.binomio), el("div", { class: "donde" }, `${e.disciplina?.nombre || ""} · ${e.salida.fase}${e.campo?.nombre && e.campo.nombre !== e.disciplina?.nombre ? " · " + e.campo.nombre : ""} · `, enPista ? t("agenda.ahoraMismo") : e.pendientesDelante ? t("agenda.porDelante", { n: e.pendientesDelante }) : t("agenda.nadiePorDelante"), e.estimado && !enPista ? ` · ${t("ahora.estimado")}` : "")),
     el("span", { class: "secundario-texto" }, "›"),
   );
 }
