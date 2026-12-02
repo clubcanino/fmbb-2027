@@ -40,3 +40,12 @@
   position: absolute; transform: translate(-50%, -50%); width: 18px; height: 18px; border-radius: 50%;
   background: #1A73E8; border: 3px solid var(--blanco); box-shadow: 0 0 0 6px rgba(26, 115, 232, 0.25), var(--sombra);
 }
+
+/* Burbujas de «Ahora»: icono redondo (como los servicios de «Más») con el nombre debajo y el dorsal en pista como insignia */
+.plano .burbuja { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--oscuro); min-width: 44px; min-height: 44px; }
+.plano .burbuja .servicio { position: static; transform: none; width: 38px; height: 38px; font-size: 1.1rem; }
+.plano .burbuja .burbuja-nombre { margin-top: 2px; font-family: var(--titular); text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.03em; background: rgba(255,255,255,0.85); padding: 0 0.3rem; border-radius: 4px; white-space: nowrap; }
+.plano .burbuja.activa .servicio { border-color: var(--amarillo); box-shadow: 0 0 0 4px rgba(255, 230, 0, 0.55), var(--sombra); }
+.plano .burbuja.enpista .servicio { border-color: var(--verde); }
+.plano .burbuja .insignia { position: absolute; top: -8px; right: -10px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: var(--verde); color: var(--blanco); font-family: var(--titular); font-size: 0.75rem; display: flex; align-items: center; justify-content: center; }
+.plano .burbuja .servicio { position: relative; }

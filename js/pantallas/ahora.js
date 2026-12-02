@@ -27,6 +27,8 @@ export function marcoPlano(dibujo) {
   return marco;
 }
 
+const ICONO_DISCIPLINA = { IGP: "🛡️", Mondioring: "🦺", Agility: "🐕", Belleza: "🎀", Obediencia: "🎯", Canicross: "🏃" };
+
 export function plano(datos, estados, campoActivo) {
   return el("div", { class: "plano" },
     el("img", { src: "assets/plano.jpg", alt: datos.campeonato.sede, width: 1600, height: 828 }),
@@ -34,13 +36,14 @@ export function plano(datos, estados, campoActivo) {
       const e = estados.get(c.id);
       const disc = disciplinaDeCampo(c, datos, e);
       const destino = c.id === "estructura" ? "#/premiaciones" : `#/ahora/${c.id}`;
-      return el("a", { class: `campo-punto lado-${c.etiqueta || "arriba"}${c.id === campoActivo ? " activo" : ""}`, href: destino, style: { left: `${c.x * FACTOR_DEPORTIVO}%`, top: `${c.y}%` } },
-        el("span", { class: "globo" }, c.nombre, disc ? el("small", {}, disc.nombre, e.enPista ? ` · ${e.enPista.binomio?.dorsal ?? ""}` : "") : null),
-        el("span", { class: "pin" }),
+      const icono = c.id === "estructura" ? "🏆" : (disc && ICONO_DISCIPLINA[disc.tipo]) || "📍";
+      return el("a", { class: `burbuja${c.id === campoActivo ? " activa" : ""}${e.enPista ? " enpista" : ""}`, href: destino, style: { left: `${c.x * FACTOR_DEPORTIVO}%`, top: `${c.y}%` }, title: c.nombre },
+        el("span", { class: "servicio" }, icono, e.enPista ? el("span", { class: "insignia" }, e.enPista.binomio?.dorsal ?? "") : null),
+        el("span", { class: "burbuja-nombre" }, disc ? disc.nombre : c.nombre),
       );
     }),
-    (datos.puntos || []).filter((p) => p.tipo === "village").map((p) => el("a", { class: "campo-punto lado-derecha", href: "#/oficina", style: { left: `${p.x}%`, top: `${p.y}%` } },
-      el("span", { class: "globo", style: { background: "var(--oscuro)" } }, "🪪 ", t("oficina.titulo")), el("span", { class: "pin", style: { borderRightColor: "var(--oscuro)" } }))),
+    (datos.puntos || []).filter((p) => p.tipo === "village").map((p) => el("a", { class: "burbuja", href: "#/oficina", style: { left: `${p.x}%`, top: `${p.y}%` }, title: t("oficina.titulo") },
+      el("span", { class: "servicio" }, "🪪"), el("span", { class: "burbuja-nombre" }, t("oficina.titulo")))),
   );
 }
 
