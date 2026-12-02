@@ -188,3 +188,5 @@ table.clasificacion td.num { text-align: right; font-variant-numeric: tabular-nu
 .azulejo .nombre { font-family: var(--titular); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.03em; line-height: 1.1; }
 .azulejo .contador { position: absolute; top: -8px; right: -14px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--granate); color: var(--blanco); font-family: var(--titular); font-size: 0.75rem; display: flex; align-items: center; justify-content: center; }
 .azulejo:active { background: var(--claro); }
+
+.expositor.patrocinador img { border-radius: 10px; background: var(--blanco); }

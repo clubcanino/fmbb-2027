@@ -13,7 +13,7 @@ export function tarjetaPatrocinador(s, ctx, grande = false) {
     s.logo ? el("span", { class: "nombre" }, s.nombre) : el("span", { class: "secundario-texto" }, t("patrocinadores.sinLogo")),
     nombresDisc.length ? el("span", { class: "secundario-texto" }, t("patrocinadores.porDisciplina"), " ", nombresDisc.join(", "), s.nota ? ` · ${s.nota}` : "") : s.nota ? el("span", { class: "secundario-texto" }, s.nota) : null,
   ];
-  return s.web ? el("a", { class: "expositor", href: s.web, target: "_blank", rel: "noopener" }, ...dentro) : el("div", { class: "expositor" }, ...dentro);
+  return s.web ? el("a", { class: "expositor patrocinador", href: s.web, target: "_blank", rel: "noopener" }, ...dentro) : el("div", { class: "expositor patrocinador" }, ...dentro);
 }
 
 /** Patrocinadores de una disciplina (para su directo y sus resultados). */
