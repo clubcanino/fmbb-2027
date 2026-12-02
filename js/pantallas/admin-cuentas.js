@@ -1,7 +1,8 @@
 // Cuentas de la organización (#/admin/cuentas). Solo el administrador. Todo pasa por admin_perfil() en la base de datos.
 import { t } from "../i18n.js";
 import { el, montar, titulo, bandera, nombrePais } from "../ui.js";
-import { rpc, cliente } from "../sesion.js";
+import { rpc } from "../sesion.js";
+import { cliente } from "../supabase.js";
 
 const ROLES = ["admin", "operador", "comunicacion", "jefe_equipo"];
 const etiquetaRol = (r) => t({ admin: "admin.rolAdmin", operador: "admin.rolOperador", comunicacion: "admin.rolComunicacion", jefe_equipo: "admin.rolJefe" }[r] || "admin.rol");
