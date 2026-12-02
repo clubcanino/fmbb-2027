@@ -1,5 +1,5 @@
 // Service worker: la app funciona sin cobertura. Caché primero para la app; red primero para los datos.
-const VERSION = "e1-b57a8e2d";
+const VERSION = "e1-ab212b2f";
 const CACHE = `fmbb-${VERSION}`;
 const PRECACHE = [
   "./",

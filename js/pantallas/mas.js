@@ -18,10 +18,11 @@ function seccionFeria(feria) {
   ];
 }
 
+let feria = null; // se carga una vez; mientras llega, la sección no aparece
 export function pantallaMas(raiz, ctx) {
   const { datos } = ctx;
   let dibujo;
-  if (!ctx.feria) { cargarFeria().then((f) => { ctx.feria = f; if (location.hash.startsWith("#/mas")) ctx.repintar(); }); }
+  if (!feria) { cargarFeria().then((f) => { feria = f; if (location.hash.startsWith("#/mas")) ctx.repintar(); }); }
   const tipos = [...new Set(datos.puntos.map((p) => p.tipo))];
   const tipo = tipos.includes(ctx.params[0]) ? ctx.params[0] : null;
   const puntos = tipo ? datos.puntos.filter((p) => p.tipo === tipo) : datos.puntos;
@@ -40,7 +41,7 @@ export function pantallaMas(raiz, ctx) {
     el("div", { class: "tarjeta" }, puntos.map((p) => el("div", { class: "fila" }, el("span", { class: "bandera" }, ICONO[p.tipo] || "•"), el("div", { style: { flex: 1 } }, el("div", { class: "guia" }, p.nombre), el("div", { class: "secundario-texto" }, t(`servicio.${p.tipo}`))), p.lat != null ? el("a", { href: enlaceGoogleMaps(p.lat, p.lng), target: "_blank", rel: "noopener", class: "boton secundario", style: { minHeight: "40px", padding: "0 0.7rem" } }, "🗺") : null))),
     el("h3", {}, t("agenda.titulo")),
     el("p", {}, el("a", { class: "boton secundario", href: "#/agenda" }, "★ ", t("agenda.ver"))),
-    ctx.feria ? seccionFeria(ctx.feria) : null,
+    feria ? seccionFeria(feria) : null,
     el("h3", {}, t("mas.enlaces")),
     el("div", { class: "tarjeta" }, datos.enlaces.map((e) => el("a", { class: "fila", href: e.url, target: "_blank", rel: "noopener", style: { textDecoration: "none" } }, el("span", { style: { flex: 1, fontWeight: 600 } }, e.nombre), "↗"))),
     el("h3", {}, t("mas.avisos")),
