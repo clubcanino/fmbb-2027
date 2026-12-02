@@ -66,6 +66,7 @@ const AZULEJOS = [
   { id: "ayuntamiento", logo: "marca/logos/san_fernando-peq.png", clave: "ayuntamiento.titulo", href: "#/ayuntamiento" },
   { id: "feria", icono: "🎪", clave: "feria.titulo" },
   { id: "restauracion", icono: "🍽️", clave: "restauracion.titulo" },
+  { id: "patrocinadores", icono: "🤝", clave: "patrocinadores.titulo", href: "#/patrocinadores" },
   { id: "enlaces", icono: "🔗", clave: "mas.enlaces" },
   { id: "avisos", icono: "📣", clave: "mas.avisos" },
   { id: "idioma", icono: "🌐", clave: "mas.idioma" },

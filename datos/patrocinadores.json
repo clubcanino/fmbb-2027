@@ -1,0 +1,16 @@
+{
+  "niveles": [
+    { "id": "principal", "nombre": "Patrocinador principal", "patrocinadores": [] },
+    { "id": "oro", "nombre": "Oro", "patrocinadores": [] },
+    { "id": "plata", "nombre": "Plata", "patrocinadores": [] },
+    { "id": "colaboradores", "nombre": "Colaboradores", "patrocinadores": [
+      { "id": "galican", "nombre": "Galican", "logo": null, "web": null, "disciplinas": ["agility"], "nota": "Pista de Agility" },
+      { "id": "depordog", "nombre": "Depordog", "logo": null, "web": null, "disciplinas": ["agility"], "nota": "Obstáculos, crono y megafonía de Agility" },
+      { "id": "lenanimal", "nombre": "Lenanimal", "logo": null, "web": null, "disciplinas": ["agility"], "nota": "Podios de Agility" },
+      { "id": "dolfos", "nombre": "Dolfos", "logo": null, "web": null, "disciplinas": ["agility"], "nota": "Podios de Agility" },
+      { "id": "wildbite", "nombre": "Wildbite", "logo": null, "web": null, "disciplinas": ["agility"], "nota": "Podios de Agility" },
+      { "id": "flexipets", "nombre": "Flexipets", "logo": null, "web": null, "disciplinas": ["agility"], "nota": "Podios de Agility" }
+    ] }
+  ],
+  "institucionales": "marca/logos/franja_institucional-peq.png"
+}

@@ -408,5 +408,12 @@
     "farmacias": "Farmacias de guardia",
     "pendiente": "Información en preparación",
     "aviso": "En caso de emergencia llama al 112."
+  },
+  "patrocinadores": {
+    "titulo": "Patrocinadores",
+    "ayuda": "Empresas que hacen posible el campeonato.",
+    "porDisciplina": "Patrocinan",
+    "organizan": "Organizan y colaboran",
+    "sinLogo": "logo pendiente"
   }
 }

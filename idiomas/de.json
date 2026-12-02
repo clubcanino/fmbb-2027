@@ -408,5 +408,12 @@
     "farmacias": "Notdienst-Apotheken",
     "pendiente": "Information in Vorbereitung",
     "aviso": "Im Notfall 112 anrufen."
+  },
+  "patrocinadores": {
+    "titulo": "Sponsoren",
+    "ayuda": "Unternehmen, die die Meisterschaft möglich machen.",
+    "porDisciplina": "Sponsert",
+    "organizan": "Veranstalter und Partner",
+    "sinLogo": "Logo folgt"
   }
 }

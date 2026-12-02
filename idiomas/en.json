@@ -408,5 +408,12 @@
     "farmacias": "On-duty pharmacies",
     "pendiente": "Information being prepared",
     "aviso": "In an emergency call 112."
+  },
+  "patrocinadores": {
+    "titulo": "Sponsors",
+    "ayuda": "Companies that make the championship possible.",
+    "porDisciplina": "Sponsoring",
+    "organizan": "Organisers and partners",
+    "sinLogo": "logo pending"
   }
 }

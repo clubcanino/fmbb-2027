@@ -408,5 +408,12 @@
     "farmacias": "Pharmacies de garde",
     "pendiente": "Information en préparation",
     "aviso": "En cas d'urgence, appelez le 112."
+  },
+  "patrocinadores": {
+    "titulo": "Sponsors",
+    "ayuda": "Les entreprises qui rendent le championnat possible.",
+    "porDisciplina": "Sponsorise",
+    "organizan": "Organisateurs et partenaires",
+    "sinLogo": "logo à venir"
   }
 }
