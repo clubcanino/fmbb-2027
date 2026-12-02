@@ -88,6 +88,14 @@ button:disabled { opacity: 0.5; cursor: default; }
   position: sticky; top: 0; z-index: 5;
 }
 #logo { height: 40px; width: auto; }
+#titulo-cabecera { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#idioma { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 44px; }
+#idioma select {
+  font: inherit; font-weight: 600; min-height: 40px; padding: 0 1.6rem 0 0.5rem; border-radius: 999px;
+  border: 1px solid var(--gris-claro); background: var(--claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2317110F' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 0.6rem center / 10px;
+  color: var(--oscuro); appearance: none; -webkit-appearance: none; max-width: 7.5rem;
+}
+@media (max-width: 420px) { #idioma select { max-width: 4.2rem; } }
 #aviso-red {
   position: absolute; left: 0; right: 0; top: 100%;
   background: var(--amarillo); color: var(--oscuro);

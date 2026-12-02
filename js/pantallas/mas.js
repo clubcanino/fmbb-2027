@@ -26,7 +26,7 @@ export function pantallaMas(raiz, ctx) {
     el("div", { class: "tarjeta" }, datos.avisos.length === 0 ? el("p", { class: "vacio" }, t("mas.sinAvisos")) :
       [...datos.avisos].sort((a, b) => b.fecha.localeCompare(a.fecha)).map((a) => el("div", { class: "fila" }, el("div", {}, el("div", { class: "secundario-texto" }, new Date(a.fecha).toLocaleString(idiomaActual(), { timeZone: "Europe/Madrid", dateStyle: "short", timeStyle: "short" })), el("div", {}, a.texto))))),
     el("h3", {}, t("mas.idioma")),
-    el("div", { class: "tarjeta selector-idioma" }, IDIOMAS.map((c) => el("button", { class: c === idiomaActual() ? "" : "secundario", onclick: async () => { guardarIdioma(c); await cargarIdioma(c); aplicarTraducciones(document); ctx.repintar(); } }, t(`idiomas.${c}`)))),
+    el("div", { class: "tarjeta selector-idioma" }, IDIOMAS.map((c) => el("button", { class: c === idiomaActual() ? "" : "secundario", onclick: async () => { guardarIdioma(c); await cargarIdioma(c); aplicarTraducciones(document); const sel = document.getElementById("selector-idioma"); if (sel) sel.value = c; ctx.repintar(); } }, t(`idiomas.${c}`)))),
     el("h3", {}, t("mas.organizan")),
     el("div", { class: "franja" }, el("img", { src: "marca/logos/franja_institucional-peq.png", alt: "CEPPB · FMBB · FCI · RSCE · San Fernando" })),
     el("h3", {}, t("mas.patrocinadores")),

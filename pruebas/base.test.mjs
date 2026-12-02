@@ -41,3 +41,9 @@ test("la cabecera y la franja usan copias ligeras de los logotipos", () => {
     assert.ok(bytes < 160_000, `${f} pesa ${bytes} bytes`);
   }
 });
+
+test("la cabecera lleva un selector de idioma con las cuatro lenguas", () => {
+  const html = leer("index.html");
+  assert.match(html, /<select id="selector-idioma"/);
+  for (const c of ["es", "en", "fr", "de"]) assert.match(html, new RegExp(`<option value="${c}"`), `falta ${c}`);
+});
