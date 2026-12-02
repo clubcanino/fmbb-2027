@@ -31,8 +31,22 @@ export function minutosEntre(horaPrevista, dia, fecha) {
   return Math.round((fecha.getTime() - fechaEnEspana(dia, horaPrevista).getTime()) / 60000);
 }
 
-export function horaRealEstimada(salida, retrasoMin) {
-  return new Date(fechaEnEspana(salida.dia, salida.horaPrevista).getTime() + retrasoMin * 60000);
+export function horaRealEstimada(salida, retrasoMin, estado = null) {
+  const h = new Date(fechaEnEspana(salida.dia, salida.horaPrevista).getTime() + retrasoMin * 60000);
+  // Durante una pausa nadie sale: lo pendiente no se estima antes de que acabe
+  if (estado?.pausaHasta && salida.estado === "pendiente") {
+    const fin = Date.parse(estado.pausaHasta);
+    if (h.getTime() < fin) return new Date(fin);
+  }
+  return h;
+}
+
+/** Retraso declarado por el operador y pausa vigente para ese campo y día. */
+function estadoDeclarado(campoId, dia, d, ahora) {
+  const e = (d.estadosCampo || []).find((x) => x.campoId === campoId && x.dia === dia);
+  if (!e) return { retrasoDeclarado: 0, pausaHasta: null };
+  const pausaHasta = e.pausaHasta && Date.parse(e.pausaHasta) > ahora.getTime() ? e.pausaHasta : null;
+  return { retrasoDeclarado: Number(e.retrasoMin) || 0, pausaHasta };
 }
 
 function conBinomio(d) {
@@ -50,7 +64,8 @@ export function ordenDelDia(disciplinaId, dia, d) {
 export function estadoCampo(campoId, d, ahora) {
   const dia = diaEnEspana(ahora);
   const hoy = d.salidas.filter((s) => s.campoId === campoId && s.dia === dia).sort((a, b) => a.orden - b.orden).map(conBinomio(d));
-  const vacio = { enPista: null, siguiente: null, pendientes: 0, retrasoMin: 0, estimado: true, sinActividad: true, dia };
+  const { retrasoDeclarado, pausaHasta } = estadoDeclarado(campoId, dia, d, ahora);
+  const vacio = { enPista: null, siguiente: null, pendientes: 0, retrasoMin: 0, estimado: true, sinActividad: true, dia, pausaHasta };
   if (hoy.length === 0) return vacio;
 
   const enPistaTodas = hoy.filter((s) => s.estado === "enPista" && s.horaEntrada);
@@ -67,5 +82,6 @@ export function estadoCampo(campoId, d, ahora) {
     const desdeUltima = (ahora.getTime() - new Date(ultima.horaEntrada).getTime()) / 60000;
     estimado = !enPista && desdeUltima > SIN_OPERADOR_MIN;
   }
-  return { enPista, siguiente, pendientes: pendientesLista.length, retrasoMin, estimado, sinActividad: false, dia };
+  retrasoMin = Math.max(0, retrasoMin + retrasoDeclarado);
+  return { enPista, siguiente, pendientes: pendientesLista.length, retrasoMin, estimado, sinActividad: false, dia, pausaHasta };
 }

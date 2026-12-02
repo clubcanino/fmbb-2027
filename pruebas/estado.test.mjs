@@ -85,3 +85,26 @@ test("minutosEntre mide la diferencia entre la hora prevista y una fecha real", 
   assert.equal(minutosEntre("09:20", "2027-02-20", new Date("2027-02-20T09:35:00+01:00")), 15);
   assert.equal(minutosEntre("09:20", "2027-02-20", new Date("2027-02-20T09:10:00+01:00")), -10);
 });
+
+test("el retraso declarado por el operador se suma al real, y un retraso negativo no baja de cero", () => {
+  const d = base();
+  d.salidas = [
+    salida({ id: "s1", orden: 1, horaPrevista: "09:00", estado: "enPista", horaEntrada: "2027-02-20T09:10:00+01:00" }),
+    salida({ id: "s2", binomioId: "b2", orden: 2, horaPrevista: "09:20" }),
+  ];
+  d.estadosCampo = [{ campoId: "estadio", dia: "2027-02-20", retrasoMin: 15, pausaHasta: null }];
+  assert.equal(estadoCampo("estadio", d, ahora).retrasoMin, 25);
+  d.estadosCampo[0].retrasoMin = -30;
+  assert.equal(estadoCampo("estadio", d, ahora).retrasoMin, 0);
+});
+
+test("una pausa vigente aparece y retrasa al siguiente; una pausa pasada no cuenta", () => {
+  const d = base();
+  d.salidas = [salida({ id: "s1", orden: 1, horaPrevista: "09:40" })];
+  d.estadosCampo = [{ campoId: "estadio", dia: "2027-02-20", retrasoMin: 0, pausaHasta: "2027-02-20T10:30:00+01:00" }];
+  const e = estadoCampo("estadio", d, ahora);
+  assert.equal(e.pausaHasta, "2027-02-20T10:30:00+01:00");
+  assert.ok(horaRealEstimada(e.siguiente, e.retrasoMin, e).getTime() >= Date.parse("2027-02-20T10:30:00+01:00"), "el siguiente no sale antes de que acabe la pausa");
+  d.estadosCampo[0].pausaHasta = "2027-02-20T09:30:00+01:00"; // ya pasada
+  assert.equal(estadoCampo("estadio", d, ahora).pausaHasta, null);
+});

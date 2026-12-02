@@ -5,7 +5,7 @@ export async function cargadorFetch(url) {
   return r.json();
 }
 
-const LISTAS = ["disciplinas", "campos", "binomios", "salidas", "calificaciones", "actividades", "puntos", "enlaces", "avisos"];
+const LISTAS = ["disciplinas", "campos", "binomios", "salidas", "calificaciones", "actividades", "puntos", "enlaces", "avisos", "estadosCampo"];
 
 /** Rellena las listas que falten: una tabla vacía en el servidor es lo normal al principio. */
 export function normalizarDatos(d) {
