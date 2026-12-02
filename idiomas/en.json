@@ -22,9 +22,9 @@
     "ver": "View",
     "seguir": "Follow",
     "siguiendo": "Following",
-    "proximamente": "Available in the next release",
-    "instalar": "Add the app to your home screen to receive alerts",
-    "error": "This screen could not be shown",
+    "proximamente": "Coming in the next update",
+    "instalar": "Add the app to your home screen to get notifications",
+    "error": "Something went wrong loading this screen",
     "datosEjemplo": "No connection to the server: showing sample data"
   },
   "ahora": {
@@ -34,16 +34,16 @@
     "retraso": "{n} min behind schedule",
     "sinRetraso": "On time",
     "sinActividad": "No activity today",
-    "estimado": "Estimated from the schedule",
+    "estimado": "Estimated from schedule",
     "verDirecto": "Watch live",
     "ordenSalida": "Running order",
     "pendientes": "{n} ahead",
     "terminadoHoy": "Finished for today",
-    "previsto": "Scheduled {hora}",
-    "deslizar": "Pinch to zoom (or Ctrl + scroll with a mouse) and drag to move; double-tap to fit the whole map",
+    "previsto": "Scheduled for {hora}",
+    "deslizar": "Pinch to zoom (or Ctrl + scroll with a mouse) and drag to pan; double-tap to show the whole map",
     "zoomAmpliar": "Zoom in",
     "zoomReducir": "Zoom out",
-    "zoomEntero": "Fit whole map",
+    "zoomEntero": "Whole map",
     "ultimoAviso": "Latest notice"
   },
   "horarios": {
@@ -53,7 +53,7 @@
     "actividades": "Activities",
     "de": "from {inicio} to {fin}",
     "salidas": "{n} runs",
-    "lugar": "Venue"
+    "lugar": "Location"
   },
   "equipos": {
     "titulo": "Teams",
@@ -64,7 +64,7 @@
     "perro": "Dog",
     "variedad": "Variety",
     "categoria": "Category",
-    "salida": "Start",
+    "salida": "Runs",
     "binomios": "{n} teams",
     "binomio": "1 team",
     "resultado": "Result",
@@ -76,7 +76,7 @@
   },
   "resultados": {
     "titulo": "Results",
-    "provisional": "Provisional ranking. The official result is the judge's signed sheet.",
+    "provisional": "Provisional ranking. The official result is the judge's signed score sheet.",
     "puesto": "Place",
     "total": "Total",
     "categoria": "Category",
@@ -118,7 +118,7 @@
     "canicross": "Canicross access (Fadricas)",
     "hotel": "Hotel",
     "village": "Village and participant services",
-    "premiaciones": "Gathering and prize-giving",
+    "premiaciones": "Assembly area and prize-giving",
     "caravanas": "Camper van parking",
     "arco": "Canicross start arch"
   },
@@ -209,13 +209,13 @@
     "volverApp": "Back to the app",
     "avisos": "Warnings",
     "ausentes": "Missing",
-    "ausentesAyuda": "In the app but not in the Excel file. They are not deleted: withdrawals are recorded from administration.",
+    "ausentesAyuda": "In the app but not in the Excel file. They are not deleted: if someone withdraws, mark it in Administration.",
     "conErrores": "Rows with errors are left out.",
     "entrar": "Sign in",
     "correo": "Your email",
     "enviarEnlace": "Send me the sign-in link",
-    "enlaceEnviado": "Link sent to {correo}. Open it on this same phone or computer.",
-    "pendiente": "Your account ({correo}) has not been accepted by the administrator yet.",
+    "enlaceEnviado": "Link sent to {correo}. Open it on this same device.",
+    "pendiente": "Your account ({correo}) has not been approved by the administrator yet.",
     "salir": "Sign out",
     "publicando": "Publishing…",
     "publicado": "Published: {creados} created, {cambiados} changed, {iguales} unchanged",
@@ -229,7 +229,7 @@
     "rol": "Role",
     "pais": "Country (team leaders)",
     "disciplinas": "Disciplines (ring operators)",
-    "aceptada": "Accepted",
+    "aceptada": "Approved",
     "guardar": "Save",
     "rolAdmin": "Administrator",
     "rolOperador": "Ring operator (steward)",
@@ -237,13 +237,13 @@
     "rolJefe": "Team leader",
     "sinCuentas": "No accounts yet",
     "guardada": "Account saved: {correo}",
-    "aceptar": "Accept",
-    "rechazar": "Leave unaccepted",
+    "aceptar": "Approve",
+    "rechazar": "Leave unapproved",
     "ayudaCuentas": "Enter the person's email and role. When they sign in with their link, the app will recognise them. A team leader can only edit their own country's data.",
-    "pendientes": "Awaiting acceptance",
+    "pendientes": "Awaiting approval",
     "pista": "Ring panel",
     "codigo": "Code from the email",
-    "codigoAyuda": "If you open the email on another device, type here the six-digit code it contains:",
+    "codigoAyuda": "If you open the email on another device, enter the six-digit code from it here:",
     "entrarConCodigo": "Sign in with the code",
     "codigoMal": "The code is not valid or has expired",
     "sinEntrar": "has not signed in yet",
@@ -257,18 +257,18 @@
     "avisoPublicado": "Notice published",
     "ocultar": "Hide",
     "mostrar": "Show again",
-    "avisoAyuda": "What you publish here is visible to everyone in the app right away (and, once enabled, will reach followers of that discipline as a notification)."
+    "avisoAyuda": "Whatever you publish here is visible to everyone in the app instantly (and, once notifications are enabled, it will be pushed to anyone following that discipline)."
   },
   "geo": {
-    "miPosicion": "Where am I",
+    "miPosicion": "Where am I?",
     "buscando": "Finding your position…",
     "enZona": "You are at Bahía Sur (approximate position)",
     "fueraPlano": "You are in the area, but off the map",
     "noLlegado": "Not there yet: you are {km} km away",
     "comoLlegar": "Directions",
     "verMapa": "Open in Google Maps",
-    "sinGps": "Your phone did not give a position. Check the location permission.",
-    "sinSoporte": "This browser does not support location"
+    "sinGps": "Your phone isn't sharing its location. Check the location permission.",
+    "sinSoporte": "This browser doesn't support location services"
   },
   "pista": {
     "titulo": "Ring panel",
@@ -286,10 +286,10 @@
     "retrasoMenos": "−5 min",
     "pausa": "Pause 15 min",
     "finPausa": "End pause",
-    "pendientes": "{n} not sent",
+    "pendientes": "{n} unsent",
     "enviando": "Sending…",
     "todoEnviado": "All sent",
-    "sinRed": "Offline: actions are saved and sent when back online",
+    "sinRed": "Offline: actions are saved and sent once you're back online",
     "rechazada": "The server rejected an action: {error}",
     "seleccionada": "Selected",
     "nadieEnPista": "Nobody in the ring",
@@ -313,16 +313,16 @@
     "seguir": "Follow",
     "seguirPais": "Follow {pais}",
     "seguirDisciplina": "Follow {disciplina}",
-    "loQueSigues": "You follow",
+    "loQueSigues": "What you follow",
     "sinGuardar": "This browser cannot save what you follow",
-    "pasadas": "Already run",
-    "ver": "See my schedule"
+    "pasadas": "Already competed",
+    "ver": "View my schedule"
   },
   "feria": {
     "titulo": "Dog Fair",
     "expositores": "Exhibitors",
     "escribir": "Message on WhatsApp",
-    "saludo": "Hello, I am writing from the FMBB 2027 / CEPPB Nationals app."
+    "saludo": "Hi, I'm writing from the FMBB 2027 / CEPPB Nationals app."
   },
   "campo": {
     "enPistaAhora": "In the ring now",
@@ -336,16 +336,16 @@
     "visitante": "Visitor support",
     "participante": "Participant support",
     "visitanteAyuda": "Tickets, schedule, venue services, Dog Fair",
-    "participanteAyuda": "Entries, numbers, paperwork, vet check, accommodation",
+    "participanteAyuda": "Entries, start numbers, documents, vet check, accommodation",
     "sinNumero": "Number not configured yet",
-    "saludoVisitante": "Hello, I am a visitor at the championship and have a question.",
-    "saludoParticipante": "Hello, I am a participant at the championship and have a question."
+    "saludoVisitante": "Hi, I'm visiting the championship and have a question.",
+    "saludoParticipante": "Hi, I'm competing at the championship and have a question."
   },
   "premiaciones": {
     "titulo": "Prize-giving",
     "elegir": "What do you want to see?",
     "belleza": "Conformation show",
-    "bellezaAyuda": "Ranking and programme of the show",
+    "bellezaAyuda": "Show ranking and programme",
     "premios": "Prize-giving",
     "premiosAyuda": "Ceremony programme and results of all competitions",
     "ceremonias": "Ceremony programme",
@@ -355,7 +355,7 @@
   },
   "restauracion": {
     "titulo": "Food and drink at Bahía Sur",
-    "ayuda": "Venues in the shopping centre and around. Links checked on {fecha}; ordering depends on the platform being open at that time.",
+    "ayuda": "Restaurants and bars in the shopping centre and nearby. Links checked on {fecha}; online ordering depends on the platform being open at the time.",
     "reservar": "Book a table",
     "domicilio": "Delivery",
     "recogida": "Takeaway",
@@ -372,7 +372,7 @@
     "taxis": "Taxis",
     "trenes": "Trains · San Fernando-Bahía Sur station",
     "aeropuertos": "Airports",
-    "comoLlegar": "How to get here from there",
+    "comoLlegar": "Directions from here",
     "ayuntamiento": "San Fernando City Council",
     "turismo": "San Fernando Tourism",
     "deportes": "Sports Department",
@@ -381,13 +381,13 @@
   },
   "ayuntamiento": {
     "titulo": "San Fernando City Council",
-    "ayuda": "Host institution of the championship at Bahía Sur.",
+    "ayuda": "Host of the championship at Bahía Sur.",
     "comoLlegar": "Getting to San Fernando (Tourism)",
     "ciudadDeportiva": "Bahía Sur Sports Complex"
   },
   "alojamiento": {
     "titulo": "Accommodation",
-    "ayuda": "Accommodation with an agreement with the organisation. Book directly with each one quoting “FMBB 2027 / CEPPB”.",
+    "ayuda": "Partner accommodation of the organisation. Book directly with each one and quote “FMBB 2027 / CEPPB”.",
     "enBahiaSur": "At Bahía Sur, next to the venue",
     "fuera": "Outside the sports complex",
     "reservar": "Book",
@@ -398,17 +398,17 @@
   },
   "salud": {
     "titulo": "Health and emergencies",
-    "ayuda": "For people and for dogs. Links and phones checked on {fecha}.",
+    "ayuda": "For people and for dogs. Links and phone numbers checked on {fecha}.",
     "personas": "People",
     "perros": "Dogs · veterinary clinics",
-    "urgencias24": "24 h emergencies",
+    "urgencias24": "24-hour emergencies",
     "distancia": "{km} km from Bahía Sur",
     "llamar": "Call",
     "web": "Website",
     "mapa": "Directions",
     "farmacias": "On-duty pharmacies",
     "pendiente": "Information being prepared",
-    "aviso": "In an emergency call 112.",
+    "aviso": "In an emergency, call 112.",
     "porConfirmar": "To be confirmed",
     "urgencias": "emergencies"
   },
@@ -428,6 +428,6 @@
     "donde": "Where",
     "encuentro": "Meeting point",
     "hora": "Time",
-    "pasada": "Held"
+    "pasada": "Already held"
   }
 }
