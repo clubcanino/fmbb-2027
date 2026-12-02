@@ -34,3 +34,11 @@ El dueño del proyecto es Santi, presidente del CEPPB y organizador del Mundial.
 - Pila: HTML + CSS + JS (módulos) sin compilar; GitHub Pages desde `main` en la cuenta `clubcanino`; Supabase en la organización CEPPB (a partir de la entrega 2). Solo recursos del CEPPB, nunca de AmigoMío.
 - Diseño: `docs/superpowers/specs/2026-12-02-fmbb-2027-fase1-design.md`. Planes por entrega en `docs/superpowers/plans/`.
 - Fuentes Oswald e Inter en `assets/fuentes/` (woff2 de Fontsource, variables). Iconos de la app en `assets/iconos/` generados del logotipo del campeonato. Plano público: `assets/plano.jpg` (1600 px) a partir de `plano/plano_bahia_sur_ilustrado.jpg`.
+
+## Estado a 2 de diciembre de 2026 · Entrega 1 hecha (pendiente de que Santi la vea)
+
+- Hecho: app instalable con la marca, cuatro idiomas, las cinco secciones (Ahora con plano y campos, Horarios, Equipos con ficha, Resultados provisionales, Más con plano de servicios, enlaces, avisos e idioma), funciona sin conexión. Todo con datos ficticios de `datos/ejemplo/nacionales-2027.json` (48 binomios, 144 salidas), que traen `demoAhora` para que «Ahora» muestre el sábado 20-02-2027 a las 09:50.
+- Capturas: `docs/capturas/entrega-1/`.
+- Para verla: `npm run servir` y abrir http://localhost:8780/ (en el móvil, misma Wi-Fi: `http://<ip-del-mac>:8780/`). Si cambias archivos y no se ve el cambio, el service worker sirve la copia en caché: sube `VERSION` en `sw.js` y recarga con otra `?v=`.
+- Falta (entregas 2-6): Supabase (esquema, RLS, importación de Excel), panel de operador, calificaciones por configuración, seguimiento y «Mi agenda», avisos push, ensayo. Pendiente de Santi: crear el repositorio `clubcanino/fmbb-2027` en GitHub (el sistema de permisos no dejó crearlo desde la sesión) y el proyecto de Supabase en la organización CEPPB.
+- Herramienta auxiliar: `herramientas/recortar.swift` (recorte de imágenes; `sips` ignora el desplazamiento). Se compila con `swiftc -O -o herramientas/recortar herramientas/recortar.swift`; el binario no entra en git.
