@@ -235,7 +235,14 @@
     "rechazar": "Laisser non accepté",
     "ayudaCuentas": "Saisissez l'e-mail de la personne et son rôle. Quand elle se connectera avec son lien, l'app la reconnaîtra. Un chef d'équipe ne peut modifier que les données de son pays.",
     "pendientes": "En attente d'acceptation",
-    "pista": "Panneau de terrain"
+    "pista": "Panneau de terrain",
+    "codigo": "Code de l'e-mail",
+    "codigoAyuda": "Si vous ouvrez l'e-mail sur un autre appareil, saisissez ici le code à six chiffres qu'il contient :",
+    "entrarConCodigo": "Se connecter avec le code",
+    "codigoMal": "Le code n'est pas valide ou a expiré",
+    "sinEntrar": "ne s'est pas encore connecté",
+    "tuCuenta": "votre compte",
+    "anular": "Annuler"
   },
   "geo": {
     "miPosicion": "Où suis-je",

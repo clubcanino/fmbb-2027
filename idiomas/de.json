@@ -235,7 +235,14 @@
     "rechazar": "Nicht freigeben",
     "ayudaCuentas": "Gib E-Mail und Rolle der Person ein. Wenn sie sich mit ihrem Link anmeldet, erkennt die App sie. Ein Teamleiter kann nur die Daten seines Landes bearbeiten.",
     "pendientes": "Warten auf Freigabe",
-    "pista": "Platz-Panel"
+    "pista": "Platz-Panel",
+    "codigo": "Code aus der E-Mail",
+    "codigoAyuda": "Wenn du die E-Mail auf einem anderen Gerät öffnest, gib hier den sechsstelligen Code ein:",
+    "entrarConCodigo": "Mit Code anmelden",
+    "codigoMal": "Der Code ist ungültig oder abgelaufen",
+    "sinEntrar": "noch nicht angemeldet",
+    "tuCuenta": "dein Konto",
+    "anular": "Annullieren"
   },
   "geo": {
     "miPosicion": "Wo bin ich",

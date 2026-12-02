@@ -2,11 +2,12 @@ import { t } from "../i18n.js";
 import { el, montar, titulo } from "../ui.js";
 import { leerParticipantes, leerSorteo, hojaDesdeLibro } from "../importar/leer.js";
 import { revisar, aplicarPlan, planAJson } from "../importar/revisar.js";
-import { sesionActual, enviarEnlace, salir, miPerfil, rpc, escucharSesion } from "../sesion.js";
+import { sesionActual, enviarEnlace, entrarConCodigo, salir, miPerfil, rpc, escucharSesion } from "../sesion.js";
+import { seccionDesdeHash } from "../router.js";
 import { CAMPEONATO_ACTUAL, SUPABASE_URL } from "../config.js";
 import { pantallaCuentas } from "./admin-cuentas.js";
 
-const estado = { participantes: null, sorteo: null, plan: null, pestana: "errores", fallo: {}, sesion: undefined, perfil: null, mensaje: "" };
+const estado = { participantes: null, sorteo: null, plan: null, pestana: "errores", fallo: {}, sesion: undefined, perfil: null, mensaje: "", publicando: false, correoEnlace: "" };
 let escuchando = false;
 let XLSX = null;
 let nombresPais = null;
@@ -99,7 +100,9 @@ function tablaPlan(plan, ctx) {
       filas.push(el("tr", {},
         el("td", {}, t(`admin.${tipo}`)),
         el("td", {}, item.fila != null ? String(item.fila) : "—"),
-        el("td", {}, item.campos ? el("span", { class: "antes" }, item.campos.map((c) => `${c}: ${item.antes[c] ?? "—"}`).join(" · ")) : null, describe(item, tipo, ctx)),
+        el("td", {}, item.campos ? el("span", { class: "antes" }, item.campos.map((c) => `${c}: ${item.antes[c] ?? "—"}`).join(" · ")) : null, describe(item, tipo, ctx),
+          pest === "ausentes" && tipo === "salidas" && item.antes.estado !== "anulada" && estado.perfil?.rol === "admin"
+            ? el("button", { class: "secundario", style: { minHeight: "36px", marginLeft: "0.5rem" }, onclick: () => anularSalida(ctx, repintar, item.antes) }, t("admin.anular")) : null),
       ));
     }
   }
@@ -117,32 +120,51 @@ function descargarJson(ctx) {
 }
 
 async function publicar(ctx, repintar) {
+  if (estado.publicando) return;
+  estado.publicando = true;
   estado.mensaje = t("admin.publicando");
   repintar();
+  let hecho = false;
   try {
     const r = await rpc("importar", { p_campeonato: CAMPEONATO_ACTUAL, p_json: planAJson(estado.plan) });
     estado.mensaje = t("admin.publicado", { creados: r.creados, cambiados: r.cambiados, iguales: r.iguales });
     estado.participantes = null; estado.sorteo = null; estado.plan = null;
-    await ctx.recargarDatos?.();
+    hecho = true;
   } catch (e) {
     estado.mensaje = t("admin.errorPublicar", { error: e.message });
   }
+  estado.publicando = false;
+  repintar();
+  if (hecho) { try { await ctx.recargarDatos?.(); } catch (e) { console.warn("Publicado, pero no se pudieron recargar los datos:", e.message); } }
+}
+
+async function anularSalida(ctx, repintar, salida) {
+  try { await rpc("admin_anula_salida", { p_salida: salida.id }); await ctx.recargarDatos?.(); recalcular(ctx); }
+  catch (e) { estado.mensaje = t("admin.errorPublicar", { error: e.message }); }
   repintar();
 }
 
 function pantallaEntrada(raiz, repintar) {
-  const correo = el("input", { type: "email", placeholder: t("admin.correo"), autocomplete: "email", style: { font: "inherit", minHeight: "44px", padding: "0 0.8rem", borderRadius: "10px", border: "1px solid var(--gris-claro)", width: "100%" } });
+  const estilo = { font: "inherit", minHeight: "44px", padding: "0 0.8rem", borderRadius: "10px", border: "1px solid var(--gris-claro)", width: "100%" };
+  const correo = el("input", { type: "email", placeholder: t("admin.correo"), autocomplete: "email", value: estado.correoEnlace, style: estilo });
+  const codigo = el("input", { type: "text", inputmode: "numeric", pattern: "[0-9]*", autocomplete: "one-time-code", placeholder: t("admin.codigo"), maxlength: 8, style: { ...estilo, letterSpacing: "0.2em", fontSize: "1.3rem" } });
   const aviso = el("p", { class: "secundario-texto" }, estado.mensaje || "");
   montar(raiz,
     titulo(t("admin.entrar"), "#/mas"),
     el("div", { class: "tarjeta" },
       el("form", { onsubmit: async (ev) => {
         ev.preventDefault();
-        try { await enviarEnlace(correo.value.trim()); estado.mensaje = t("admin.enlaceEnviado", { correo: correo.value.trim() }); }
+        try { await enviarEnlace(correo.value.trim()); estado.correoEnlace = correo.value.trim(); estado.mensaje = t("admin.enlaceEnviado", { correo: estado.correoEnlace }); }
         catch (e) { estado.mensaje = `${t("comun.error")} (${e.message})`; }
         repintar();
       } }, correo, el("p", {}, el("button", { type: "submit" }, t("admin.enviarEnlace")))),
       aviso,
+      estado.correoEnlace ? el("form", { onsubmit: async (ev) => {
+        ev.preventDefault();
+        try { await entrarConCodigo(estado.correoEnlace, codigo.value.trim()); estado.mensaje = ""; await cargarSesion(); location.hash = "#/admin"; }
+        catch (e) { estado.mensaje = `${t("admin.codigoMal")} (${e.message})`; }
+        repintar();
+      } }, el("p", { class: "secundario-texto" }, t("admin.codigoAyuda")), codigo, el("p", {}, el("button", { type: "submit", class: "amarillo" }, t("admin.entrarConCodigo")))) : null,
     ),
   );
 }
@@ -161,7 +183,13 @@ async function cargarSesion() {
 
 export function pantallaAdmin(raiz, ctx) {
   const repintar = () => { raiz.replaceChildren(); pantallaAdmin(raiz, ctx); };
-  if (!escuchando) { escuchando = true; escucharSesion(async () => { await cargarSesion(); repintar(); }); }
+  if (!escuchando) {
+    escuchando = true;
+    // Al cambiar la sesión (entrada, salida, token renovado) se actualiza el estado; solo se repinta si seguimos en administración
+    escucharSesion(async () => { await cargarSesion(); if (seccionDesdeHash(location.hash) === "admin") ctx.repintar(); });
+    const m = location.hash.match(/[#&]error_description=([^&]*)/);
+    if (m) estado.mensaje = decodeURIComponent(m[1].replace(/\+/g, " "));
+  }
   if (estado.sesion === undefined) {
     montar(raiz, el("p", { class: "cargando" }, t("comun.cargando")));
     cargarSesion().then(repintar);
@@ -191,7 +219,7 @@ export function pantallaAdmin(raiz, ctx) {
       estado.pestana === "ausentes" ? el("p", { class: "secundario-texto" }, t("admin.ausentesAyuda")) : null,
       tablaPlan(plan, ctx),
       el("div", { class: "acciones" },
-        el("button", { disabled: !(estado.perfil?.rol === "admin") || plan.resumen.crear + plan.resumen.cambiar === 0, title: estado.perfil?.rol === "admin" ? "" : t("admin.soloAdmin"), onclick: () => publicar(ctx, repintar) }, t("admin.publicar")),
+        el("button", { disabled: estado.publicando || !(estado.perfil?.rol === "admin") || plan.resumen.crear + plan.resumen.cambiar === 0, title: estado.perfil?.rol === "admin" ? "" : t("admin.soloAdmin"), onclick: () => publicar(ctx, repintar) }, t("admin.publicar")),
         el("button", { class: "secundario", onclick: () => descargarJson(ctx), disabled: plan.resumen.crear + plan.resumen.cambiar === 0 }, t("admin.descargar")),
       ),
       plan.errores.length ? el("p", { class: "secundario-texto" }, t("admin.conErrores")) : null,

@@ -15,6 +15,13 @@ export async function enviarEnlace(correo) {
   if (error) throw error;
 }
 
+/** Entrada con el código de seis cifras del correo (vale aunque el correo se abra en otro aparato). */
+export async function entrarConCodigo(correo, codigo) {
+  const sb = await cliente();
+  const { error } = await sb.auth.verifyOtp({ email: correo, token: codigo, type: "email" });
+  if (error) throw error;
+}
+
 export async function salir() {
   const sb = await cliente();
   await sb.auth.signOut();

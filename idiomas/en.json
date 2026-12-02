@@ -235,7 +235,14 @@
     "rechazar": "Leave unaccepted",
     "ayudaCuentas": "Enter the person's email and role. When they sign in with their link, the app will recognise them. A team leader can only edit their own country's data.",
     "pendientes": "Awaiting acceptance",
-    "pista": "Ring panel"
+    "pista": "Ring panel",
+    "codigo": "Code from the email",
+    "codigoAyuda": "If you open the email on another device, type here the six-digit code it contains:",
+    "entrarConCodigo": "Sign in with the code",
+    "codigoMal": "The code is not valid or has expired",
+    "sinEntrar": "has not signed in yet",
+    "tuCuenta": "your account",
+    "anular": "Cancel run"
   },
   "geo": {
     "miPosicion": "Where am I",

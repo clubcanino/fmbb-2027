@@ -235,7 +235,14 @@
     "rechazar": "Dejar sin aceptar",
     "ayudaCuentas": "Escribe el correo de la persona y su papel. Cuando entre con su enlace, la app la reconocerá. Un jefe de equipo solo puede tocar los datos de su país.",
     "pendientes": "Pendientes de aceptar",
-    "pista": "Panel de pista"
+    "pista": "Panel de pista",
+    "codigo": "Código del correo",
+    "codigoAyuda": "Si abres el correo en otro aparato, escribe aquí el código de seis cifras que trae:",
+    "entrarConCodigo": "Entrar con el código",
+    "codigoMal": "El código no es válido o ha caducado",
+    "sinEntrar": "aún no ha entrado",
+    "tuCuenta": "tu cuenta",
+    "anular": "Anular"
   },
   "geo": {
     "miPosicion": "Dónde estoy",
