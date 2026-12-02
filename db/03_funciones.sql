@@ -157,7 +157,7 @@ end $$;
 create or replace function aplicar_accion(p jsonb)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare
-  s salida; q calificacion; a accion; insertada boolean; hora timestamptz; ultima accion; antes jsonb; siguiente uuid;
+  s salida; q calificacion; n_filas int; insertada boolean; hora timestamptz; ultima accion; v_antes jsonb; siguiente uuid;
 begin
   if (p->>'disciplinaId') is null or not puede_operar(p->>'disciplinaId') then
     raise exception 'Sin permiso para operar en esta disciplina' using errcode = '42501';
@@ -167,7 +167,8 @@ begin
   insert into accion (id, campeonato_id, disciplina_id, salida_id, tipo, datos, autor, hora_movil)
   values ((p->>'id')::uuid, p->>'campeonatoId', p->>'disciplinaId', (p->>'salidaId')::uuid, p->>'tipo', coalesce(p->'datos', '{}'::jsonb), auth.uid(), hora)
   on conflict (id) do nothing;
-  get diagnostics insertada = row_count > 0;
+  get diagnostics n_filas = row_count;
+  insertada := n_filas > 0;
   if not insertada then return jsonb_build_object('repetida', true); end if;
 
   if p->>'tipo' = 'deshacer' then
@@ -194,14 +195,14 @@ begin
 
   if p->>'tipo' = 'calificar' then
     select * into q from calificacion where salida_id = s.id;
-    antes := case when q is null then 'null'::jsonb else jsonb_build_object('total', q.total, 'detalle', q.detalle) end;
+    v_antes := case when q is null then 'null'::jsonb else jsonb_build_object('total', q.total, 'detalle', q.detalle) end;
     insert into calificacion (salida_id, total, detalle) values (s.id, (p->'datos'->>'total')::numeric, coalesce(p->'datos'->'detalle', '{}'::jsonb))
     on conflict (salida_id) do update set total = excluded.total, detalle = excluded.detalle, actualizado_en = now();
-    update accion set antes = antes where id = (p->>'id')::uuid;
+    update accion set antes = v_antes where id = (p->>'id')::uuid;
     return jsonb_build_object('ok', true);
   end if;
 
-  antes := jsonb_build_object('estado', s.estado, 'hora_entrada', s.hora_entrada, 'hora_salida', s.hora_salida);
+  v_antes := jsonb_build_object('estado', s.estado, 'hora_entrada', s.hora_entrada, 'hora_salida', s.hora_salida);
   case p->>'tipo'
     when 'entra' then update salida set estado = 'enPista', hora_entrada = hora, actualizado_en = now() where id = s.id;
     when 'termina' then
@@ -219,7 +220,7 @@ begin
     when 'descalificado' then update salida set estado = 'descalificado', actualizado_en = now() where id = s.id;
     else raise exception 'Tipo de acción desconocido: %', p->>'tipo';
   end case;
-  update accion set antes = antes where id = (p->>'id')::uuid;
+  update accion set antes = v_antes where id = (p->>'id')::uuid;
   return jsonb_build_object('ok', true);
 end $$;
 
