@@ -28,6 +28,7 @@ export function marcoPlano(dibujo) {
 }
 
 const ICONO_DISCIPLINA = { IGP: "🛡️", Mondioring: "🦺", Agility: "🐕", Belleza: "🎀", Obediencia: "🎯", Canicross: "🏃" };
+export const ICONO_SERVICIO = { secretaria: "📋", oficina: "🪪", veterinario: "🩺", aparcamiento: "🅿️", paseo: "🐾", aseos: "🚻", restauracion: "🍽️", feria: "🎪", encuentro: "📍", canicross: "🏃", hotel: "🏨", village: "🪪", premiaciones: "🏆", caravanas: "🚐", arco: "🏁" };
 
 export function plano(datos, estados, campoActivo) {
   return el("div", { class: "plano" },
@@ -42,8 +43,14 @@ export function plano(datos, estados, campoActivo) {
         el("span", { class: "burbuja-nombre" }, disc ? disc.nombre : c.nombre),
       );
     }),
-    (datos.puntos || []).filter((p) => p.tipo === "village").map((p) => el("a", { class: "burbuja", href: "#/oficina", style: { left: `${p.x}%`, top: `${p.y}%` }, title: t("oficina.titulo") },
-      el("span", { class: "servicio" }, "🪪"), el("span", { class: "burbuja-nombre" }, t("oficina.titulo")))),
+    (datos.puntos || []).filter((p) => p.tipo !== "premiaciones").map((p) => {
+      const esVillage = p.tipo === "village";
+      const href = esVillage ? "#/oficina" : p.tipo === "canicross" ? "#/resultados/canicross" : p.lat != null ? enlaceGoogleMaps(p.lat, p.lng) : "#/mas";
+      const externo = !href.startsWith("#");
+      return el("a", { class: "burbuja", href, target: externo ? "_blank" : null, rel: externo ? "noopener" : null, style: { left: `${p.x}%`, top: `${p.y}%` }, title: p.nombre },
+        el("span", { class: "servicio" }, ICONO_SERVICIO[p.tipo] || "•"),
+        el("span", { class: "burbuja-nombre" }, esVillage ? t("oficina.titulo") : t(`servicio.${p.tipo}`)));
+    }),
   );
 }
 
