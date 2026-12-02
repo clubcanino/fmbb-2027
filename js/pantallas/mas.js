@@ -3,6 +3,7 @@ import { el, montar } from "../ui.js";
 import { botonPosicion } from "../posicion.js";
 import { enlaceGoogleMaps } from "../geo.js";
 import { cargarFeria, enlaceWhatsApp } from "../feria.js";
+import { marcoPlano } from "./ahora.js";
 
 const ICONO = { secretaria: "📋", oficina: "🪪", veterinario: "🩺", aparcamiento: "🅿️", paseo: "🐾", aseos: "🚻", restauracion: "🍽️", feria: "🎪", encuentro: "📍", canicross: "🏃", hotel: "🏨", village: "🪪", premiaciones: "🏆", caravanas: "🚐", arco: "🏁" };
 
@@ -33,7 +34,7 @@ export function pantallaMas(raiz, ctx) {
       el("a", { class: `chip${tipo ? "" : " activo"}`, href: "#/mas" }, t("comun.todas")),
       tipos.map((x) => el("a", { class: `chip${x === tipo ? " activo" : ""}`, href: `#/mas/${x}` }, ICONO[x] || "•", " ", t(`servicio.${x}`))),
     ),
-    el("div", { class: "plano-marco" }, dibujo = el("div", { class: "plano" },
+    marcoPlano(dibujo = el("div", { class: "plano" },
       el("img", { src: "assets/plano.jpg", alt: datos.campeonato.sede, width: 1600, height: 828 }),
       puntos.map((p) => el("span", { class: "servicio", style: { left: `${p.x}%`, top: `${p.y}%` }, title: p.nombre }, ICONO[p.tipo] || "•")),
     )),

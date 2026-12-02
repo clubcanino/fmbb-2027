@@ -1,8 +1,9 @@
-.plano-marco { overflow-x: auto; overflow-y: hidden; border-radius: var(--radio); box-shadow: var(--sombra); background: var(--blanco); -webkit-overflow-scrolling: touch; }
-.plano { position: relative; background: var(--blanco); }
+.plano-marco { position: relative; overflow: auto; border-radius: var(--radio); box-shadow: var(--sombra); background: var(--blanco); -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; max-height: 80vh; }
+.plano { position: relative; background: var(--blanco); width: 100%; }
 .plano img { width: 100%; height: auto; display: block; }
-/* En pantallas estrechas el plano se dibuja a 960 px y se desliza con el dedo; así se ve entero y legible */
-@media (max-width: 959px) { .plano-marco .plano { width: 960px; } }
+.zoom-botones { position: sticky; top: 0.5rem; left: 0.5rem; float: left; z-index: 3; display: flex; flex-direction: column; gap: 0.3rem; width: 44px; margin-bottom: -140px; pointer-events: none; }
+.zoom-botones button { pointer-events: auto; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 10px; background: var(--blanco); color: var(--oscuro); box-shadow: var(--sombra); font-size: 1.3rem; }
+.zoom-botones button:disabled { opacity: 0.4; }
 .plano-pista { color: var(--gris); font-size: 0.85rem; text-align: center; margin: 0.3rem 0 0; }
 .plano .campo-punto {
   position: absolute; transform: translate(-50%, -100%);

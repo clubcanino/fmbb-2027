@@ -40,7 +40,10 @@
     "pendientes": "{n} avant",
     "terminadoHoy": "Terminé pour aujourd'hui",
     "previsto": "Prévu {hora}",
-    "deslizar": "Faites glisser le plan pour le voir en entier"
+    "deslizar": "Pincez, touchez deux fois ou ＋ pour agrandir, puis faites glisser",
+    "zoomAmpliar": "Agrandir",
+    "zoomReducir": "Réduire",
+    "zoomEntero": "Voir en entier"
   },
   "horarios": {
     "titulo": "Horaires",

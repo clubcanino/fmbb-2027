@@ -40,7 +40,10 @@
     "pendientes": "{n} ahead",
     "terminadoHoy": "Finished for today",
     "previsto": "Scheduled {hora}",
-    "deslizar": "Swipe the map to see all of it"
+    "deslizar": "Pinch, double-tap or ＋ to zoom, then drag to move around",
+    "zoomAmpliar": "Zoom in",
+    "zoomReducir": "Zoom out",
+    "zoomEntero": "Fit whole map"
   },
   "horarios": {
     "titulo": "Schedule",

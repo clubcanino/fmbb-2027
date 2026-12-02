@@ -40,7 +40,10 @@
     "pendientes": "{n} davor",
     "terminadoHoy": "Für heute beendet",
     "previsto": "Geplant {hora}",
-    "deslizar": "Wische über den Plan, um alles zu sehen"
+    "deslizar": "Mit zwei Fingern, Doppeltipp oder ＋ vergrößern, dann verschieben",
+    "zoomAmpliar": "Vergrößern",
+    "zoomReducir": "Verkleinern",
+    "zoomEntero": "Ganz anzeigen"
   },
   "horarios": {
     "titulo": "Zeitplan",

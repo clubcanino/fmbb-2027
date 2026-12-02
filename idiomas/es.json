@@ -40,7 +40,10 @@
     "pendientes": "{n} por delante",
     "terminadoHoy": "Terminado por hoy",
     "previsto": "Previsto {hora}",
-    "deslizar": "Desliza el plano con el dedo para verlo entero"
+    "deslizar": "Amplía con dos dedos, doble toque o ＋, y desliza para moverte",
+    "zoomAmpliar": "Ampliar",
+    "zoomReducir": "Reducir",
+    "zoomEntero": "Ver entero"
   },
   "horarios": {
     "titulo": "Horarios",
