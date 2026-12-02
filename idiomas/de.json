@@ -93,7 +93,8 @@
     "organizan": "Veranstalter",
     "sinAvisos": "Keine Hinweise",
     "version": "Version",
-    "administracion": "Verwaltung"
+    "administracion": "Verwaltung",
+    "copyright": "© 2026 Santiago Díaz Fandiño · Club Español del Perro Pastor Belga"
   },
   "estado": {
     "pendiente": "Ausstehend",
@@ -415,5 +416,16 @@
     "porDisciplina": "Sponsert",
     "organizan": "Veranstalter und Partner",
     "sinLogo": "Logo folgt"
+  },
+  "navegacion": {
+    "apple": "Apple Karten",
+    "comoLlegar": "Route"
+  },
+  "ceremonia": {
+    "titulo": "Eröffnungsfeier",
+    "donde": "Wo",
+    "encuentro": "Treffpunkt",
+    "hora": "Uhrzeit",
+    "pasada": "Beendet"
   }
 }

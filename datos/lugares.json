@@ -1,0 +1,9 @@
+{
+  "lugares": [
+    { "id": "plaza-del-rey", "nombre": "Plaza del Rey (Ayuntamiento de San Fernando)", "alias": ["Plaza del Rey", "Plaza del Ayuntamiento", "Ayuntamiento"], "direccion": "Plaza del Rey, San Fernando", "lat": 36.4645556, "lng": -6.1981703 },
+    { "id": "parque-laulhe", "nombre": "Parque Almirante Laulhé", "alias": ["Parque Almirante Laulhé", "Parque Almirante Lauhlé", "Parque Laulhé"], "direccion": "Parque Almirante Laulhé, San Fernando", "lat": 36.4662601, "lng": -6.2009954 },
+    { "id": "estadio", "nombre": "Estadio Iberoamericano · Bahía Sur", "alias": ["Estadio"], "direccion": "Avda. Caño Herrera s/n, San Fernando", "lat": 36.47012, "lng": -6.20745 },
+    { "id": "centro-comercial", "nombre": "Centro Comercial Bahía Sur", "alias": ["Centro comercial", "Bahía Sur"], "direccion": "Avda. Caño Herrera s/n, San Fernando", "lat": 36.47063, "lng": -6.21047 },
+    { "id": "hotel-salymar", "nombre": "Hotel Salymar", "alias": ["Hotel Salymar"], "direccion": "Calle Real, 32, San Fernando", "lat": 36.4662494, "lng": -6.1962732 }
+  ]
+}

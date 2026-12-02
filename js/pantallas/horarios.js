@@ -1,5 +1,6 @@
 import { t, idiomaActual } from "../i18n.js";
 import { el, titulo, formatoDia, montar } from "../ui.js";
+import { cargarLugares, lugarPorNombre, botonesNavegacion } from "../navegacion.js";
 
 function dias(datos) {
   const lista = new Set(datos.salidas.map((s) => s.dia).concat(datos.actividades.map((a) => a.dia)));
@@ -22,8 +23,10 @@ function bloques(datos, dia, disciplinaId) {
   return lista.sort((a, b) => a.inicio.localeCompare(b.inicio));
 }
 
+let lugaresListos = false;
 export function pantallaHorarios(raiz, ctx) {
   const { datos } = ctx;
+  if (!lugaresListos) cargarLugares().then(() => { lugaresListos = true; if (location.hash.startsWith("#/horarios")) ctx.repintar(); });
   const idioma = idiomaActual();
   const listaDias = dias(datos);
   const hoy = ctx.ahora().toISOString().slice(0, 10);
@@ -41,7 +44,7 @@ export function pantallaHorarios(raiz, ctx) {
       datos.disciplinas.map((d) => el("a", { class: `chip${d.id === disciplinaId ? " activo" : ""}`, href: enlace(dia, d.id) }, d.nombre)),
     ),
     el("div", { class: "tarjeta" }, bloques(datos, dia, disciplinaId).map((b) => b.tipo === "actividad"
-      ? el("div", { class: "fila" }, el("span", { class: "hora" }, b.inicio), el("div", { style: { flex: 1 } }, el("div", { class: "guia" }, b.actividad.nombre), el("div", { class: "secundario-texto" }, b.actividad.lugar)), el("span", { class: "etiqueta amarilla" }, t("horarios.actividades")))
+      ? el("div", { class: "fila" }, el("span", { class: "hora" }, b.inicio), el("div", { style: { flex: 1 } }, el("div", { class: "guia" }, b.actividad.nombre), el("div", { class: "secundario-texto" }, b.actividad.lugar), (() => { const l = lugarPorNombre(b.actividad.lugar); return l ? el("div", { style: { marginTop: "0.3rem" } }, botonesNavegacion(l.lat, l.lng, l.nombre)) : null; })()), el("span", { class: "etiqueta amarilla" }, t("horarios.actividades")))
       : el("a", { class: "fila", href: `#/ahora/${b.campoId}`, style: { textDecoration: "none", color: "inherit" } },
           el("span", { class: "hora" }, b.inicio),
           el("div", { style: { flex: 1 } },

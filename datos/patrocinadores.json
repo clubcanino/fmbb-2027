@@ -1,16 +1,142 @@
 {
   "niveles": [
-    { "id": "principal", "nombre": "Patrocinador principal", "patrocinadores": [] },
-    { "id": "oro", "nombre": "Oro", "patrocinadores": [] },
-    { "id": "plata", "nombre": "Plata", "patrocinadores": [] },
-    { "id": "colaboradores", "nombre": "Colaboradores", "patrocinadores": [
-      { "id": "galican", "nombre": "Galican", "logo": null, "web": null, "disciplinas": ["agility"], "nota": "Pista de Agility" },
-      { "id": "depordog", "nombre": "Depordog", "logo": null, "web": null, "disciplinas": ["agility"], "nota": "Obstáculos, crono y megafonía de Agility" },
-      { "id": "lenanimal", "nombre": "Lenanimal", "logo": null, "web": null, "disciplinas": ["agility"], "nota": "Podios de Agility" },
-      { "id": "dolfos", "nombre": "Dolfos", "logo": null, "web": null, "disciplinas": ["agility"], "nota": "Podios de Agility" },
-      { "id": "wildbite", "nombre": "Wildbite", "logo": null, "web": null, "disciplinas": ["agility"], "nota": "Podios de Agility" },
-      { "id": "flexipets", "nombre": "Flexipets", "logo": null, "web": null, "disciplinas": ["agility"], "nota": "Podios de Agility" }
-    ] }
+    {
+      "id": "patrocinadores",
+      "nombre": "Patrocinadores",
+      "patrocinadores": [
+        {
+          "id": "reyero",
+          "nombre": "Reyero sportDOG",
+          "logo": "marca/patrocinadores/reyero.jpg",
+          "web": "https://www.reyerosportdog.com",
+          "disciplinas": [],
+          "nota": null
+        },
+        {
+          "id": "wds",
+          "nombre": "WDS Tecnic Equipment",
+          "logo": "marca/patrocinadores/wds.jpg",
+          "web": "https://www.wdstequipment.com",
+          "disciplinas": [],
+          "nota": null
+        },
+        {
+          "id": "xotik",
+          "nombre": "X-OTIK",
+          "logo": "marca/patrocinadores/xotik.jpg",
+          "web": null,
+          "disciplinas": [],
+          "nota": null
+        },
+        {
+          "id": "dolfos",
+          "nombre": "Dolfos",
+          "logo": "marca/patrocinadores/dolfos.jpg",
+          "web": null,
+          "disciplinas": [
+            "agility"
+          ],
+          "nota": null
+        },
+        {
+          "id": "wildbite",
+          "nombre": "Wildbite · Natural Dog Food",
+          "logo": "marca/patrocinadores/wildbite.jpg",
+          "web": null,
+          "disciplinas": [
+            "agility"
+          ],
+          "nota": null
+        },
+        {
+          "id": "flexipets",
+          "nombre": "Flexipets",
+          "logo": "marca/patrocinadores/flexipets.jpg",
+          "web": null,
+          "disciplinas": [
+            "agility"
+          ],
+          "nota": null
+        },
+        {
+          "id": "galican",
+          "nombre": "Galican",
+          "logo": "marca/patrocinadores/galican.jpg",
+          "web": null,
+          "disciplinas": [
+            "agility"
+          ],
+          "nota": "Pista de Agility"
+        },
+        {
+          "id": "brother",
+          "nombre": "Brother",
+          "logo": "marca/patrocinadores/brother.jpg",
+          "web": null,
+          "disciplinas": [],
+          "nota": null
+        },
+        {
+          "id": "depordog",
+          "nombre": "Club de Agility Depordog",
+          "logo": "marca/patrocinadores/depordog.jpg",
+          "web": null,
+          "disciplinas": [
+            "agility"
+          ],
+          "nota": "Obstáculos, crono y megafonía de Agility"
+        },
+        {
+          "id": "amigomio",
+          "nombre": "AmigoMío",
+          "logo": "marca/patrocinadores/amigomio.jpg",
+          "web": null,
+          "disciplinas": [],
+          "nota": null
+        },
+        {
+          "id": "villanew",
+          "nombre": "Villanew",
+          "logo": "marca/patrocinadores/villanew.jpg",
+          "web": null,
+          "disciplinas": [],
+          "nota": null
+        },
+        {
+          "id": "bahiasur",
+          "nombre": "Bahía Sur",
+          "logo": "marca/patrocinadores/bahiasur.jpg",
+          "web": null,
+          "disciplinas": [],
+          "nota": null
+        },
+        {
+          "id": "kalima",
+          "nombre": "Kalima Boxes · Jaulas a medida",
+          "logo": "marca/patrocinadores/kalima.jpg",
+          "web": null,
+          "disciplinas": [],
+          "nota": "Tlf. 666 144 578"
+        },
+        {
+          "id": "lupulard",
+          "nombre": "Lupulard Kennel RSC",
+          "logo": "marca/patrocinadores/lupulard.jpg",
+          "web": null,
+          "disciplinas": [],
+          "nota": null
+        },
+        {
+          "id": "rotulosbahia",
+          "nombre": "Rótulos Bahía",
+          "logo": "marca/patrocinadores/rotulosbahia.jpg",
+          "web": null,
+          "disciplinas": [],
+          "nota": null
+        }
+      ]
+    }
   ],
-  "institucionales": "marca/logos/franja_institucional-peq.png"
+  "institucionales": "marca/logos/franja_institucional-peq.png",
+  "cartel": "marca/patrocinadores/_cartel_patrocinadores_nacionales_2027.jpg"
 }

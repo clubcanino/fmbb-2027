@@ -5,6 +5,7 @@ import { botonPosicion } from "../posicion.js";
 import { enlaceGoogleMaps } from "../geo.js";
 import { avisoAgenda } from "./agenda.js";
 import { hacerAmpliable } from "../zoom.js";
+import { tarjetaCeremonia } from "./ceremonia.js";
 
 function textoRetraso(e) {
   if (e.sinActividad) return t("ahora.sinActividad");
@@ -120,6 +121,7 @@ export function pantallaAhora(raiz, ctx) {
     el("h2", {}, t("ahora.titulo")),
     ultimoAviso ? el("a", { class: "provisional", href: "#/mas/avisos", style: { display: "block", textDecoration: "none" } }, "📣 ", el("b", {}, t("ahora.ultimoAviso"), ": "), ultimoAviso.texto) : null,
     avisoAgenda(ctx),
+    tarjetaCeremonia(ctx),
     marcoPlano(dibujo),
     el("p", { class: "plano-pista" }, t("ahora.deslizar")),
     datos.geo ? botonPosicion(dibujo, datos.geo, 1) : null,

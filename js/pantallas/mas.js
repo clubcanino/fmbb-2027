@@ -81,7 +81,7 @@ function menu(ctx) {
       el("span", { class: "icono" }, a.logo ? el("img", { src: a.logo, alt: "", style: { width: "40px", height: "40px", objectFit: "contain" } }) : a.icono, a.id === "avisos" && nAvisos ? el("span", { class: "contador" }, nAvisos) : null),
       el("span", { class: "nombre" }, t(a.clave))))),
     el("div", { class: "franja", style: { marginTop: "1rem" } }, el("img", { src: "marca/logos/franja_institucional-peq.png", alt: "CEPPB · FMBB · FCI · RSCE · San Fernando" })),
-    el("p", { class: "secundario-texto", style: { textAlign: "center" } }, t("mas.version"), " e5"),
+    el("p", { class: "secundario-texto", style: { textAlign: "center" } }, t("mas.copyright"), " · ", t("mas.version"), " e5"),
   ];
 }
 

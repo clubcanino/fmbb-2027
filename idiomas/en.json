@@ -93,7 +93,8 @@
     "organizan": "Organised by",
     "sinAvisos": "No notices",
     "version": "Version",
-    "administracion": "Administration"
+    "administracion": "Administration",
+    "copyright": "© 2026 Santiago Díaz Fandiño · Club Español del Perro Pastor Belga"
   },
   "estado": {
     "pendiente": "Pending",
@@ -415,5 +416,16 @@
     "porDisciplina": "Sponsoring",
     "organizan": "Organisers and partners",
     "sinLogo": "logo pending"
+  },
+  "navegacion": {
+    "apple": "Apple Maps",
+    "comoLlegar": "Directions"
+  },
+  "ceremonia": {
+    "titulo": "Opening ceremony",
+    "donde": "Where",
+    "encuentro": "Meeting point",
+    "hora": "Time",
+    "pasada": "Held"
   }
 }

@@ -38,6 +38,7 @@ delete from enlace where campeonato_id = 'nacionales-2027';
 insert into enlace (campeonato_id, nombre, url, orden) values ('nacionales-2027', 'Web del CEPPB', 'https://www.ceppb.info', 0);
 insert into enlace (campeonato_id, nombre, url, orden) values ('nacionales-2027', 'FMBB 2027', 'https://fmbb.be/2027/', 1);
 delete from actividad where campeonato_id = 'nacionales-2027';
-insert into actividad (campeonato_id, nombre, dia, hora, lugar) values ('nacionales-2027', 'Ceremonia de apertura', '2027-02-19', '08:30', 'Estadio');
+insert into actividad (campeonato_id, nombre, dia, hora, lugar) values ('nacionales-2027', 'Punto de encuentro para la ceremonia de apertura', '2027-02-19', '18:30', 'Parque Almirante Laulhé');
+insert into actividad (campeonato_id, nombre, dia, hora, lugar) values ('nacionales-2027', 'Ceremonia de apertura', '2027-02-19', '19:00', 'Plaza del Rey (Ayuntamiento)');
 insert into actividad (campeonato_id, nombre, dia, hora, lugar) values ('nacionales-2027', 'Punto de encuentro de guías', '2027-02-20', '14:00', 'Centro comercial');
 insert into actividad (campeonato_id, nombre, dia, hora, lugar) values ('nacionales-2027', 'Entrega de trofeos y clausura', '2027-02-21', '18:00', 'Estadio');

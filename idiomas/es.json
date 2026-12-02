@@ -93,7 +93,8 @@
     "organizan": "Organizan",
     "sinAvisos": "No hay avisos",
     "version": "Versión",
-    "administracion": "Administración"
+    "administracion": "Administración",
+    "copyright": "© 2026 Santiago Díaz Fandiño · Club Español del Perro Pastor Belga"
   },
   "estado": {
     "pendiente": "Pendiente",
@@ -415,5 +416,16 @@
     "porDisciplina": "Patrocinan",
     "organizan": "Organizan y colaboran",
     "sinLogo": "logo pendiente"
+  },
+  "navegacion": {
+    "apple": "Apple Plano",
+    "comoLlegar": "Cómo llegar"
+  },
+  "ceremonia": {
+    "titulo": "Ceremonia de apertura",
+    "donde": "Dónde",
+    "encuentro": "Punto de encuentro",
+    "hora": "Hora",
+    "pasada": "Celebrada"
   }
 }

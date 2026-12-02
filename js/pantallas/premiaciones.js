@@ -2,6 +2,7 @@
 import { t, idiomaActual } from "../i18n.js";
 import { el, montar, titulo, bandera, formatoDia } from "../ui.js";
 import { clasificar } from "../clasificacion.js";
+import { cargarLugares, lugarPorNombre, botonesNavegacion } from "../navegacion.js";
 
 function tablaCorta(disc, datos) {
   const filas = clasificar(disc.id, null, datos).slice(0, 5);
@@ -26,11 +27,12 @@ export function pantallaPremiaciones(raiz, ctx) {
     );
     return;
   }
+  cargarLugares().then(() => { if (!pantallaPremiaciones.lugaresListos) { pantallaPremiaciones.lugaresListos = true; if (location.hash.startsWith("#/premiaciones")) ctx.repintar(); } });
   const ceremonias = [...datos.actividades].sort((a, b) => (a.dia + a.hora).localeCompare(b.dia + b.hora));
   montar(raiz,
     titulo(t("premiaciones.premios"), "#/premiaciones"),
     el("h3", {}, t("premiaciones.ceremonias")),
-    el("div", { class: "tarjeta" }, ceremonias.length === 0 ? el("p", { class: "vacio" }, "—") : ceremonias.map((a) => el("div", { class: "fila" }, el("span", { class: "hora" }, a.hora), el("div", {}, el("div", { class: "guia" }, a.nombre), el("div", { class: "secundario-texto" }, formatoDia(a.dia, idioma), " · ", a.lugar))))),
+    el("div", { class: "tarjeta" }, ceremonias.length === 0 ? el("p", { class: "vacio" }, "—") : ceremonias.map((a) => { const l = lugarPorNombre(a.lugar); return el("div", { class: "fila" }, el("span", { class: "hora" }, a.hora), el("div", { style: { flex: 1 } }, el("div", { class: "guia" }, a.nombre), el("div", { class: "secundario-texto" }, formatoDia(a.dia, idioma), " · ", a.lugar), l ? el("div", { style: { marginTop: "0.3rem" } }, botonesNavegacion(l.lat, l.lng, l.nombre)) : null)); })),
     el("h3", {}, t("premiaciones.resultados")),
     datos.disciplinas.map((d) => tablaCorta(d, datos)),
   );

@@ -2,6 +2,7 @@
 import { t } from "../i18n.js";
 import { el, montar, titulo } from "../ui.js";
 import { enlaceWhatsApp } from "../feria.js";
+import { botonesNavegacion } from "../navegacion.js";
 
 let cache = null;
 async function cargar() { if (cache) return cache; try { const r = await fetch("datos/alojamiento.json", { cache: "no-cache" }); cache = r.ok ? await r.json() : { alojamientos: [] }; } catch { cache = { alojamientos: [] }; } return cache; }
@@ -21,6 +22,7 @@ function tarjeta(a) {
       a.web ? boton(a.web, "🌐 " + t("alojamiento.web")) : null,
       sinContacto ? el("span", { class: "etiqueta gris" }, t("alojamiento.pendiente")) : null,
     ),
+    a.lat != null ? el("div", { style: { marginTop: "0.4rem" } }, botonesNavegacion(a.lat, a.lng, a.nombre)) : null,
   );
 }
 

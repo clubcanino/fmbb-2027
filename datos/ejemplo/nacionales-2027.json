@@ -1879,11 +1879,18 @@
  ],
  "actividades": [
   {
+   "id": "a0",
+   "nombre": "Punto de encuentro para la ceremonia de apertura",
+   "dia": "2027-02-19",
+   "hora": "18:30",
+   "lugar": "Parque Almirante Laulhé"
+  },
+  {
    "id": "a1",
    "nombre": "Ceremonia de apertura",
    "dia": "2027-02-19",
-   "hora": "08:30",
-   "lugar": "Estadio"
+   "hora": "19:00",
+   "lugar": "Plaza del Rey (Ayuntamiento)"
   },
   {
    "id": "a2",
