@@ -2,12 +2,12 @@ import { cargarIdioma, detectarIdioma, idiomaGuardado, aplicarTraducciones, t } 
 import { cargarDatos, validarDatos } from "./datos.js";
 import { iniciarRouter } from "./router.js";
 import { pantallaAhora } from "./pantallas/ahora.js";
+import { pantallaHorarios } from "./pantallas/horarios.js";
+import { pantallaEquipos } from "./pantallas/equipos.js";
+import { pantallaResultados } from "./pantallas/resultados.js";
+import { pantallaMas } from "./pantallas/mas.js";
 
 const DATOS_URL = "datos/ejemplo/nacionales-2027.json";
-
-function pendiente(nombre) {
-  return (raiz) => raiz.append(Object.assign(document.createElement("p"), { className: "vacio", textContent: `${t(`nav.${nombre}`)} · ${t("comun.proximamente")}` }));
-}
 
 async function arrancar() {
   await cargarIdioma(detectarIdioma(navigator.language, idiomaGuardado()));
@@ -21,10 +21,10 @@ async function arrancar() {
   const ctx = { datos, ahora, repintar: () => pintar() };
   const pintar = iniciarRouter({
     ahora: pantallaAhora,
-    horarios: pendiente("horarios"),
-    equipos: pendiente("equipos"),
-    resultados: pendiente("resultados"),
-    mas: pendiente("mas"),
+    horarios: pantallaHorarios,
+    equipos: pantallaEquipos,
+    resultados: pantallaResultados,
+    mas: pantallaMas,
   }, document.getElementById("pantalla"), ctx);
 }
 
