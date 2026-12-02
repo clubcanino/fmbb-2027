@@ -351,5 +351,17 @@
     "resultados": "Resultados por competición",
     "sinParticipantes": "Sin participantes en este campeonato",
     "verCompleta": "Ver clasificación completa"
+  },
+  "restauracion": {
+    "titulo": "Restauración en Bahía Sur",
+    "ayuda": "Locales del centro comercial y su entorno. Enlaces comprobados el {fecha}; los pedidos dependen de que la plataforma esté activa en ese momento.",
+    "reservar": "Reservar mesa",
+    "domicilio": "A domicilio",
+    "recogida": "Para recoger",
+    "llamar": "Llamar",
+    "web": "Web",
+    "grupos": "Grupos",
+    "soloTelefono": "Solo por teléfono",
+    "conServicios": "Con reserva o pedido en línea"
   }
 }

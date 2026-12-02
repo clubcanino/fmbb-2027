@@ -351,5 +351,17 @@
     "resultados": "Ergebnisse je Wettbewerb",
     "sinParticipantes": "Keine Teilnehmer in dieser Meisterschaft",
     "verCompleta": "Ganze Rangliste ansehen"
+  },
+  "restauracion": {
+    "titulo": "Gastronomie in Bahía Sur",
+    "ayuda": "Lokale im Einkaufszentrum und Umgebung. Links geprüft am {fecha}; Bestellungen hängen davon ab, ob die Plattform gerade geöffnet ist.",
+    "reservar": "Tisch reservieren",
+    "domicilio": "Lieferung",
+    "recogida": "Zum Mitnehmen",
+    "llamar": "Anrufen",
+    "web": "Website",
+    "grupos": "Gruppen",
+    "soloTelefono": "Nur telefonisch",
+    "conServicios": "Mit Online-Reservierung oder -Bestellung"
   }
 }

@@ -11,3 +11,11 @@ export async function cargarFeria() {
   catch { cache = { expositores: [] }; }
   return cache;
 }
+
+let cacheRestauracion = null;
+export async function cargarRestauracion() {
+  if (cacheRestauracion) return cacheRestauracion;
+  try { const r = await fetch("datos/restauracion.json", { cache: "no-cache" }); cacheRestauracion = r.ok ? await r.json() : { locales: [] }; }
+  catch { cacheRestauracion = { locales: [] }; }
+  return cacheRestauracion;
+}

@@ -351,5 +351,17 @@
     "resultados": "Results by competition",
     "sinParticipantes": "No participants in this championship",
     "verCompleta": "See full ranking"
+  },
+  "restauracion": {
+    "titulo": "Food and drink at Bahía Sur",
+    "ayuda": "Venues in the shopping centre and around. Links checked on {fecha}; ordering depends on the platform being open at that time.",
+    "reservar": "Book a table",
+    "domicilio": "Delivery",
+    "recogida": "Takeaway",
+    "llamar": "Call",
+    "web": "Website",
+    "grupos": "Groups",
+    "soloTelefono": "Phone only",
+    "conServicios": "With online booking or ordering"
   }
 }
