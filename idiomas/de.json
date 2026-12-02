@@ -383,5 +383,30 @@
     "ayuda": "Gastgebende Institution der Meisterschaft in Bahía Sur.",
     "comoLlegar": "Anreise nach San Fernando (Tourismus)",
     "ciudadDeportiva": "Sportzentrum Bahía Sur"
+  },
+  "alojamiento": {
+    "titulo": "Unterkunft",
+    "ayuda": "Unterkünfte mit Vereinbarung mit der Organisation. Direkt buchen mit dem Hinweis „FMBB 2027 / CEPPB“.",
+    "enBahiaSur": "In Bahía Sur, neben dem Gelände",
+    "fuera": "Außerhalb des Sportzentrums",
+    "reservar": "Buchen",
+    "llamar": "Anrufen",
+    "correo": "E-Mail",
+    "web": "Website",
+    "pendiente": "Kontakt ausstehend"
+  },
+  "salud": {
+    "titulo": "Gesundheit und Notfälle",
+    "ayuda": "Für Menschen und Hunde. Links und Telefonnummern geprüft am {fecha}.",
+    "personas": "Menschen",
+    "perros": "Hunde · Tierkliniken",
+    "urgencias24": "24-h-Notdienst",
+    "distancia": "{km} km von Bahía Sur",
+    "llamar": "Anrufen",
+    "web": "Website",
+    "mapa": "Route",
+    "farmacias": "Notdienst-Apotheken",
+    "pendiente": "Information in Vorbereitung",
+    "aviso": "Im Notfall 112 anrufen."
   }
 }

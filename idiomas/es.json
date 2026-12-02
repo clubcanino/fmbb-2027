@@ -383,5 +383,30 @@
     "ayuda": "Institución anfitriona del campeonato en Bahía Sur.",
     "comoLlegar": "Cómo llegar a San Fernando (Turismo)",
     "ciudadDeportiva": "Ciudad Deportiva Bahía Sur"
+  },
+  "alojamiento": {
+    "titulo": "Alojamiento",
+    "ayuda": "Alojamientos con acuerdo con la organización. Reserva directamente con cada uno indicando «FMBB 2027 / CEPPB».",
+    "enBahiaSur": "En Bahía Sur, junto al recinto",
+    "fuera": "Fuera de la villa deportiva",
+    "reservar": "Reservar",
+    "llamar": "Llamar",
+    "correo": "Correo",
+    "web": "Web",
+    "pendiente": "Contacto pendiente"
+  },
+  "salud": {
+    "titulo": "Salud y urgencias",
+    "ayuda": "Para personas y para perros. Enlaces y teléfonos comprobados el {fecha}.",
+    "personas": "Personas",
+    "perros": "Perros · clínicas veterinarias",
+    "urgencias24": "Urgencias 24 h",
+    "distancia": "a {km} km de Bahía Sur",
+    "llamar": "Llamar",
+    "web": "Web",
+    "mapa": "Cómo llegar",
+    "farmacias": "Farmacias de guardia",
+    "pendiente": "Información en preparación",
+    "aviso": "En caso de emergencia llama al 112."
   }
 }
