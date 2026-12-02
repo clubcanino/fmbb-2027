@@ -1,0 +1,2863 @@
+{
+ "campeonato": {
+  "id": "nacionales-2027",
+  "nombre": "Campeonatos Nacionales CEPPB 2027",
+  "sede": "Complejo Deportivo Bahía Sur, San Fernando (Cádiz)",
+  "desde": "2027-02-19",
+  "hasta": "2027-02-21"
+ },
+ "disciplinas": [
+  {
+   "id": "igp",
+   "nombre": "IGP",
+   "tipo": "IGP",
+   "campoId": "estadio",
+   "categorias": [
+    "IGP 3"
+   ]
+  },
+  {
+   "id": "mondioring",
+   "nombre": "Mondioring",
+   "tipo": "Mondioring",
+   "campoId": "campo1",
+   "categorias": [
+    "Grado 1",
+    "Grado 2",
+    "Grado 3"
+   ]
+  },
+  {
+   "id": "agility",
+   "nombre": "Agility",
+   "tipo": "Agility",
+   "campoId": "campo2",
+   "categorias": [
+    "Small",
+    "Medium",
+    "Intermediate",
+    "Large"
+   ]
+  },
+  {
+   "id": "belleza",
+   "nombre": "Belleza",
+   "tipo": "Belleza",
+   "campoId": "pabellon",
+   "categorias": [
+    "Clase abierta",
+    "Clase trabajo",
+    "Clase campeones"
+   ]
+  }
+ ],
+ "campos": [
+  {
+   "id": "estadio",
+   "nombre": "Estadio",
+   "x": 22,
+   "y": 80,
+   "videoUrl": "https://example.org/directo/estadio"
+  },
+  {
+   "id": "campo1",
+   "nombre": "Campo 1",
+   "x": 35,
+   "y": 50,
+   "videoUrl": "https://example.org/directo/campo1"
+  },
+  {
+   "id": "campo2",
+   "nombre": "Campo 2",
+   "x": 35,
+   "y": 63,
+   "videoUrl": null
+  },
+  {
+   "id": "pabellon",
+   "nombre": "Pabellón",
+   "x": 36,
+   "y": 77,
+   "videoUrl": null
+  }
+ ],
+ "binomios": [
+  {
+   "id": "b001",
+   "disciplinaId": "igp",
+   "dorsal": 1,
+   "pais": "ES",
+   "guia": "Guía Ejemplo 1",
+   "perro": "Perro Ejemplo 1 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "IGP 3"
+  },
+  {
+   "id": "b002",
+   "disciplinaId": "igp",
+   "dorsal": 2,
+   "pais": "FR",
+   "guia": "Guía Ejemplo 2",
+   "perro": "Perro Ejemplo 2 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "IGP 3"
+  },
+  {
+   "id": "b003",
+   "disciplinaId": "igp",
+   "dorsal": 3,
+   "pais": "DE",
+   "guia": "Guía Ejemplo 3",
+   "perro": "Perro Ejemplo 3 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "IGP 3"
+  },
+  {
+   "id": "b004",
+   "disciplinaId": "igp",
+   "dorsal": 4,
+   "pais": "BE",
+   "guia": "Guía Ejemplo 4",
+   "perro": "Perro Ejemplo 4 de la Bahía",
+   "variedad": "Tervueren",
+   "categoria": "IGP 3"
+  },
+  {
+   "id": "b005",
+   "disciplinaId": "igp",
+   "dorsal": 5,
+   "pais": "IT",
+   "guia": "Guía Ejemplo 5",
+   "perro": "Perro Ejemplo 5 de la Bahía",
+   "variedad": "Groenendael",
+   "categoria": "IGP 3"
+  },
+  {
+   "id": "b006",
+   "disciplinaId": "igp",
+   "dorsal": 6,
+   "pais": "NL",
+   "guia": "Guía Ejemplo 6",
+   "perro": "Perro Ejemplo 6 de la Bahía",
+   "variedad": "Laekenois",
+   "categoria": "IGP 3"
+  },
+  {
+   "id": "b007",
+   "disciplinaId": "igp",
+   "dorsal": 7,
+   "pais": "ES",
+   "guia": "Guía Ejemplo 7",
+   "perro": "Perro Ejemplo 7 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "IGP 3"
+  },
+  {
+   "id": "b008",
+   "disciplinaId": "igp",
+   "dorsal": 8,
+   "pais": "FR",
+   "guia": "Guía Ejemplo 8",
+   "perro": "Perro Ejemplo 8 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "IGP 3"
+  },
+  {
+   "id": "b009",
+   "disciplinaId": "igp",
+   "dorsal": 9,
+   "pais": "DE",
+   "guia": "Guía Ejemplo 9",
+   "perro": "Perro Ejemplo 9 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "IGP 3"
+  },
+  {
+   "id": "b010",
+   "disciplinaId": "igp",
+   "dorsal": 10,
+   "pais": "BE",
+   "guia": "Guía Ejemplo 10",
+   "perro": "Perro Ejemplo 10 de la Bahía",
+   "variedad": "Tervueren",
+   "categoria": "IGP 3"
+  },
+  {
+   "id": "b011",
+   "disciplinaId": "igp",
+   "dorsal": 11,
+   "pais": "IT",
+   "guia": "Guía Ejemplo 11",
+   "perro": "Perro Ejemplo 11 de la Bahía",
+   "variedad": "Groenendael",
+   "categoria": "IGP 3"
+  },
+  {
+   "id": "b012",
+   "disciplinaId": "igp",
+   "dorsal": 12,
+   "pais": "NL",
+   "guia": "Guía Ejemplo 12",
+   "perro": "Perro Ejemplo 12 de la Bahía",
+   "variedad": "Laekenois",
+   "categoria": "IGP 3"
+  },
+  {
+   "id": "b013",
+   "disciplinaId": "mondioring",
+   "dorsal": 1,
+   "pais": "ES",
+   "guia": "Guía Ejemplo 13",
+   "perro": "Perro Ejemplo 13 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Grado 1"
+  },
+  {
+   "id": "b014",
+   "disciplinaId": "mondioring",
+   "dorsal": 2,
+   "pais": "FR",
+   "guia": "Guía Ejemplo 14",
+   "perro": "Perro Ejemplo 14 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Grado 2"
+  },
+  {
+   "id": "b015",
+   "disciplinaId": "mondioring",
+   "dorsal": 3,
+   "pais": "DE",
+   "guia": "Guía Ejemplo 15",
+   "perro": "Perro Ejemplo 15 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Grado 3"
+  },
+  {
+   "id": "b016",
+   "disciplinaId": "mondioring",
+   "dorsal": 4,
+   "pais": "BE",
+   "guia": "Guía Ejemplo 16",
+   "perro": "Perro Ejemplo 16 de la Bahía",
+   "variedad": "Tervueren",
+   "categoria": "Grado 1"
+  },
+  {
+   "id": "b017",
+   "disciplinaId": "mondioring",
+   "dorsal": 5,
+   "pais": "IT",
+   "guia": "Guía Ejemplo 17",
+   "perro": "Perro Ejemplo 17 de la Bahía",
+   "variedad": "Groenendael",
+   "categoria": "Grado 2"
+  },
+  {
+   "id": "b018",
+   "disciplinaId": "mondioring",
+   "dorsal": 6,
+   "pais": "NL",
+   "guia": "Guía Ejemplo 18",
+   "perro": "Perro Ejemplo 18 de la Bahía",
+   "variedad": "Laekenois",
+   "categoria": "Grado 3"
+  },
+  {
+   "id": "b019",
+   "disciplinaId": "mondioring",
+   "dorsal": 7,
+   "pais": "ES",
+   "guia": "Guía Ejemplo 19",
+   "perro": "Perro Ejemplo 19 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Grado 1"
+  },
+  {
+   "id": "b020",
+   "disciplinaId": "mondioring",
+   "dorsal": 8,
+   "pais": "FR",
+   "guia": "Guía Ejemplo 20",
+   "perro": "Perro Ejemplo 20 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Grado 2"
+  },
+  {
+   "id": "b021",
+   "disciplinaId": "mondioring",
+   "dorsal": 9,
+   "pais": "DE",
+   "guia": "Guía Ejemplo 21",
+   "perro": "Perro Ejemplo 21 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Grado 3"
+  },
+  {
+   "id": "b022",
+   "disciplinaId": "mondioring",
+   "dorsal": 10,
+   "pais": "BE",
+   "guia": "Guía Ejemplo 22",
+   "perro": "Perro Ejemplo 22 de la Bahía",
+   "variedad": "Tervueren",
+   "categoria": "Grado 1"
+  },
+  {
+   "id": "b023",
+   "disciplinaId": "mondioring",
+   "dorsal": 11,
+   "pais": "IT",
+   "guia": "Guía Ejemplo 23",
+   "perro": "Perro Ejemplo 23 de la Bahía",
+   "variedad": "Groenendael",
+   "categoria": "Grado 2"
+  },
+  {
+   "id": "b024",
+   "disciplinaId": "mondioring",
+   "dorsal": 12,
+   "pais": "NL",
+   "guia": "Guía Ejemplo 24",
+   "perro": "Perro Ejemplo 24 de la Bahía",
+   "variedad": "Laekenois",
+   "categoria": "Grado 3"
+  },
+  {
+   "id": "b025",
+   "disciplinaId": "agility",
+   "dorsal": 1,
+   "pais": "ES",
+   "guia": "Guía Ejemplo 25",
+   "perro": "Perro Ejemplo 25 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Small"
+  },
+  {
+   "id": "b026",
+   "disciplinaId": "agility",
+   "dorsal": 2,
+   "pais": "FR",
+   "guia": "Guía Ejemplo 26",
+   "perro": "Perro Ejemplo 26 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Medium"
+  },
+  {
+   "id": "b027",
+   "disciplinaId": "agility",
+   "dorsal": 3,
+   "pais": "DE",
+   "guia": "Guía Ejemplo 27",
+   "perro": "Perro Ejemplo 27 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Intermediate"
+  },
+  {
+   "id": "b028",
+   "disciplinaId": "agility",
+   "dorsal": 4,
+   "pais": "BE",
+   "guia": "Guía Ejemplo 28",
+   "perro": "Perro Ejemplo 28 de la Bahía",
+   "variedad": "Tervueren",
+   "categoria": "Large"
+  },
+  {
+   "id": "b029",
+   "disciplinaId": "agility",
+   "dorsal": 5,
+   "pais": "IT",
+   "guia": "Guía Ejemplo 29",
+   "perro": "Perro Ejemplo 29 de la Bahía",
+   "variedad": "Groenendael",
+   "categoria": "Small"
+  },
+  {
+   "id": "b030",
+   "disciplinaId": "agility",
+   "dorsal": 6,
+   "pais": "NL",
+   "guia": "Guía Ejemplo 30",
+   "perro": "Perro Ejemplo 30 de la Bahía",
+   "variedad": "Laekenois",
+   "categoria": "Medium"
+  },
+  {
+   "id": "b031",
+   "disciplinaId": "agility",
+   "dorsal": 7,
+   "pais": "ES",
+   "guia": "Guía Ejemplo 31",
+   "perro": "Perro Ejemplo 31 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Intermediate"
+  },
+  {
+   "id": "b032",
+   "disciplinaId": "agility",
+   "dorsal": 8,
+   "pais": "FR",
+   "guia": "Guía Ejemplo 32",
+   "perro": "Perro Ejemplo 32 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Large"
+  },
+  {
+   "id": "b033",
+   "disciplinaId": "agility",
+   "dorsal": 9,
+   "pais": "DE",
+   "guia": "Guía Ejemplo 33",
+   "perro": "Perro Ejemplo 33 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Small"
+  },
+  {
+   "id": "b034",
+   "disciplinaId": "agility",
+   "dorsal": 10,
+   "pais": "BE",
+   "guia": "Guía Ejemplo 34",
+   "perro": "Perro Ejemplo 34 de la Bahía",
+   "variedad": "Tervueren",
+   "categoria": "Medium"
+  },
+  {
+   "id": "b035",
+   "disciplinaId": "agility",
+   "dorsal": 11,
+   "pais": "IT",
+   "guia": "Guía Ejemplo 35",
+   "perro": "Perro Ejemplo 35 de la Bahía",
+   "variedad": "Groenendael",
+   "categoria": "Intermediate"
+  },
+  {
+   "id": "b036",
+   "disciplinaId": "agility",
+   "dorsal": 12,
+   "pais": "NL",
+   "guia": "Guía Ejemplo 36",
+   "perro": "Perro Ejemplo 36 de la Bahía",
+   "variedad": "Laekenois",
+   "categoria": "Large"
+  },
+  {
+   "id": "b037",
+   "disciplinaId": "belleza",
+   "dorsal": 1,
+   "pais": "ES",
+   "guia": "Guía Ejemplo 37",
+   "perro": "Perro Ejemplo 37 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Clase abierta"
+  },
+  {
+   "id": "b038",
+   "disciplinaId": "belleza",
+   "dorsal": 2,
+   "pais": "FR",
+   "guia": "Guía Ejemplo 38",
+   "perro": "Perro Ejemplo 38 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Clase trabajo"
+  },
+  {
+   "id": "b039",
+   "disciplinaId": "belleza",
+   "dorsal": 3,
+   "pais": "DE",
+   "guia": "Guía Ejemplo 39",
+   "perro": "Perro Ejemplo 39 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Clase campeones"
+  },
+  {
+   "id": "b040",
+   "disciplinaId": "belleza",
+   "dorsal": 4,
+   "pais": "BE",
+   "guia": "Guía Ejemplo 40",
+   "perro": "Perro Ejemplo 40 de la Bahía",
+   "variedad": "Tervueren",
+   "categoria": "Clase abierta"
+  },
+  {
+   "id": "b041",
+   "disciplinaId": "belleza",
+   "dorsal": 5,
+   "pais": "IT",
+   "guia": "Guía Ejemplo 41",
+   "perro": "Perro Ejemplo 41 de la Bahía",
+   "variedad": "Groenendael",
+   "categoria": "Clase trabajo"
+  },
+  {
+   "id": "b042",
+   "disciplinaId": "belleza",
+   "dorsal": 6,
+   "pais": "NL",
+   "guia": "Guía Ejemplo 42",
+   "perro": "Perro Ejemplo 42 de la Bahía",
+   "variedad": "Laekenois",
+   "categoria": "Clase campeones"
+  },
+  {
+   "id": "b043",
+   "disciplinaId": "belleza",
+   "dorsal": 7,
+   "pais": "ES",
+   "guia": "Guía Ejemplo 43",
+   "perro": "Perro Ejemplo 43 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Clase abierta"
+  },
+  {
+   "id": "b044",
+   "disciplinaId": "belleza",
+   "dorsal": 8,
+   "pais": "FR",
+   "guia": "Guía Ejemplo 44",
+   "perro": "Perro Ejemplo 44 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Clase trabajo"
+  },
+  {
+   "id": "b045",
+   "disciplinaId": "belleza",
+   "dorsal": 9,
+   "pais": "DE",
+   "guia": "Guía Ejemplo 45",
+   "perro": "Perro Ejemplo 45 de la Bahía",
+   "variedad": "Malinois",
+   "categoria": "Clase campeones"
+  },
+  {
+   "id": "b046",
+   "disciplinaId": "belleza",
+   "dorsal": 10,
+   "pais": "BE",
+   "guia": "Guía Ejemplo 46",
+   "perro": "Perro Ejemplo 46 de la Bahía",
+   "variedad": "Tervueren",
+   "categoria": "Clase abierta"
+  },
+  {
+   "id": "b047",
+   "disciplinaId": "belleza",
+   "dorsal": 11,
+   "pais": "IT",
+   "guia": "Guía Ejemplo 47",
+   "perro": "Perro Ejemplo 47 de la Bahía",
+   "variedad": "Groenendael",
+   "categoria": "Clase trabajo"
+  },
+  {
+   "id": "b048",
+   "disciplinaId": "belleza",
+   "dorsal": 12,
+   "pais": "NL",
+   "guia": "Guía Ejemplo 48",
+   "perro": "Perro Ejemplo 48 de la Bahía",
+   "variedad": "Laekenois",
+   "categoria": "Clase campeones"
+  }
+ ],
+ "salidas": [
+  {
+   "id": "s001",
+   "disciplinaId": "igp",
+   "binomioId": "b001",
+   "fase": "B",
+   "dia": "2027-02-19",
+   "campoId": "estadio",
+   "orden": 1,
+   "horaPrevista": "09:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T09:03:00+01:00",
+   "horaSalida": "2027-02-19T09:18:00+01:00"
+  },
+  {
+   "id": "s002",
+   "disciplinaId": "igp",
+   "binomioId": "b002",
+   "fase": "B",
+   "dia": "2027-02-19",
+   "campoId": "estadio",
+   "orden": 2,
+   "horaPrevista": "09:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T09:23:00+01:00",
+   "horaSalida": "2027-02-19T09:38:00+01:00"
+  },
+  {
+   "id": "s003",
+   "disciplinaId": "igp",
+   "binomioId": "b003",
+   "fase": "B",
+   "dia": "2027-02-19",
+   "campoId": "estadio",
+   "orden": 3,
+   "horaPrevista": "09:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T09:43:00+01:00",
+   "horaSalida": "2027-02-19T09:58:00+01:00"
+  },
+  {
+   "id": "s004",
+   "disciplinaId": "igp",
+   "binomioId": "b004",
+   "fase": "B",
+   "dia": "2027-02-19",
+   "campoId": "estadio",
+   "orden": 4,
+   "horaPrevista": "10:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T10:03:00+01:00",
+   "horaSalida": "2027-02-19T10:18:00+01:00"
+  },
+  {
+   "id": "s005",
+   "disciplinaId": "igp",
+   "binomioId": "b005",
+   "fase": "B",
+   "dia": "2027-02-19",
+   "campoId": "estadio",
+   "orden": 5,
+   "horaPrevista": "10:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T10:23:00+01:00",
+   "horaSalida": "2027-02-19T10:38:00+01:00"
+  },
+  {
+   "id": "s006",
+   "disciplinaId": "igp",
+   "binomioId": "b006",
+   "fase": "B",
+   "dia": "2027-02-19",
+   "campoId": "estadio",
+   "orden": 6,
+   "horaPrevista": "10:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T10:43:00+01:00",
+   "horaSalida": "2027-02-19T10:58:00+01:00"
+  },
+  {
+   "id": "s007",
+   "disciplinaId": "igp",
+   "binomioId": "b007",
+   "fase": "B",
+   "dia": "2027-02-19",
+   "campoId": "estadio",
+   "orden": 7,
+   "horaPrevista": "11:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T11:03:00+01:00",
+   "horaSalida": "2027-02-19T11:18:00+01:00"
+  },
+  {
+   "id": "s008",
+   "disciplinaId": "igp",
+   "binomioId": "b008",
+   "fase": "B",
+   "dia": "2027-02-19",
+   "campoId": "estadio",
+   "orden": 8,
+   "horaPrevista": "11:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T11:23:00+01:00",
+   "horaSalida": "2027-02-19T11:38:00+01:00"
+  },
+  {
+   "id": "s009",
+   "disciplinaId": "igp",
+   "binomioId": "b009",
+   "fase": "B",
+   "dia": "2027-02-19",
+   "campoId": "estadio",
+   "orden": 9,
+   "horaPrevista": "11:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T11:43:00+01:00",
+   "horaSalida": "2027-02-19T11:58:00+01:00"
+  },
+  {
+   "id": "s010",
+   "disciplinaId": "igp",
+   "binomioId": "b010",
+   "fase": "B",
+   "dia": "2027-02-19",
+   "campoId": "estadio",
+   "orden": 10,
+   "horaPrevista": "12:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T12:03:00+01:00",
+   "horaSalida": "2027-02-19T12:18:00+01:00"
+  },
+  {
+   "id": "s011",
+   "disciplinaId": "igp",
+   "binomioId": "b011",
+   "fase": "B",
+   "dia": "2027-02-19",
+   "campoId": "estadio",
+   "orden": 11,
+   "horaPrevista": "12:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T12:23:00+01:00",
+   "horaSalida": "2027-02-19T12:38:00+01:00"
+  },
+  {
+   "id": "s012",
+   "disciplinaId": "igp",
+   "binomioId": "b012",
+   "fase": "B",
+   "dia": "2027-02-19",
+   "campoId": "estadio",
+   "orden": 12,
+   "horaPrevista": "12:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T12:43:00+01:00",
+   "horaSalida": "2027-02-19T12:58:00+01:00"
+  },
+  {
+   "id": "s013",
+   "disciplinaId": "igp",
+   "binomioId": "b002",
+   "fase": "C",
+   "dia": "2027-02-20",
+   "campoId": "estadio",
+   "orden": 1,
+   "horaPrevista": "09:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-20T09:08:00+01:00",
+   "horaSalida": "2027-02-20T09:23:00+01:00"
+  },
+  {
+   "id": "s014",
+   "disciplinaId": "igp",
+   "binomioId": "b003",
+   "fase": "C",
+   "dia": "2027-02-20",
+   "campoId": "estadio",
+   "orden": 2,
+   "horaPrevista": "09:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-20T09:28:00+01:00",
+   "horaSalida": "2027-02-20T09:43:00+01:00"
+  },
+  {
+   "id": "s015",
+   "disciplinaId": "igp",
+   "binomioId": "b004",
+   "fase": "C",
+   "dia": "2027-02-20",
+   "campoId": "estadio",
+   "orden": 3,
+   "horaPrevista": "09:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-20T09:48:00+01:00",
+   "horaSalida": "2027-02-20T10:03:00+01:00"
+  },
+  {
+   "id": "s016",
+   "disciplinaId": "igp",
+   "binomioId": "b005",
+   "fase": "C",
+   "dia": "2027-02-20",
+   "campoId": "estadio",
+   "orden": 4,
+   "horaPrevista": "10:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-20T10:08:00+01:00",
+   "horaSalida": "2027-02-20T10:23:00+01:00"
+  },
+  {
+   "id": "s017",
+   "disciplinaId": "igp",
+   "binomioId": "b006",
+   "fase": "C",
+   "dia": "2027-02-20",
+   "campoId": "estadio",
+   "orden": 5,
+   "horaPrevista": "10:20",
+   "estado": "enPista",
+   "horaEntrada": "2027-02-20T10:32:00+01:00",
+   "horaSalida": null
+  },
+  {
+   "id": "s018",
+   "disciplinaId": "igp",
+   "binomioId": "b007",
+   "fase": "C",
+   "dia": "2027-02-20",
+   "campoId": "estadio",
+   "orden": 6,
+   "horaPrevista": "10:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s019",
+   "disciplinaId": "igp",
+   "binomioId": "b008",
+   "fase": "C",
+   "dia": "2027-02-20",
+   "campoId": "estadio",
+   "orden": 7,
+   "horaPrevista": "11:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s020",
+   "disciplinaId": "igp",
+   "binomioId": "b009",
+   "fase": "C",
+   "dia": "2027-02-20",
+   "campoId": "estadio",
+   "orden": 8,
+   "horaPrevista": "11:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s021",
+   "disciplinaId": "igp",
+   "binomioId": "b010",
+   "fase": "C",
+   "dia": "2027-02-20",
+   "campoId": "estadio",
+   "orden": 9,
+   "horaPrevista": "11:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s022",
+   "disciplinaId": "igp",
+   "binomioId": "b011",
+   "fase": "C",
+   "dia": "2027-02-20",
+   "campoId": "estadio",
+   "orden": 10,
+   "horaPrevista": "12:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s023",
+   "disciplinaId": "igp",
+   "binomioId": "b012",
+   "fase": "C",
+   "dia": "2027-02-20",
+   "campoId": "estadio",
+   "orden": 11,
+   "horaPrevista": "12:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s024",
+   "disciplinaId": "igp",
+   "binomioId": "b001",
+   "fase": "C",
+   "dia": "2027-02-20",
+   "campoId": "estadio",
+   "orden": 12,
+   "horaPrevista": "12:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s025",
+   "disciplinaId": "igp",
+   "binomioId": "b003",
+   "fase": "B",
+   "dia": "2027-02-21",
+   "campoId": "estadio",
+   "orden": 1,
+   "horaPrevista": "09:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s026",
+   "disciplinaId": "igp",
+   "binomioId": "b004",
+   "fase": "B",
+   "dia": "2027-02-21",
+   "campoId": "estadio",
+   "orden": 2,
+   "horaPrevista": "09:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s027",
+   "disciplinaId": "igp",
+   "binomioId": "b005",
+   "fase": "B",
+   "dia": "2027-02-21",
+   "campoId": "estadio",
+   "orden": 3,
+   "horaPrevista": "09:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s028",
+   "disciplinaId": "igp",
+   "binomioId": "b006",
+   "fase": "B",
+   "dia": "2027-02-21",
+   "campoId": "estadio",
+   "orden": 4,
+   "horaPrevista": "10:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s029",
+   "disciplinaId": "igp",
+   "binomioId": "b007",
+   "fase": "B",
+   "dia": "2027-02-21",
+   "campoId": "estadio",
+   "orden": 5,
+   "horaPrevista": "10:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s030",
+   "disciplinaId": "igp",
+   "binomioId": "b008",
+   "fase": "B",
+   "dia": "2027-02-21",
+   "campoId": "estadio",
+   "orden": 6,
+   "horaPrevista": "10:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s031",
+   "disciplinaId": "igp",
+   "binomioId": "b009",
+   "fase": "B",
+   "dia": "2027-02-21",
+   "campoId": "estadio",
+   "orden": 7,
+   "horaPrevista": "11:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s032",
+   "disciplinaId": "igp",
+   "binomioId": "b010",
+   "fase": "B",
+   "dia": "2027-02-21",
+   "campoId": "estadio",
+   "orden": 8,
+   "horaPrevista": "11:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s033",
+   "disciplinaId": "igp",
+   "binomioId": "b011",
+   "fase": "B",
+   "dia": "2027-02-21",
+   "campoId": "estadio",
+   "orden": 9,
+   "horaPrevista": "11:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s034",
+   "disciplinaId": "igp",
+   "binomioId": "b012",
+   "fase": "B",
+   "dia": "2027-02-21",
+   "campoId": "estadio",
+   "orden": 10,
+   "horaPrevista": "12:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s035",
+   "disciplinaId": "igp",
+   "binomioId": "b001",
+   "fase": "B",
+   "dia": "2027-02-21",
+   "campoId": "estadio",
+   "orden": 11,
+   "horaPrevista": "12:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s036",
+   "disciplinaId": "igp",
+   "binomioId": "b002",
+   "fase": "B",
+   "dia": "2027-02-21",
+   "campoId": "estadio",
+   "orden": 12,
+   "horaPrevista": "12:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s037",
+   "disciplinaId": "mondioring",
+   "binomioId": "b013",
+   "fase": "Único",
+   "dia": "2027-02-19",
+   "campoId": "campo1",
+   "orden": 1,
+   "horaPrevista": "09:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T09:03:00+01:00",
+   "horaSalida": "2027-02-19T09:18:00+01:00"
+  },
+  {
+   "id": "s038",
+   "disciplinaId": "mondioring",
+   "binomioId": "b014",
+   "fase": "Único",
+   "dia": "2027-02-19",
+   "campoId": "campo1",
+   "orden": 2,
+   "horaPrevista": "09:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T09:23:00+01:00",
+   "horaSalida": "2027-02-19T09:38:00+01:00"
+  },
+  {
+   "id": "s039",
+   "disciplinaId": "mondioring",
+   "binomioId": "b015",
+   "fase": "Único",
+   "dia": "2027-02-19",
+   "campoId": "campo1",
+   "orden": 3,
+   "horaPrevista": "09:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T09:43:00+01:00",
+   "horaSalida": "2027-02-19T09:58:00+01:00"
+  },
+  {
+   "id": "s040",
+   "disciplinaId": "mondioring",
+   "binomioId": "b016",
+   "fase": "Único",
+   "dia": "2027-02-19",
+   "campoId": "campo1",
+   "orden": 4,
+   "horaPrevista": "10:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T10:03:00+01:00",
+   "horaSalida": "2027-02-19T10:18:00+01:00"
+  },
+  {
+   "id": "s041",
+   "disciplinaId": "mondioring",
+   "binomioId": "b017",
+   "fase": "Único",
+   "dia": "2027-02-19",
+   "campoId": "campo1",
+   "orden": 5,
+   "horaPrevista": "10:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T10:23:00+01:00",
+   "horaSalida": "2027-02-19T10:38:00+01:00"
+  },
+  {
+   "id": "s042",
+   "disciplinaId": "mondioring",
+   "binomioId": "b018",
+   "fase": "Único",
+   "dia": "2027-02-19",
+   "campoId": "campo1",
+   "orden": 6,
+   "horaPrevista": "10:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T10:43:00+01:00",
+   "horaSalida": "2027-02-19T10:58:00+01:00"
+  },
+  {
+   "id": "s043",
+   "disciplinaId": "mondioring",
+   "binomioId": "b019",
+   "fase": "Único",
+   "dia": "2027-02-19",
+   "campoId": "campo1",
+   "orden": 7,
+   "horaPrevista": "11:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T11:03:00+01:00",
+   "horaSalida": "2027-02-19T11:18:00+01:00"
+  },
+  {
+   "id": "s044",
+   "disciplinaId": "mondioring",
+   "binomioId": "b020",
+   "fase": "Único",
+   "dia": "2027-02-19",
+   "campoId": "campo1",
+   "orden": 8,
+   "horaPrevista": "11:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T11:23:00+01:00",
+   "horaSalida": "2027-02-19T11:38:00+01:00"
+  },
+  {
+   "id": "s045",
+   "disciplinaId": "mondioring",
+   "binomioId": "b021",
+   "fase": "Único",
+   "dia": "2027-02-19",
+   "campoId": "campo1",
+   "orden": 9,
+   "horaPrevista": "11:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T11:43:00+01:00",
+   "horaSalida": "2027-02-19T11:58:00+01:00"
+  },
+  {
+   "id": "s046",
+   "disciplinaId": "mondioring",
+   "binomioId": "b022",
+   "fase": "Único",
+   "dia": "2027-02-19",
+   "campoId": "campo1",
+   "orden": 10,
+   "horaPrevista": "12:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T12:03:00+01:00",
+   "horaSalida": "2027-02-19T12:18:00+01:00"
+  },
+  {
+   "id": "s047",
+   "disciplinaId": "mondioring",
+   "binomioId": "b023",
+   "fase": "Único",
+   "dia": "2027-02-19",
+   "campoId": "campo1",
+   "orden": 11,
+   "horaPrevista": "12:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T12:23:00+01:00",
+   "horaSalida": "2027-02-19T12:38:00+01:00"
+  },
+  {
+   "id": "s048",
+   "disciplinaId": "mondioring",
+   "binomioId": "b024",
+   "fase": "Único",
+   "dia": "2027-02-19",
+   "campoId": "campo1",
+   "orden": 12,
+   "horaPrevista": "12:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T12:43:00+01:00",
+   "horaSalida": "2027-02-19T12:58:00+01:00"
+  },
+  {
+   "id": "s049",
+   "disciplinaId": "mondioring",
+   "binomioId": "b014",
+   "fase": "Único",
+   "dia": "2027-02-20",
+   "campoId": "campo1",
+   "orden": 1,
+   "horaPrevista": "09:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-20T09:08:00+01:00",
+   "horaSalida": "2027-02-20T09:23:00+01:00"
+  },
+  {
+   "id": "s050",
+   "disciplinaId": "mondioring",
+   "binomioId": "b015",
+   "fase": "Único",
+   "dia": "2027-02-20",
+   "campoId": "campo1",
+   "orden": 2,
+   "horaPrevista": "09:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-20T09:28:00+01:00",
+   "horaSalida": "2027-02-20T09:43:00+01:00"
+  },
+  {
+   "id": "s051",
+   "disciplinaId": "mondioring",
+   "binomioId": "b016",
+   "fase": "Único",
+   "dia": "2027-02-20",
+   "campoId": "campo1",
+   "orden": 3,
+   "horaPrevista": "09:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-20T09:48:00+01:00",
+   "horaSalida": "2027-02-20T10:03:00+01:00"
+  },
+  {
+   "id": "s052",
+   "disciplinaId": "mondioring",
+   "binomioId": "b017",
+   "fase": "Único",
+   "dia": "2027-02-20",
+   "campoId": "campo1",
+   "orden": 4,
+   "horaPrevista": "10:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-20T10:08:00+01:00",
+   "horaSalida": "2027-02-20T10:23:00+01:00"
+  },
+  {
+   "id": "s053",
+   "disciplinaId": "mondioring",
+   "binomioId": "b018",
+   "fase": "Único",
+   "dia": "2027-02-20",
+   "campoId": "campo1",
+   "orden": 5,
+   "horaPrevista": "10:20",
+   "estado": "enPista",
+   "horaEntrada": "2027-02-20T10:32:00+01:00",
+   "horaSalida": null
+  },
+  {
+   "id": "s054",
+   "disciplinaId": "mondioring",
+   "binomioId": "b019",
+   "fase": "Único",
+   "dia": "2027-02-20",
+   "campoId": "campo1",
+   "orden": 6,
+   "horaPrevista": "10:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s055",
+   "disciplinaId": "mondioring",
+   "binomioId": "b020",
+   "fase": "Único",
+   "dia": "2027-02-20",
+   "campoId": "campo1",
+   "orden": 7,
+   "horaPrevista": "11:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s056",
+   "disciplinaId": "mondioring",
+   "binomioId": "b021",
+   "fase": "Único",
+   "dia": "2027-02-20",
+   "campoId": "campo1",
+   "orden": 8,
+   "horaPrevista": "11:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s057",
+   "disciplinaId": "mondioring",
+   "binomioId": "b022",
+   "fase": "Único",
+   "dia": "2027-02-20",
+   "campoId": "campo1",
+   "orden": 9,
+   "horaPrevista": "11:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s058",
+   "disciplinaId": "mondioring",
+   "binomioId": "b023",
+   "fase": "Único",
+   "dia": "2027-02-20",
+   "campoId": "campo1",
+   "orden": 10,
+   "horaPrevista": "12:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s059",
+   "disciplinaId": "mondioring",
+   "binomioId": "b024",
+   "fase": "Único",
+   "dia": "2027-02-20",
+   "campoId": "campo1",
+   "orden": 11,
+   "horaPrevista": "12:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s060",
+   "disciplinaId": "mondioring",
+   "binomioId": "b013",
+   "fase": "Único",
+   "dia": "2027-02-20",
+   "campoId": "campo1",
+   "orden": 12,
+   "horaPrevista": "12:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s061",
+   "disciplinaId": "mondioring",
+   "binomioId": "b015",
+   "fase": "Único",
+   "dia": "2027-02-21",
+   "campoId": "campo1",
+   "orden": 1,
+   "horaPrevista": "09:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s062",
+   "disciplinaId": "mondioring",
+   "binomioId": "b016",
+   "fase": "Único",
+   "dia": "2027-02-21",
+   "campoId": "campo1",
+   "orden": 2,
+   "horaPrevista": "09:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s063",
+   "disciplinaId": "mondioring",
+   "binomioId": "b017",
+   "fase": "Único",
+   "dia": "2027-02-21",
+   "campoId": "campo1",
+   "orden": 3,
+   "horaPrevista": "09:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s064",
+   "disciplinaId": "mondioring",
+   "binomioId": "b018",
+   "fase": "Único",
+   "dia": "2027-02-21",
+   "campoId": "campo1",
+   "orden": 4,
+   "horaPrevista": "10:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s065",
+   "disciplinaId": "mondioring",
+   "binomioId": "b019",
+   "fase": "Único",
+   "dia": "2027-02-21",
+   "campoId": "campo1",
+   "orden": 5,
+   "horaPrevista": "10:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s066",
+   "disciplinaId": "mondioring",
+   "binomioId": "b020",
+   "fase": "Único",
+   "dia": "2027-02-21",
+   "campoId": "campo1",
+   "orden": 6,
+   "horaPrevista": "10:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s067",
+   "disciplinaId": "mondioring",
+   "binomioId": "b021",
+   "fase": "Único",
+   "dia": "2027-02-21",
+   "campoId": "campo1",
+   "orden": 7,
+   "horaPrevista": "11:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s068",
+   "disciplinaId": "mondioring",
+   "binomioId": "b022",
+   "fase": "Único",
+   "dia": "2027-02-21",
+   "campoId": "campo1",
+   "orden": 8,
+   "horaPrevista": "11:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s069",
+   "disciplinaId": "mondioring",
+   "binomioId": "b023",
+   "fase": "Único",
+   "dia": "2027-02-21",
+   "campoId": "campo1",
+   "orden": 9,
+   "horaPrevista": "11:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s070",
+   "disciplinaId": "mondioring",
+   "binomioId": "b024",
+   "fase": "Único",
+   "dia": "2027-02-21",
+   "campoId": "campo1",
+   "orden": 10,
+   "horaPrevista": "12:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s071",
+   "disciplinaId": "mondioring",
+   "binomioId": "b013",
+   "fase": "Único",
+   "dia": "2027-02-21",
+   "campoId": "campo1",
+   "orden": 11,
+   "horaPrevista": "12:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s072",
+   "disciplinaId": "mondioring",
+   "binomioId": "b014",
+   "fase": "Único",
+   "dia": "2027-02-21",
+   "campoId": "campo1",
+   "orden": 12,
+   "horaPrevista": "12:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s073",
+   "disciplinaId": "agility",
+   "binomioId": "b025",
+   "fase": "Manga 1",
+   "dia": "2027-02-19",
+   "campoId": "campo2",
+   "orden": 1,
+   "horaPrevista": "09:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T09:03:00+01:00",
+   "horaSalida": "2027-02-19T09:18:00+01:00"
+  },
+  {
+   "id": "s074",
+   "disciplinaId": "agility",
+   "binomioId": "b026",
+   "fase": "Manga 1",
+   "dia": "2027-02-19",
+   "campoId": "campo2",
+   "orden": 2,
+   "horaPrevista": "09:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T09:23:00+01:00",
+   "horaSalida": "2027-02-19T09:38:00+01:00"
+  },
+  {
+   "id": "s075",
+   "disciplinaId": "agility",
+   "binomioId": "b027",
+   "fase": "Manga 1",
+   "dia": "2027-02-19",
+   "campoId": "campo2",
+   "orden": 3,
+   "horaPrevista": "09:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T09:43:00+01:00",
+   "horaSalida": "2027-02-19T09:58:00+01:00"
+  },
+  {
+   "id": "s076",
+   "disciplinaId": "agility",
+   "binomioId": "b028",
+   "fase": "Manga 1",
+   "dia": "2027-02-19",
+   "campoId": "campo2",
+   "orden": 4,
+   "horaPrevista": "10:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T10:03:00+01:00",
+   "horaSalida": "2027-02-19T10:18:00+01:00"
+  },
+  {
+   "id": "s077",
+   "disciplinaId": "agility",
+   "binomioId": "b029",
+   "fase": "Manga 1",
+   "dia": "2027-02-19",
+   "campoId": "campo2",
+   "orden": 5,
+   "horaPrevista": "10:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T10:23:00+01:00",
+   "horaSalida": "2027-02-19T10:38:00+01:00"
+  },
+  {
+   "id": "s078",
+   "disciplinaId": "agility",
+   "binomioId": "b030",
+   "fase": "Manga 1",
+   "dia": "2027-02-19",
+   "campoId": "campo2",
+   "orden": 6,
+   "horaPrevista": "10:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T10:43:00+01:00",
+   "horaSalida": "2027-02-19T10:58:00+01:00"
+  },
+  {
+   "id": "s079",
+   "disciplinaId": "agility",
+   "binomioId": "b031",
+   "fase": "Manga 1",
+   "dia": "2027-02-19",
+   "campoId": "campo2",
+   "orden": 7,
+   "horaPrevista": "11:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T11:03:00+01:00",
+   "horaSalida": "2027-02-19T11:18:00+01:00"
+  },
+  {
+   "id": "s080",
+   "disciplinaId": "agility",
+   "binomioId": "b032",
+   "fase": "Manga 1",
+   "dia": "2027-02-19",
+   "campoId": "campo2",
+   "orden": 8,
+   "horaPrevista": "11:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T11:23:00+01:00",
+   "horaSalida": "2027-02-19T11:38:00+01:00"
+  },
+  {
+   "id": "s081",
+   "disciplinaId": "agility",
+   "binomioId": "b033",
+   "fase": "Manga 1",
+   "dia": "2027-02-19",
+   "campoId": "campo2",
+   "orden": 9,
+   "horaPrevista": "11:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T11:43:00+01:00",
+   "horaSalida": "2027-02-19T11:58:00+01:00"
+  },
+  {
+   "id": "s082",
+   "disciplinaId": "agility",
+   "binomioId": "b034",
+   "fase": "Manga 1",
+   "dia": "2027-02-19",
+   "campoId": "campo2",
+   "orden": 10,
+   "horaPrevista": "12:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T12:03:00+01:00",
+   "horaSalida": "2027-02-19T12:18:00+01:00"
+  },
+  {
+   "id": "s083",
+   "disciplinaId": "agility",
+   "binomioId": "b035",
+   "fase": "Manga 1",
+   "dia": "2027-02-19",
+   "campoId": "campo2",
+   "orden": 11,
+   "horaPrevista": "12:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T12:23:00+01:00",
+   "horaSalida": "2027-02-19T12:38:00+01:00"
+  },
+  {
+   "id": "s084",
+   "disciplinaId": "agility",
+   "binomioId": "b036",
+   "fase": "Manga 1",
+   "dia": "2027-02-19",
+   "campoId": "campo2",
+   "orden": 12,
+   "horaPrevista": "12:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T12:43:00+01:00",
+   "horaSalida": "2027-02-19T12:58:00+01:00"
+  },
+  {
+   "id": "s085",
+   "disciplinaId": "agility",
+   "binomioId": "b026",
+   "fase": "Manga 2",
+   "dia": "2027-02-20",
+   "campoId": "campo2",
+   "orden": 1,
+   "horaPrevista": "09:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-20T09:08:00+01:00",
+   "horaSalida": "2027-02-20T09:23:00+01:00"
+  },
+  {
+   "id": "s086",
+   "disciplinaId": "agility",
+   "binomioId": "b027",
+   "fase": "Manga 2",
+   "dia": "2027-02-20",
+   "campoId": "campo2",
+   "orden": 2,
+   "horaPrevista": "09:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-20T09:28:00+01:00",
+   "horaSalida": "2027-02-20T09:43:00+01:00"
+  },
+  {
+   "id": "s087",
+   "disciplinaId": "agility",
+   "binomioId": "b028",
+   "fase": "Manga 2",
+   "dia": "2027-02-20",
+   "campoId": "campo2",
+   "orden": 3,
+   "horaPrevista": "09:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-20T09:48:00+01:00",
+   "horaSalida": "2027-02-20T10:03:00+01:00"
+  },
+  {
+   "id": "s088",
+   "disciplinaId": "agility",
+   "binomioId": "b029",
+   "fase": "Manga 2",
+   "dia": "2027-02-20",
+   "campoId": "campo2",
+   "orden": 4,
+   "horaPrevista": "10:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-20T10:08:00+01:00",
+   "horaSalida": "2027-02-20T10:23:00+01:00"
+  },
+  {
+   "id": "s089",
+   "disciplinaId": "agility",
+   "binomioId": "b030",
+   "fase": "Manga 2",
+   "dia": "2027-02-20",
+   "campoId": "campo2",
+   "orden": 5,
+   "horaPrevista": "10:20",
+   "estado": "enPista",
+   "horaEntrada": "2027-02-20T10:32:00+01:00",
+   "horaSalida": null
+  },
+  {
+   "id": "s090",
+   "disciplinaId": "agility",
+   "binomioId": "b031",
+   "fase": "Manga 2",
+   "dia": "2027-02-20",
+   "campoId": "campo2",
+   "orden": 6,
+   "horaPrevista": "10:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s091",
+   "disciplinaId": "agility",
+   "binomioId": "b032",
+   "fase": "Manga 2",
+   "dia": "2027-02-20",
+   "campoId": "campo2",
+   "orden": 7,
+   "horaPrevista": "11:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s092",
+   "disciplinaId": "agility",
+   "binomioId": "b033",
+   "fase": "Manga 2",
+   "dia": "2027-02-20",
+   "campoId": "campo2",
+   "orden": 8,
+   "horaPrevista": "11:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s093",
+   "disciplinaId": "agility",
+   "binomioId": "b034",
+   "fase": "Manga 2",
+   "dia": "2027-02-20",
+   "campoId": "campo2",
+   "orden": 9,
+   "horaPrevista": "11:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s094",
+   "disciplinaId": "agility",
+   "binomioId": "b035",
+   "fase": "Manga 2",
+   "dia": "2027-02-20",
+   "campoId": "campo2",
+   "orden": 10,
+   "horaPrevista": "12:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s095",
+   "disciplinaId": "agility",
+   "binomioId": "b036",
+   "fase": "Manga 2",
+   "dia": "2027-02-20",
+   "campoId": "campo2",
+   "orden": 11,
+   "horaPrevista": "12:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s096",
+   "disciplinaId": "agility",
+   "binomioId": "b025",
+   "fase": "Manga 2",
+   "dia": "2027-02-20",
+   "campoId": "campo2",
+   "orden": 12,
+   "horaPrevista": "12:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s097",
+   "disciplinaId": "agility",
+   "binomioId": "b027",
+   "fase": "Manga 1",
+   "dia": "2027-02-21",
+   "campoId": "campo2",
+   "orden": 1,
+   "horaPrevista": "09:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s098",
+   "disciplinaId": "agility",
+   "binomioId": "b028",
+   "fase": "Manga 1",
+   "dia": "2027-02-21",
+   "campoId": "campo2",
+   "orden": 2,
+   "horaPrevista": "09:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s099",
+   "disciplinaId": "agility",
+   "binomioId": "b029",
+   "fase": "Manga 1",
+   "dia": "2027-02-21",
+   "campoId": "campo2",
+   "orden": 3,
+   "horaPrevista": "09:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s100",
+   "disciplinaId": "agility",
+   "binomioId": "b030",
+   "fase": "Manga 1",
+   "dia": "2027-02-21",
+   "campoId": "campo2",
+   "orden": 4,
+   "horaPrevista": "10:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s101",
+   "disciplinaId": "agility",
+   "binomioId": "b031",
+   "fase": "Manga 1",
+   "dia": "2027-02-21",
+   "campoId": "campo2",
+   "orden": 5,
+   "horaPrevista": "10:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s102",
+   "disciplinaId": "agility",
+   "binomioId": "b032",
+   "fase": "Manga 1",
+   "dia": "2027-02-21",
+   "campoId": "campo2",
+   "orden": 6,
+   "horaPrevista": "10:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s103",
+   "disciplinaId": "agility",
+   "binomioId": "b033",
+   "fase": "Manga 1",
+   "dia": "2027-02-21",
+   "campoId": "campo2",
+   "orden": 7,
+   "horaPrevista": "11:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s104",
+   "disciplinaId": "agility",
+   "binomioId": "b034",
+   "fase": "Manga 1",
+   "dia": "2027-02-21",
+   "campoId": "campo2",
+   "orden": 8,
+   "horaPrevista": "11:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s105",
+   "disciplinaId": "agility",
+   "binomioId": "b035",
+   "fase": "Manga 1",
+   "dia": "2027-02-21",
+   "campoId": "campo2",
+   "orden": 9,
+   "horaPrevista": "11:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s106",
+   "disciplinaId": "agility",
+   "binomioId": "b036",
+   "fase": "Manga 1",
+   "dia": "2027-02-21",
+   "campoId": "campo2",
+   "orden": 10,
+   "horaPrevista": "12:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s107",
+   "disciplinaId": "agility",
+   "binomioId": "b025",
+   "fase": "Manga 1",
+   "dia": "2027-02-21",
+   "campoId": "campo2",
+   "orden": 11,
+   "horaPrevista": "12:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s108",
+   "disciplinaId": "agility",
+   "binomioId": "b026",
+   "fase": "Manga 1",
+   "dia": "2027-02-21",
+   "campoId": "campo2",
+   "orden": 12,
+   "horaPrevista": "12:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s109",
+   "disciplinaId": "belleza",
+   "binomioId": "b037",
+   "fase": "Juicio",
+   "dia": "2027-02-19",
+   "campoId": "pabellon",
+   "orden": 1,
+   "horaPrevista": "09:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T09:03:00+01:00",
+   "horaSalida": "2027-02-19T09:18:00+01:00"
+  },
+  {
+   "id": "s110",
+   "disciplinaId": "belleza",
+   "binomioId": "b038",
+   "fase": "Juicio",
+   "dia": "2027-02-19",
+   "campoId": "pabellon",
+   "orden": 2,
+   "horaPrevista": "09:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T09:23:00+01:00",
+   "horaSalida": "2027-02-19T09:38:00+01:00"
+  },
+  {
+   "id": "s111",
+   "disciplinaId": "belleza",
+   "binomioId": "b039",
+   "fase": "Juicio",
+   "dia": "2027-02-19",
+   "campoId": "pabellon",
+   "orden": 3,
+   "horaPrevista": "09:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T09:43:00+01:00",
+   "horaSalida": "2027-02-19T09:58:00+01:00"
+  },
+  {
+   "id": "s112",
+   "disciplinaId": "belleza",
+   "binomioId": "b040",
+   "fase": "Juicio",
+   "dia": "2027-02-19",
+   "campoId": "pabellon",
+   "orden": 4,
+   "horaPrevista": "10:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T10:03:00+01:00",
+   "horaSalida": "2027-02-19T10:18:00+01:00"
+  },
+  {
+   "id": "s113",
+   "disciplinaId": "belleza",
+   "binomioId": "b041",
+   "fase": "Juicio",
+   "dia": "2027-02-19",
+   "campoId": "pabellon",
+   "orden": 5,
+   "horaPrevista": "10:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T10:23:00+01:00",
+   "horaSalida": "2027-02-19T10:38:00+01:00"
+  },
+  {
+   "id": "s114",
+   "disciplinaId": "belleza",
+   "binomioId": "b042",
+   "fase": "Juicio",
+   "dia": "2027-02-19",
+   "campoId": "pabellon",
+   "orden": 6,
+   "horaPrevista": "10:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T10:43:00+01:00",
+   "horaSalida": "2027-02-19T10:58:00+01:00"
+  },
+  {
+   "id": "s115",
+   "disciplinaId": "belleza",
+   "binomioId": "b043",
+   "fase": "Juicio",
+   "dia": "2027-02-19",
+   "campoId": "pabellon",
+   "orden": 7,
+   "horaPrevista": "11:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T11:03:00+01:00",
+   "horaSalida": "2027-02-19T11:18:00+01:00"
+  },
+  {
+   "id": "s116",
+   "disciplinaId": "belleza",
+   "binomioId": "b044",
+   "fase": "Juicio",
+   "dia": "2027-02-19",
+   "campoId": "pabellon",
+   "orden": 8,
+   "horaPrevista": "11:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T11:23:00+01:00",
+   "horaSalida": "2027-02-19T11:38:00+01:00"
+  },
+  {
+   "id": "s117",
+   "disciplinaId": "belleza",
+   "binomioId": "b045",
+   "fase": "Juicio",
+   "dia": "2027-02-19",
+   "campoId": "pabellon",
+   "orden": 9,
+   "horaPrevista": "11:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T11:43:00+01:00",
+   "horaSalida": "2027-02-19T11:58:00+01:00"
+  },
+  {
+   "id": "s118",
+   "disciplinaId": "belleza",
+   "binomioId": "b046",
+   "fase": "Juicio",
+   "dia": "2027-02-19",
+   "campoId": "pabellon",
+   "orden": 10,
+   "horaPrevista": "12:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T12:03:00+01:00",
+   "horaSalida": "2027-02-19T12:18:00+01:00"
+  },
+  {
+   "id": "s119",
+   "disciplinaId": "belleza",
+   "binomioId": "b047",
+   "fase": "Juicio",
+   "dia": "2027-02-19",
+   "campoId": "pabellon",
+   "orden": 11,
+   "horaPrevista": "12:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T12:23:00+01:00",
+   "horaSalida": "2027-02-19T12:38:00+01:00"
+  },
+  {
+   "id": "s120",
+   "disciplinaId": "belleza",
+   "binomioId": "b048",
+   "fase": "Juicio",
+   "dia": "2027-02-19",
+   "campoId": "pabellon",
+   "orden": 12,
+   "horaPrevista": "12:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-19T12:43:00+01:00",
+   "horaSalida": "2027-02-19T12:58:00+01:00"
+  },
+  {
+   "id": "s121",
+   "disciplinaId": "belleza",
+   "binomioId": "b038",
+   "fase": "Juicio",
+   "dia": "2027-02-20",
+   "campoId": "pabellon",
+   "orden": 1,
+   "horaPrevista": "09:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-20T09:08:00+01:00",
+   "horaSalida": "2027-02-20T09:23:00+01:00"
+  },
+  {
+   "id": "s122",
+   "disciplinaId": "belleza",
+   "binomioId": "b039",
+   "fase": "Juicio",
+   "dia": "2027-02-20",
+   "campoId": "pabellon",
+   "orden": 2,
+   "horaPrevista": "09:20",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-20T09:28:00+01:00",
+   "horaSalida": "2027-02-20T09:43:00+01:00"
+  },
+  {
+   "id": "s123",
+   "disciplinaId": "belleza",
+   "binomioId": "b040",
+   "fase": "Juicio",
+   "dia": "2027-02-20",
+   "campoId": "pabellon",
+   "orden": 3,
+   "horaPrevista": "09:40",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-20T09:48:00+01:00",
+   "horaSalida": "2027-02-20T10:03:00+01:00"
+  },
+  {
+   "id": "s124",
+   "disciplinaId": "belleza",
+   "binomioId": "b041",
+   "fase": "Juicio",
+   "dia": "2027-02-20",
+   "campoId": "pabellon",
+   "orden": 4,
+   "horaPrevista": "10:00",
+   "estado": "terminado",
+   "horaEntrada": "2027-02-20T10:08:00+01:00",
+   "horaSalida": "2027-02-20T10:23:00+01:00"
+  },
+  {
+   "id": "s125",
+   "disciplinaId": "belleza",
+   "binomioId": "b042",
+   "fase": "Juicio",
+   "dia": "2027-02-20",
+   "campoId": "pabellon",
+   "orden": 5,
+   "horaPrevista": "10:20",
+   "estado": "enPista",
+   "horaEntrada": "2027-02-20T10:32:00+01:00",
+   "horaSalida": null
+  },
+  {
+   "id": "s126",
+   "disciplinaId": "belleza",
+   "binomioId": "b043",
+   "fase": "Juicio",
+   "dia": "2027-02-20",
+   "campoId": "pabellon",
+   "orden": 6,
+   "horaPrevista": "10:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s127",
+   "disciplinaId": "belleza",
+   "binomioId": "b044",
+   "fase": "Juicio",
+   "dia": "2027-02-20",
+   "campoId": "pabellon",
+   "orden": 7,
+   "horaPrevista": "11:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s128",
+   "disciplinaId": "belleza",
+   "binomioId": "b045",
+   "fase": "Juicio",
+   "dia": "2027-02-20",
+   "campoId": "pabellon",
+   "orden": 8,
+   "horaPrevista": "11:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s129",
+   "disciplinaId": "belleza",
+   "binomioId": "b046",
+   "fase": "Juicio",
+   "dia": "2027-02-20",
+   "campoId": "pabellon",
+   "orden": 9,
+   "horaPrevista": "11:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s130",
+   "disciplinaId": "belleza",
+   "binomioId": "b047",
+   "fase": "Juicio",
+   "dia": "2027-02-20",
+   "campoId": "pabellon",
+   "orden": 10,
+   "horaPrevista": "12:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s131",
+   "disciplinaId": "belleza",
+   "binomioId": "b048",
+   "fase": "Juicio",
+   "dia": "2027-02-20",
+   "campoId": "pabellon",
+   "orden": 11,
+   "horaPrevista": "12:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s132",
+   "disciplinaId": "belleza",
+   "binomioId": "b037",
+   "fase": "Juicio",
+   "dia": "2027-02-20",
+   "campoId": "pabellon",
+   "orden": 12,
+   "horaPrevista": "12:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s133",
+   "disciplinaId": "belleza",
+   "binomioId": "b039",
+   "fase": "Juicio",
+   "dia": "2027-02-21",
+   "campoId": "pabellon",
+   "orden": 1,
+   "horaPrevista": "09:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s134",
+   "disciplinaId": "belleza",
+   "binomioId": "b040",
+   "fase": "Juicio",
+   "dia": "2027-02-21",
+   "campoId": "pabellon",
+   "orden": 2,
+   "horaPrevista": "09:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s135",
+   "disciplinaId": "belleza",
+   "binomioId": "b041",
+   "fase": "Juicio",
+   "dia": "2027-02-21",
+   "campoId": "pabellon",
+   "orden": 3,
+   "horaPrevista": "09:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s136",
+   "disciplinaId": "belleza",
+   "binomioId": "b042",
+   "fase": "Juicio",
+   "dia": "2027-02-21",
+   "campoId": "pabellon",
+   "orden": 4,
+   "horaPrevista": "10:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s137",
+   "disciplinaId": "belleza",
+   "binomioId": "b043",
+   "fase": "Juicio",
+   "dia": "2027-02-21",
+   "campoId": "pabellon",
+   "orden": 5,
+   "horaPrevista": "10:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s138",
+   "disciplinaId": "belleza",
+   "binomioId": "b044",
+   "fase": "Juicio",
+   "dia": "2027-02-21",
+   "campoId": "pabellon",
+   "orden": 6,
+   "horaPrevista": "10:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s139",
+   "disciplinaId": "belleza",
+   "binomioId": "b045",
+   "fase": "Juicio",
+   "dia": "2027-02-21",
+   "campoId": "pabellon",
+   "orden": 7,
+   "horaPrevista": "11:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s140",
+   "disciplinaId": "belleza",
+   "binomioId": "b046",
+   "fase": "Juicio",
+   "dia": "2027-02-21",
+   "campoId": "pabellon",
+   "orden": 8,
+   "horaPrevista": "11:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s141",
+   "disciplinaId": "belleza",
+   "binomioId": "b047",
+   "fase": "Juicio",
+   "dia": "2027-02-21",
+   "campoId": "pabellon",
+   "orden": 9,
+   "horaPrevista": "11:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s142",
+   "disciplinaId": "belleza",
+   "binomioId": "b048",
+   "fase": "Juicio",
+   "dia": "2027-02-21",
+   "campoId": "pabellon",
+   "orden": 10,
+   "horaPrevista": "12:00",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s143",
+   "disciplinaId": "belleza",
+   "binomioId": "b037",
+   "fase": "Juicio",
+   "dia": "2027-02-21",
+   "campoId": "pabellon",
+   "orden": 11,
+   "horaPrevista": "12:20",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  },
+  {
+   "id": "s144",
+   "disciplinaId": "belleza",
+   "binomioId": "b038",
+   "fase": "Juicio",
+   "dia": "2027-02-21",
+   "campoId": "pabellon",
+   "orden": 12,
+   "horaPrevista": "12:40",
+   "estado": "pendiente",
+   "horaEntrada": null,
+   "horaSalida": null
+  }
+ ],
+ "calificaciones": [
+  {
+   "salidaId": "s001",
+   "total": 73,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s002",
+   "total": 70,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s003",
+   "total": 90,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s004",
+   "total": 82,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s005",
+   "total": 78,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s006",
+   "total": 90,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s007",
+   "total": 72,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s008",
+   "total": 83,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s009",
+   "total": 93,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s010",
+   "total": 77,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s011",
+   "total": 75,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s012",
+   "total": 81,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s013",
+   "total": 89,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s014",
+   "total": 97,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s015",
+   "total": 85,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s016",
+   "total": 78,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s037",
+   "total": 172,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s038",
+   "total": 300,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s039",
+   "total": 315,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s040",
+   "total": 275,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s041",
+   "total": 179,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s042",
+   "total": 157,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s043",
+   "total": 183,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s044",
+   "total": 183,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s045",
+   "total": 235,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s046",
+   "total": 223,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s047",
+   "total": 273,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s048",
+   "total": 358,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s049",
+   "total": 380,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s050",
+   "total": 305,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s051",
+   "total": 350,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s052",
+   "total": 242,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s073",
+   "total": 2,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s074",
+   "total": 4,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s075",
+   "total": 4,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s076",
+   "total": 13,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s077",
+   "total": 18,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s078",
+   "total": 16,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s079",
+   "total": 14,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s080",
+   "total": 9,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s081",
+   "total": 18,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s082",
+   "total": 11,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s083",
+   "total": 8,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s084",
+   "total": 6,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s085",
+   "total": 8,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s086",
+   "total": 14,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s087",
+   "total": 4,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s088",
+   "total": 18,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s109",
+   "total": 4,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s110",
+   "total": 4,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s111",
+   "total": 2,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s112",
+   "total": 3,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s113",
+   "total": 1,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s114",
+   "total": 3,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s115",
+   "total": 2,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s116",
+   "total": 1,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s117",
+   "total": 3,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s118",
+   "total": 3,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s119",
+   "total": 2,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s120",
+   "total": 3,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s121",
+   "total": 4,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s122",
+   "total": 2,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s123",
+   "total": 2,
+   "detalle": {}
+  },
+  {
+   "salidaId": "s124",
+   "total": 1,
+   "detalle": {}
+  }
+ ],
+ "actividades": [
+  {
+   "id": "a1",
+   "nombre": "Ceremonia de apertura",
+   "dia": "2027-02-19",
+   "hora": "08:30",
+   "lugar": "Estadio"
+  },
+  {
+   "id": "a2",
+   "nombre": "Punto de encuentro de guías",
+   "dia": "2027-02-20",
+   "hora": "14:00",
+   "lugar": "Centro comercial"
+  },
+  {
+   "id": "a3",
+   "nombre": "Entrega de trofeos y clausura",
+   "dia": "2027-02-21",
+   "hora": "18:00",
+   "lugar": "Estadio"
+  }
+ ],
+ "puntos": [
+  {
+   "id": "p1",
+   "tipo": "secretaria",
+   "nombre": "Secretaría",
+   "x": 46,
+   "y": 50
+  },
+  {
+   "id": "p2",
+   "tipo": "veterinario",
+   "nombre": "Control veterinario",
+   "x": 30,
+   "y": 90
+  },
+  {
+   "id": "p3",
+   "tipo": "aparcamiento",
+   "nombre": "Aparcamiento principal",
+   "x": 8,
+   "y": 85
+  },
+  {
+   "id": "p4",
+   "tipo": "paseo",
+   "nombre": "Zona de paseo",
+   "x": 62,
+   "y": 30
+  },
+  {
+   "id": "p5",
+   "tipo": "aseos",
+   "nombre": "Aseos",
+   "x": 41,
+   "y": 70
+  },
+  {
+   "id": "p6",
+   "tipo": "restauracion",
+   "nombre": "Restauración",
+   "x": 48,
+   "y": 60
+  }
+ ],
+ "enlaces": [
+  {
+   "id": "e1",
+   "nombre": "Web del CEPPB",
+   "url": "https://www.ceppb.info"
+  },
+  {
+   "id": "e2",
+   "nombre": "FMBB 2027",
+   "url": "https://fmbb.be/2027/"
+  },
+  {
+   "id": "e3",
+   "nombre": "Reserva de alojamiento (Viajes El Corte Inglés)",
+   "url": "https://example.org/alojamiento"
+  },
+  {
+   "id": "e4",
+   "nombre": "Plataforma oficial de vídeo",
+   "url": "https://example.org/directo"
+  }
+ ],
+ "avisos": [
+  {
+   "id": "v1",
+   "fecha": "2027-02-20T09:40:00+01:00",
+   "texto": "Aviso de ejemplo: el Campo 1 lleva 8 minutos de retraso."
+  },
+  {
+   "id": "v2",
+   "fecha": "2027-02-19T08:00:00+01:00",
+   "texto": "Aviso de ejemplo: la secretaría abre a las 08:00."
+  }
+ ]
+}
