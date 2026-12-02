@@ -36,7 +36,7 @@ test("los chips son táctiles (44 px) y el naranja tiene contraste con texto cla
 test("la cabecera y la franja usan copias ligeras de los logotipos", () => {
   const html = leer("index.html");
   assert.match(html, /marca\/logos\/campeonato_spain_2027-peq\.png/);
-  for (const f of ["marca/logos/campeonato_spain_2027-peq.png", "marca/logos/franja_institucional-peq.png", "assets/plano-movil.jpg", "assets/plano-deportivo-movil.jpg"]) {
+  for (const f of ["marca/logos/campeonato_spain_2027-peq.png", "marca/logos/franja_institucional-peq.png"]) {
     const bytes = statSync(new URL(`../${f}`, import.meta.url)).size;
     assert.ok(bytes < 160_000, `${f} pesa ${bytes} bytes`);
   }

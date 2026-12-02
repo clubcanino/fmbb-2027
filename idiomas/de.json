@@ -39,7 +39,8 @@
     "ordenSalida": "Startreihenfolge",
     "pendientes": "{n} davor",
     "terminadoHoy": "Für heute beendet",
-    "previsto": "Geplant {hora}"
+    "previsto": "Geplant {hora}",
+    "deslizar": "Wische über den Plan, um alles zu sehen"
   },
   "horarios": {
     "titulo": "Zeitplan",

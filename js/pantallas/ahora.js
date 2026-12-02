@@ -17,13 +17,16 @@ function disciplinaDeCampo(campo, datos, e) {
   return datos.disciplinas.find((d) => d.id === id) || null;
 }
 
+// Las coordenadas de los campos están en % del plano deportivo (60 % izquierdo); sobre el plano completo se multiplican por 0,6
+export const FACTOR_DEPORTIVO = 0.6;
+
 export function plano(datos, estados, campoActivo) {
   return el("div", { class: "plano" },
-    el("img", { src: "assets/plano-deportivo-movil.jpg", srcset: "assets/plano-deportivo-movil.jpg 800w, assets/plano-deportivo.jpg 1600w", sizes: "(min-width: 960px) 928px, 100vw", alt: datos.campeonato.sede, width: 1600, height: 1381 }),
+    el("img", { src: "assets/plano.jpg", alt: datos.campeonato.sede, width: 1600, height: 828 }),
     datos.campos.map((c) => {
       const e = estados.get(c.id);
       const disc = disciplinaDeCampo(c, datos, e);
-      return el("a", { class: `campo-punto lado-${c.etiqueta || "arriba"}${c.id === campoActivo ? " activo" : ""}`, href: `#/ahora/${c.id}`, style: { left: `${c.x}%`, top: `${c.y}%` } },
+      return el("a", { class: `campo-punto lado-${c.etiqueta || "arriba"}${c.id === campoActivo ? " activo" : ""}`, href: `#/ahora/${c.id}`, style: { left: `${c.x * FACTOR_DEPORTIVO}%`, top: `${c.y}%` } },
         el("span", { class: "globo" }, c.nombre, disc ? el("small", {}, disc.nombre, e.enPista ? ` · ${e.enPista.binomio?.dorsal ?? ""}` : "") : null),
         el("span", { class: "pin" }),
       );
@@ -80,15 +83,16 @@ export function pantallaAhora(raiz, ctx) {
   const campoId = ctx.params[0];
   const campo = datos.campos.find((c) => c.id === campoId);
   if (campo) {
-    montar(raiz, plano(datos, estados, campo.id), ordenSalida(campo, estados.get(campo.id), datos));
+    montar(raiz, el("div", { class: "plano-marco" }, plano(datos, estados, campo.id)), el("p", { class: "plano-pista" }, t("ahora.deslizar")), ordenSalida(campo, estados.get(campo.id), datos));
     return;
   }
   const dibujo = plano(datos, estados, null);
   montar(raiz,
     el("h2", {}, t("ahora.titulo")),
     avisoAgenda(ctx),
-    dibujo,
-    datos.geo ? botonPosicion(dibujo, datos.geo, 1 / 0.6) : null,
+    el("div", { class: "plano-marco" }, dibujo),
+    el("p", { class: "plano-pista" }, t("ahora.deslizar")),
+    datos.geo ? botonPosicion(dibujo, datos.geo, 1) : null,
     ...datos.campos.map((c) => tarjetaCampo(c, estados.get(c.id), datos)),
   );
 }

@@ -39,7 +39,8 @@
     "ordenSalida": "Running order",
     "pendientes": "{n} ahead",
     "terminadoHoy": "Finished for today",
-    "previsto": "Scheduled {hora}"
+    "previsto": "Scheduled {hora}",
+    "deslizar": "Swipe the map to see all of it"
   },
   "horarios": {
     "titulo": "Schedule",

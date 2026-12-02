@@ -39,7 +39,8 @@
     "ordenSalida": "Ordre de passage",
     "pendientes": "{n} avant",
     "terminadoHoy": "Terminé pour aujourd'hui",
-    "previsto": "Prévu {hora}"
+    "previsto": "Prévu {hora}",
+    "deslizar": "Faites glisser le plan pour le voir en entier"
   },
   "horarios": {
     "titulo": "Horaires",

@@ -39,7 +39,8 @@
     "ordenSalida": "Orden de salida",
     "pendientes": "{n} por delante",
     "terminadoHoy": "Terminado por hoy",
-    "previsto": "Previsto {hora}"
+    "previsto": "Previsto {hora}",
+    "deslizar": "Desliza el plano con el dedo para verlo entero"
   },
   "horarios": {
     "titulo": "Horarios",
