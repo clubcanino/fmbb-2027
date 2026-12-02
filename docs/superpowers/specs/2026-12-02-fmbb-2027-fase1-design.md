@@ -35,9 +35,10 @@ Febrero es el ensayo real del Mundial (26 abr - 2 may 2027).
 
 ## Enfoques considerados
 
-1. **Misma pila que Mi CEPPB y AmigoMío** (HTML + CSS + JS sin compilar, GitHub Pages, Supabase con
-   RLS). Elegida: Santi ya tiene dos apps así y sabe cómo se publican y se mantienen; cero coste de
-   web; el futuro mantenedor (otra sesión de Claude) encuentra lo mismo en las tres.
+1. **Misma pila que Mi CEPPB** (HTML + CSS + JS sin compilar, GitHub Pages, Supabase con RLS),
+   **y solo con recursos del CEPPB**: cuenta de GitHub `clubcanino` y organización CEPPB de Supabase.
+   Nada de AmigoMío (orden de Santi, 02-12-2026). Elegida: Santi ya mantiene Mi CEPPB así; cero coste
+   de web; el futuro mantenedor (otra sesión de Claude) encuentra lo mismo.
    Contra: sin framework, la interfaz grande exige disciplina de módulos.
 2. Vite + React/Preact + Supabase en Cloudflare Pages. Mejor ergonomía de desarrollo, pero añade un
    paso de compilación y una cuenta nueva (Cloudflare) que Santi no tiene ni conoce. Descartada.
