@@ -27,3 +27,10 @@ El dueño del proyecto es Santi, presidente del CEPPB y organizador del Mundial.
 - Los logotipos se leen de una única carpeta para poder sustituirlos por los oficiales.
 - Los formularios de calificación por disciplina se definen por configuración.
 - Antes de dar algo por terminado, pruébalo: sin conexión, con dos operadores a la vez y en pantalla de móvil.
+
+## Cómo arrancar (desde la entrega 1)
+
+- `npm test` pasa las pruebas (`node --test`, sin dependencias). `npm run servir` sirve la app en http://localhost:8780/.
+- Pila: HTML + CSS + JS (módulos) sin compilar; GitHub Pages desde `main` en la cuenta `clubcanino`; Supabase en la organización CEPPB (a partir de la entrega 2). Solo recursos del CEPPB, nunca de AmigoMío.
+- Diseño: `docs/superpowers/specs/2026-12-02-fmbb-2027-fase1-design.md`. Planes por entrega en `docs/superpowers/plans/`.
+- Fuentes Oswald e Inter en `assets/fuentes/` (woff2 de Fontsource, variables). Iconos de la app en `assets/iconos/` generados del logotipo del campeonato. Plano público: `assets/plano.jpg` (1600 px) a partir de `plano/plano_bahia_sur_ilustrado.jpg`.
