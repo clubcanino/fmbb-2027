@@ -35,9 +35,10 @@ async function arrancar() {
   const errores = validarDatos(datos);
   if (errores.length) console.warn("Datos con errores:", errores);
   document.getElementById("titulo-cabecera").textContent = datos.campeonato.nombre;
-  // Mientras los datos son de ejemplo, «ahora» es el instante de demostración que traen.
-  const ahora = datos.demoAhora ? () => new Date(datos.demoAhora) : () => new Date();
-  const ctx = { datos, ahora, repintar: () => pintar() };
+  // Solo los datos de ejemplo pueden fijar «ahora» (demoAhora); con datos reales se ignora.
+  const esEjemplo = DATOS_URL.includes("datos/ejemplo/");
+  const ahora = esEjemplo && datos.demoAhora ? () => new Date(datos.demoAhora) : () => new Date();
+  const ctx = { datos, ahora, repintar: () => pintar(), textoError: () => t("comun.error") };
   const pintar = iniciarRouter({
     ahora: pantallaAhora,
     horarios: pantallaHorarios,
@@ -49,5 +50,8 @@ async function arrancar() {
 
 arrancar().catch((e) => {
   console.error(e);
-  document.getElementById("pantalla").innerHTML = `<p class="vacio">${e.message}</p>`;
+  const p = document.createElement("p");
+  p.className = "vacio";
+  p.textContent = `${t("comun.error")} (${e.message})`;
+  document.getElementById("pantalla").replaceChildren(p);
 });

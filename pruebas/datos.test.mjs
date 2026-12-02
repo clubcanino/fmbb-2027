@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { validarDatos, cargarDatos } from "../js/datos.js";
+import { validarDatos, cargarDatos, normalizarDatos } from "../js/datos.js";
 
 const ejemplo = () => JSON.parse(readFileSync(new URL("../datos/ejemplo/nacionales-2027.json", import.meta.url), "utf8"));
 
@@ -43,4 +43,12 @@ test("todos los guías y perros son claramente de ejemplo", () => {
 test("cargarDatos devuelve los datos del cargador", async () => {
   const d = await cargarDatos("datos/ejemplo/nacionales-2027.json", async () => ejemplo());
   assert.equal(d.campeonato.id, "nacionales-2027");
+});
+
+test("normalizarDatos rellena las listas que falten y cargarDatos la aplica", async () => {
+  const d = normalizarDatos({ campeonato: { id: "x" } });
+  for (const k of ["disciplinas", "campos", "binomios", "salidas", "calificaciones", "actividades", "puntos", "enlaces", "avisos"]) assert.deepEqual(d[k], []);
+  const c = await cargarDatos("x", async () => ({ campeonato: { id: "x" }, disciplinas: [{ id: "igp" }] }));
+  assert.deepEqual(c.avisos, []);
+  assert.deepEqual(c.disciplinas[0].categorias, []);
 });

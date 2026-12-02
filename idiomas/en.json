@@ -23,7 +23,8 @@
     "seguir": "Follow",
     "siguiendo": "Following",
     "proximamente": "Available in the next release",
-    "instalar": "Add the app to your home screen to receive alerts"
+    "instalar": "Add the app to your home screen to receive alerts",
+    "error": "This screen could not be shown"
   },
   "ahora": {
     "titulo": "Now at Bahía Sur",

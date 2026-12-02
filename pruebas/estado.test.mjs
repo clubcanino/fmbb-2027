@@ -70,9 +70,15 @@ test("ordenDelDia ignora otras disciplinas y otros días y ordena por orden", ()
 
 test("horaRealEstimada suma el retraso a la hora prevista del mismo día", () => {
   const h = horaRealEstimada(salida({ horaPrevista: "10:00" }), 25);
-  assert.equal(h.getHours(), 10);
-  assert.equal(h.getMinutes(), 25);
-  assert.equal(h.getDate(), 20);
+  assert.equal(h.toISOString(), "2027-02-20T09:25:00.000Z"); // 10:25 hora de España, sea cual sea la zona del ordenador
+});
+
+test("a las 00:30 hora de España el día del campo es el nuevo, aunque en UTC sea el anterior", () => {
+  const d = base();
+  d.salidas = [salida({ id: "s1", dia: "2027-02-20", horaPrevista: "09:00" })];
+  const e = estadoCampo("estadio", d, new Date("2027-02-19T23:30:00Z"));
+  assert.equal(e.dia, "2027-02-20");
+  assert.equal(e.sinActividad, false);
 });
 
 test("minutosEntre mide la diferencia entre la hora prevista y una fecha real", () => {

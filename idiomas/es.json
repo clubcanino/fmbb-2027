@@ -23,7 +23,8 @@
     "seguir": "Seguir",
     "siguiendo": "Siguiendo",
     "proximamente": "Disponible en la próxima entrega",
-    "instalar": "Añade la app a tu pantalla de inicio para recibir avisos"
+    "instalar": "Añade la app a tu pantalla de inicio para recibir avisos",
+    "error": "No se ha podido mostrar esta pantalla"
   },
   "ahora": {
     "titulo": "Ahora en Bahía Sur",

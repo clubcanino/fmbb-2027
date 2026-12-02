@@ -44,3 +44,10 @@ test("varias calificaciones del mismo binomio (varias fases) se suman en una sol
   const c = clasificar("igp", null, d);
   assert.deepEqual(c.map((x) => [x.puesto, x.binomio.id, x.total]), [[1, "b1", 300], [2, "b2", 295], [3, "b3", 280]]);
 });
+
+test("en Agility (penalización) gana el total más bajo", () => {
+  const d = datos();
+  d.disciplinas[0].tipo = "Agility";
+  const c = clasificar("igp", null, d);
+  assert.deepEqual(c.map((x) => [x.puesto, x.binomio.id, x.total]), [[1, "b1", 280], [1, "b3", 280], [3, "b2", 295]]);
+});

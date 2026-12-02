@@ -23,7 +23,8 @@
     "seguir": "Suivre",
     "siguiendo": "Suivi",
     "proximamente": "Disponible dans la prochaine version",
-    "instalar": "Ajoutez l'app à votre écran d'accueil pour recevoir les alertes"
+    "instalar": "Ajoutez l'app à votre écran d'accueil pour recevoir les alertes",
+    "error": "Impossible d'afficher cet écran"
   },
   "ahora": {
     "titulo": "En direct à Bahía Sur",

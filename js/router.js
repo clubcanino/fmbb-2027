@@ -11,7 +11,7 @@ export function seccionDesdeHash(hash) {
 }
 
 export function parametrosDesdeHash(hash) {
-  return partes(hash).slice(1).map(decodeURIComponent);
+  return partes(hash).slice(1).map((p) => { try { return decodeURIComponent(p); } catch { return p; } });
 }
 
 export function iniciarRouter(pantallas, raiz, ctx) {
@@ -24,7 +24,15 @@ export function iniciarRouter(pantallas, raiz, ctx) {
     }
     raiz.replaceChildren();
     raiz.scrollTop = 0;
-    pantallas[seccion](raiz, { ...ctx, params });
+    try {
+      pantallas[seccion](raiz, { ...ctx, params });
+    } catch (e) {
+      console.error(e);
+      const p = document.createElement("p");
+      p.className = "vacio";
+      p.textContent = ctx.textoError ? ctx.textoError() : "Error";
+      raiz.replaceChildren(p);
+    }
     globalThis.scrollTo?.(0, 0);
   };
   globalThis.addEventListener("hashchange", pintar);

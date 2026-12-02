@@ -14,3 +14,8 @@ test("un hash conocido lleva a su sección, con o sin parámetros", () => {
   assert.deepEqual(parametrosDesdeHash("#/equipos/b001"), ["b001"]);
   assert.deepEqual(parametrosDesdeHash("#/ahora"), []);
 });
+
+test("un hash mal codificado no revienta: se devuelve tal cual", () => {
+  assert.deepEqual(parametrosDesdeHash("#/equipos/%"), ["%"]);
+  assert.deepEqual(parametrosDesdeHash("#/equipos/%E0"), ["%E0"]);
+});

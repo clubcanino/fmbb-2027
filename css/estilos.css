@@ -9,7 +9,7 @@
   --gris: #6B625C;
   --gris-claro: #E6DFD5;
   --verde: #1E7F4F;
-  --naranja: #D9731A;
+  --naranja: #A8540F;
   --radio: 14px;
   --sombra: 0 2px 8px rgba(23, 17, 15, 0.10);
   --barra-alto: 64px;
@@ -73,7 +73,7 @@ button.secundario, .boton.secundario { background: var(--gris-claro); color: var
 button.amarillo, .boton.amarillo { background: var(--amarillo); color: var(--oscuro); }
 button:disabled { opacity: 0.5; cursor: default; }
 .chip {
-  display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.9rem;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.9rem;
   border-radius: 999px; background: var(--blanco); border: 1px solid var(--gris-claro);
   font-weight: 600; font-size: 0.9rem; cursor: pointer; white-space: nowrap;
 }

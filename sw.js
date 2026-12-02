@@ -1,5 +1,5 @@
 // Service worker: la app funciona sin cobertura. Caché primero para la app; red primero para los datos.
-const VERSION = "e1-2026-12-02d";
+const VERSION = "e1-70b263e7";
 const CACHE = `fmbb-${VERSION}`;
 const PRECACHE = [
   "./",
@@ -24,19 +24,22 @@ const PRECACHE = [
   "idiomas/fr.json",
   "idiomas/de.json",
   "assets/plano.jpg",
+  "assets/plano-movil.jpg",
   "assets/plano-deportivo.jpg",
+  "assets/plano-deportivo-movil.jpg",
   "assets/fuentes/oswald-latin.woff2",
   "assets/fuentes/inter-latin.woff2",
   "assets/iconos/icono-192.png",
   "assets/iconos/icono-512.png",
-  "marca/logos/campeonato_spain_2027.png",
-  "marca/logos/franja_institucional.png",
+  "marca/logos/campeonato_spain_2027-peq.png",
+  "marca/logos/franja_institucional-peq.png",
   "datos/ejemplo/nacionales-2027.json",
 ];
 const RED_PRIMERO = /\/datos\//;
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  // cache: "reload" salta la caché HTTP del navegador: así una versión nueva nunca guarda archivos de la anterior.
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -47,8 +50,16 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
   if (RED_PRIMERO.test(url.pathname)) {
-    e.respondWith(fetch(e.request).then((r) => { const copia = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copia)); return r; }).catch(() => caches.match(e.request)));
+    e.respondWith(fetch(e.request).then(async (r) => {
+      if (!r.ok) return (await caches.match(e.request)) || r;
+      const copia = r.clone();
+      caches.open(CACHE).then((c) => c.put(e.request, copia));
+      return r;
+    }).catch(() => caches.match(e.request)));
     return;
   }
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((r) => r || fetch(e.request).then((resp) => { const copia = resp.clone(); caches.open(CACHE).then((c) => c.put(e.request, copia)); return resp; })));
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((r) => r || fetch(e.request).then((resp) => {
+    if (resp.ok) { const copia = resp.clone(); caches.open(CACHE).then((c) => c.put(e.request, copia)); }
+    return resp;
+  })));
 });

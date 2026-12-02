@@ -16,7 +16,7 @@ function disciplinaDeCampo(campo, datos, e) {
 
 export function plano(datos, estados, campoActivo) {
   return el("div", { class: "plano" },
-    el("img", { src: "assets/plano-deportivo.jpg", alt: datos.campeonato.sede, width: 1600, height: 1381 }),
+    el("img", { src: "assets/plano-deportivo-movil.jpg", srcset: "assets/plano-deportivo-movil.jpg 800w, assets/plano-deportivo.jpg 1600w", sizes: "(min-width: 960px) 928px, 100vw", alt: datos.campeonato.sede, width: 1600, height: 1381 }),
     datos.campos.map((c) => {
       const e = estados.get(c.id);
       const disc = disciplinaDeCampo(c, datos, e);
@@ -56,6 +56,7 @@ function ordenSalida(campo, e, datos) {
   return el("div", {},
     titulo(`${campo.nombre}${disc ? " · " + disc.nombre : ""}`, "#/ahora"),
     el("div", { class: "secundario-texto" }, textoRetraso(e), e.estimado && !e.sinActividad ? ` · ${t("ahora.estimado")}` : ""),
+    campo.videoUrl ? el("p", {}, el("a", { class: "boton", href: campo.videoUrl, target: "_blank", rel: "noopener" }, "▶ ", t("ahora.verDirecto"))) : null,
     lista.length === 0 ? el("p", { class: "vacio" }, t("ahora.sinActividad")) :
     el("div", { class: "tarjeta" }, lista.map((s) => el("div", { class: "fila" },
       el("span", { class: "hora" }, s.estado === "pendiente" ? horaCorta(horaRealEstimada(s, e.retrasoMin), idioma) : s.horaPrevista),

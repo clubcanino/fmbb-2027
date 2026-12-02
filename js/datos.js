@@ -5,8 +5,19 @@ export async function cargadorFetch(url) {
   return r.json();
 }
 
+const LISTAS = ["disciplinas", "campos", "binomios", "salidas", "calificaciones", "actividades", "puntos", "enlaces", "avisos"];
+
+/** Rellena las listas que falten: una tabla vacía en el servidor es lo normal al principio. */
+export function normalizarDatos(d) {
+  const n = { ...d };
+  for (const k of LISTAS) if (!Array.isArray(n[k])) n[k] = [];
+  n.disciplinas = n.disciplinas.map((x) => ({ ...x, categorias: Array.isArray(x.categorias) ? x.categorias : [] }));
+  n.campeonato = n.campeonato || { id: "", nombre: "", sede: "", desde: "", hasta: "" };
+  return n;
+}
+
 export async function cargarDatos(url, cargador = cargadorFetch) {
-  return cargador(url);
+  return normalizarDatos(await cargador(url));
 }
 
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;

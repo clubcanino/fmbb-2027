@@ -5,6 +5,7 @@
   "description": "App del FMBB World Championship Spain 2027 y los Campeonatos Nacionales CEPPB",
   "scripts": {
     "test": "node --test \"pruebas/*.test.mjs\"",
-    "servir": "python3 -m http.server 8780"
+    "servir": "python3 -m http.server 8780",
+    "huella": "node herramientas/huella-sw.mjs"
   }
 }
