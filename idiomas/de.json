@@ -1,0 +1,133 @@
+{
+  "nav": {
+    "ahora": "Jetzt",
+    "horarios": "Zeitplan",
+    "equipos": "Teams",
+    "resultados": "Ergebnisse",
+    "mas": "Mehr"
+  },
+  "comun": {
+    "campeonato": "Nationale Meisterschaften CEPPB",
+    "cargando": "Wird geladen…",
+    "sinConexion": "Offline: letzte gespeicherte Kopie",
+    "actualizado": "Aktualisiert {hace}",
+    "haceMin": "vor {n} Min.",
+    "ahoraMismo": "gerade eben",
+    "volver": "Zurück",
+    "cerrar": "Schließen",
+    "dia": "Tag",
+    "hora": "Uhrzeit",
+    "campo": "Platz",
+    "todas": "Alle",
+    "ver": "Ansehen",
+    "seguir": "Folgen",
+    "siguiendo": "Gefolgt",
+    "proximamente": "In der nächsten Version verfügbar",
+    "instalar": "Füge die App zum Startbildschirm hinzu, um Benachrichtigungen zu erhalten"
+  },
+  "ahora": {
+    "titulo": "Jetzt in Bahía Sur",
+    "enPista": "Auf dem Platz",
+    "siguiente": "Nächstes",
+    "retraso": "{n} Min. Verspätung",
+    "sinRetraso": "Pünktlich",
+    "sinActividad": "Heute keine Aktivität",
+    "estimado": "Schätzung nach Zeitplan",
+    "verDirecto": "Live ansehen",
+    "ordenSalida": "Startreihenfolge",
+    "pendientes": "{n} davor",
+    "terminadoHoy": "Für heute beendet",
+    "previsto": "Geplant {hora}"
+  },
+  "horarios": {
+    "titulo": "Zeitplan",
+    "todas": "Alle Disziplinen",
+    "dia": "Tag",
+    "actividades": "Aktivitäten",
+    "de": "von {inicio} bis {fin}",
+    "salidas": "{n} Starts",
+    "lugar": "Ort"
+  },
+  "equipos": {
+    "titulo": "Teams",
+    "pais": "Land",
+    "disciplina": "Disziplin",
+    "dorsal": "Startnummer",
+    "guia": "Hundeführer",
+    "perro": "Hund",
+    "variedad": "Varietät",
+    "categoria": "Kategorie",
+    "salida": "Start",
+    "binomios": "{n} Teams",
+    "binomio": "1 Team",
+    "resultado": "Ergebnis",
+    "sinResultado": "Noch kein Ergebnis",
+    "porPais": "Nach Land",
+    "porDisciplina": "Nach Disziplin",
+    "ficha": "Teamkarte"
+  },
+  "resultados": {
+    "titulo": "Ergebnisse",
+    "provisional": "Vorläufige Rangliste. Das offizielle Ergebnis ist das vom Richter unterschriebene Protokoll.",
+    "puesto": "Platz",
+    "total": "Gesamt",
+    "categoria": "Kategorie",
+    "sinResultados": "In dieser Disziplin gibt es noch keine Ergebnisse",
+    "todasCategorias": "Alle Kategorien"
+  },
+  "mas": {
+    "titulo": "Mehr",
+    "plano": "Geländeplan",
+    "enlaces": "Links",
+    "avisos": "Hinweise",
+    "idioma": "Sprache",
+    "patrocinadores": "Sponsoren",
+    "organizan": "Veranstalter",
+    "sinAvisos": "Keine Hinweise",
+    "version": "Version"
+  },
+  "estado": {
+    "pendiente": "Ausstehend",
+    "enPista": "Auf dem Platz",
+    "terminado": "Beendet",
+    "saltado": "Übersprungen",
+    "noPresentado": "Nicht erschienen",
+    "retirado": "Zurückgezogen",
+    "descalificado": "Disqualifiziert"
+  },
+  "servicio": {
+    "secretaria": "Sekretariat",
+    "oficina": "Teilnehmerbüro",
+    "veterinario": "Tierärztliche Kontrolle",
+    "aparcamiento": "Parkplatz",
+    "paseo": "Hundeauslaufzone",
+    "aseos": "Toiletten",
+    "restauracion": "Gastronomie",
+    "feria": "Hundemesse",
+    "encuentro": "Treffpunkt",
+    "canicross": "Zugang Canicross (Fadricas)"
+  },
+  "pais": {
+    "ES": "Spanien",
+    "FR": "Frankreich",
+    "DE": "Deutschland",
+    "BE": "Belgien",
+    "IT": "Italien",
+    "NL": "Niederlande",
+    "PT": "Portugal",
+    "AT": "Österreich",
+    "CH": "Schweiz",
+    "FI": "Finnland",
+    "CZ": "Tschechien",
+    "HU": "Ungarn",
+    "PL": "Polen",
+    "GB": "Vereinigtes Königreich",
+    "US": "Vereinigte Staaten"
+  },
+  "idiomas": {
+    "es": "Español",
+    "en": "English",
+    "fr": "Français",
+    "de": "Deutsch"
+  }
+}

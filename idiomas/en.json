@@ -1,0 +1,133 @@
+{
+  "nav": {
+    "ahora": "Now",
+    "horarios": "Schedule",
+    "equipos": "Teams",
+    "resultados": "Results",
+    "mas": "More"
+  },
+  "comun": {
+    "campeonato": "CEPPB National Championships",
+    "cargando": "Loading…",
+    "sinConexion": "Offline: showing the last saved copy",
+    "actualizado": "Updated {hace}",
+    "haceMin": "{n} min ago",
+    "ahoraMismo": "just now",
+    "volver": "Back",
+    "cerrar": "Close",
+    "dia": "Day",
+    "hora": "Time",
+    "campo": "Field",
+    "todas": "All",
+    "ver": "View",
+    "seguir": "Follow",
+    "siguiendo": "Following",
+    "proximamente": "Available in the next release",
+    "instalar": "Add the app to your home screen to receive alerts"
+  },
+  "ahora": {
+    "titulo": "Now at Bahía Sur",
+    "enPista": "In the ring",
+    "siguiente": "Next",
+    "retraso": "{n} min behind schedule",
+    "sinRetraso": "On time",
+    "sinActividad": "No activity today",
+    "estimado": "Estimated from the schedule",
+    "verDirecto": "Watch live",
+    "ordenSalida": "Running order",
+    "pendientes": "{n} ahead",
+    "terminadoHoy": "Finished for today",
+    "previsto": "Scheduled {hora}"
+  },
+  "horarios": {
+    "titulo": "Schedule",
+    "todas": "All disciplines",
+    "dia": "Day",
+    "actividades": "Activities",
+    "de": "from {inicio} to {fin}",
+    "salidas": "{n} runs",
+    "lugar": "Venue"
+  },
+  "equipos": {
+    "titulo": "Teams",
+    "pais": "Country",
+    "disciplina": "Discipline",
+    "dorsal": "Number",
+    "guia": "Handler",
+    "perro": "Dog",
+    "variedad": "Variety",
+    "categoria": "Category",
+    "salida": "Start",
+    "binomios": "{n} teams",
+    "binomio": "1 team",
+    "resultado": "Result",
+    "sinResultado": "No result yet",
+    "porPais": "By country",
+    "porDisciplina": "By discipline",
+    "ficha": "Team card"
+  },
+  "resultados": {
+    "titulo": "Results",
+    "provisional": "Provisional ranking. The official result is the judge's signed sheet.",
+    "puesto": "Place",
+    "total": "Total",
+    "categoria": "Category",
+    "sinResultados": "No results yet in this discipline",
+    "todasCategorias": "All categories"
+  },
+  "mas": {
+    "titulo": "More",
+    "plano": "Venue map",
+    "enlaces": "Links",
+    "avisos": "Notices",
+    "idioma": "Language",
+    "patrocinadores": "Sponsors",
+    "organizan": "Organised by",
+    "sinAvisos": "No notices",
+    "version": "Version"
+  },
+  "estado": {
+    "pendiente": "Pending",
+    "enPista": "In the ring",
+    "terminado": "Finished",
+    "saltado": "Skipped",
+    "noPresentado": "No show",
+    "retirado": "Withdrawn",
+    "descalificado": "Disqualified"
+  },
+  "servicio": {
+    "secretaria": "Secretariat",
+    "oficina": "Participants' office",
+    "veterinario": "Veterinary check",
+    "aparcamiento": "Parking",
+    "paseo": "Dog walking area",
+    "aseos": "Toilets",
+    "restauracion": "Food and drink",
+    "feria": "Dog Fair",
+    "encuentro": "Meeting point",
+    "canicross": "Canicross access (Fadricas)"
+  },
+  "pais": {
+    "ES": "Spain",
+    "FR": "France",
+    "DE": "Germany",
+    "BE": "Belgium",
+    "IT": "Italy",
+    "NL": "Netherlands",
+    "PT": "Portugal",
+    "AT": "Austria",
+    "CH": "Switzerland",
+    "FI": "Finland",
+    "CZ": "Czechia",
+    "HU": "Hungary",
+    "PL": "Poland",
+    "GB": "United Kingdom",
+    "US": "United States"
+  },
+  "idiomas": {
+    "es": "Español",
+    "en": "English",
+    "fr": "Français",
+    "de": "Deutsch"
+  }
+}

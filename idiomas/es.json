@@ -1,0 +1,133 @@
+{
+  "nav": {
+    "ahora": "Ahora",
+    "horarios": "Horarios",
+    "equipos": "Equipos",
+    "resultados": "Resultados",
+    "mas": "Más"
+  },
+  "comun": {
+    "campeonato": "Campeonatos Nacionales CEPPB",
+    "cargando": "Cargando…",
+    "sinConexion": "Sin conexión: estás viendo la última copia guardada",
+    "actualizado": "Actualizado {hace}",
+    "haceMin": "hace {n} min",
+    "ahoraMismo": "ahora mismo",
+    "volver": "Volver",
+    "cerrar": "Cerrar",
+    "dia": "Día",
+    "hora": "Hora",
+    "campo": "Campo",
+    "todas": "Todas",
+    "ver": "Ver",
+    "seguir": "Seguir",
+    "siguiendo": "Siguiendo",
+    "proximamente": "Disponible en la próxima entrega",
+    "instalar": "Añade la app a tu pantalla de inicio para recibir avisos"
+  },
+  "ahora": {
+    "titulo": "Ahora en Bahía Sur",
+    "enPista": "En pista",
+    "siguiente": "Siguiente",
+    "retraso": "Retraso de {n} min",
+    "sinRetraso": "En hora",
+    "sinActividad": "Sin actividad hoy",
+    "estimado": "Estimado por horario",
+    "verDirecto": "Ver en directo",
+    "ordenSalida": "Orden de salida",
+    "pendientes": "{n} por delante",
+    "terminadoHoy": "Terminado por hoy",
+    "previsto": "Previsto {hora}"
+  },
+  "horarios": {
+    "titulo": "Horarios",
+    "todas": "Todas las disciplinas",
+    "dia": "Día",
+    "actividades": "Actividades",
+    "de": "de {inicio} a {fin}",
+    "salidas": "{n} salidas",
+    "lugar": "Lugar"
+  },
+  "equipos": {
+    "titulo": "Equipos",
+    "pais": "País",
+    "disciplina": "Disciplina",
+    "dorsal": "Dorsal",
+    "guia": "Guía",
+    "perro": "Perro",
+    "variedad": "Variedad",
+    "categoria": "Categoría",
+    "salida": "Salida",
+    "binomios": "{n} binomios",
+    "binomio": "1 binomio",
+    "resultado": "Resultado",
+    "sinResultado": "Todavía sin resultado",
+    "porPais": "Por país",
+    "porDisciplina": "Por disciplina",
+    "ficha": "Ficha del binomio"
+  },
+  "resultados": {
+    "titulo": "Resultados",
+    "provisional": "Clasificación provisional. El resultado oficial es el acta firmada por el juez.",
+    "puesto": "Puesto",
+    "total": "Total",
+    "categoria": "Categoría",
+    "sinResultados": "Todavía no hay resultados en esta disciplina",
+    "todasCategorias": "Todas las categorías"
+  },
+  "mas": {
+    "titulo": "Más",
+    "plano": "Plano de servicios",
+    "enlaces": "Enlaces",
+    "avisos": "Avisos",
+    "idioma": "Idioma",
+    "patrocinadores": "Patrocinadores",
+    "organizan": "Organizan",
+    "sinAvisos": "No hay avisos",
+    "version": "Versión"
+  },
+  "estado": {
+    "pendiente": "Pendiente",
+    "enPista": "En pista",
+    "terminado": "Terminado",
+    "saltado": "Saltado",
+    "noPresentado": "No presentado",
+    "retirado": "Retirado",
+    "descalificado": "Descalificado"
+  },
+  "servicio": {
+    "secretaria": "Secretaría",
+    "oficina": "Oficina del participante",
+    "veterinario": "Control veterinario",
+    "aparcamiento": "Aparcamiento",
+    "paseo": "Zona de paseo para perros",
+    "aseos": "Aseos",
+    "restauracion": "Restauración",
+    "feria": "Feria del Perro",
+    "encuentro": "Punto de encuentro",
+    "canicross": "Acceso al Canicross (Fadricas)"
+  },
+  "pais": {
+    "ES": "España",
+    "FR": "Francia",
+    "DE": "Alemania",
+    "BE": "Bélgica",
+    "IT": "Italia",
+    "NL": "Países Bajos",
+    "PT": "Portugal",
+    "AT": "Austria",
+    "CH": "Suiza",
+    "FI": "Finlandia",
+    "CZ": "Chequia",
+    "HU": "Hungría",
+    "PL": "Polonia",
+    "GB": "Reino Unido",
+    "US": "Estados Unidos"
+  },
+  "idiomas": {
+    "es": "Español",
+    "en": "English",
+    "fr": "Français",
+    "de": "Deutsch"
+  }
+}
