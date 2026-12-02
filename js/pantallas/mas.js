@@ -1,7 +1,7 @@
 import { t, IDIOMAS, idiomaActual, cargarIdioma, guardarIdioma, aplicarTraducciones } from "../i18n.js";
 import { el, montar } from "../ui.js";
 
-const ICONO = { secretaria: "📋", oficina: "🪪", veterinario: "🩺", aparcamiento: "🅿️", paseo: "🐾", aseos: "🚻", restauracion: "🍽️", feria: "🎪", encuentro: "📍", canicross: "🏃" };
+const ICONO = { secretaria: "📋", oficina: "🪪", veterinario: "🩺", aparcamiento: "🅿️", paseo: "🐾", aseos: "🚻", restauracion: "🍽️", feria: "🎪", encuentro: "📍", canicross: "🏃", hotel: "🏨", village: "🪪", premiaciones: "🏆", caravanas: "🚐", arco: "🏁" };
 
 export function pantallaMas(raiz, ctx) {
   const { datos } = ctx;
@@ -16,7 +16,7 @@ export function pantallaMas(raiz, ctx) {
       tipos.map((x) => el("a", { class: `chip${x === tipo ? " activo" : ""}`, href: `#/mas/${x}` }, ICONO[x] || "•", " ", t(`servicio.${x}`))),
     ),
     el("div", { class: "plano" },
-      el("img", { src: "assets/plano.jpg", alt: datos.campeonato.sede, width: 1600, height: 1381 }),
+      el("img", { src: "assets/plano.jpg", alt: datos.campeonato.sede, width: 1600, height: 829 }),
       puntos.map((p) => el("span", { class: "servicio", style: { left: `${p.x}%`, top: `${p.y}%` }, title: p.nombre }, ICONO[p.tipo] || "•")),
     ),
     el("div", { class: "tarjeta" }, puntos.map((p) => el("div", { class: "fila" }, el("span", { class: "bandera" }, ICONO[p.tipo] || "•"), el("div", {}, el("div", { class: "guia" }, p.nombre), el("div", { class: "secundario-texto" }, t(`servicio.${p.tipo}`)))))),

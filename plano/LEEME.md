@@ -21,3 +21,23 @@ No hay todavía un plano dibujado de Bahía Sur. Estas dos fotos aéreas sirven 
 | Zonas en azul | Feria del Perro: exhibiciones, talleres, actividades infantiles, adopción, expositores y asociaciones de animales locales |
 
 El reparto de los Campeonatos Nacionales de febrero está por definir.
+
+## Leyenda de zonas (Santi, 02-12-2026) · `leyenda_zonas_santi.png`
+
+Marcada por Santi sobre el plano ilustrado. El plano que usa la app es `plano_bahia_sur_ilustrado.jpg`; esta imagen solo dice qué es cada cosa.
+
+| Color | Qué es |
+|---|---|
+| Verde 2 (franja grande junto a la playa) | Hotel |
+| Verde 1 (pista pequeña) | Campo de obediencia |
+| Lila 1 (pista pequeña contigua) | Campo de Mondioring |
+| Campo de fútbol (sin marcar) | Se deja tal cual: campo de Mondioring |
+| Rojo 1 (estadio) | Ceremonia de apertura y competición de IGP |
+| Rojo 2 (edificio junto al estadio) | Village y atención al visitante y al competidor |
+| Lila 2 (edificio alargado junto al estadio) | Concentración, premiaciones y exposición de estructura |
+| Blanco (aparcamiento junto al centro comercial) | Feria del Perro con stands |
+| Azul 1 (arriba a la izquierda) | Aparcamiento controlado |
+| Azul 2 (explanada a la derecha) | Aparcamiento de caravanas |
+| Zona rosa (toda la derecha) | Canicross; el cuadrado rosa es el arco de salida |
+
+Sin asignar por Santi (decisión provisional de la app): Agility en el campo de obediencia (verde 1) y Belleza en lila 2 (exposición de estructura).

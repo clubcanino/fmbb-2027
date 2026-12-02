@@ -18,7 +18,16 @@ function avisoRed() {
 }
 
 async function arrancar() {
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Sin service worker:", e.message));
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Sin service worker:", e.message));
+    // Cuando entra una versión nueva de la app, se recarga una vez para no seguir con la copia vieja.
+    let recargando = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (recargando || !navigator.serviceWorker.controller) return;
+      recargando = true;
+      location.reload();
+    });
+  }
   await cargarIdioma(detectarIdioma(navigator.language, idiomaGuardado()));
   aplicarTraducciones(document);
   avisoRed();

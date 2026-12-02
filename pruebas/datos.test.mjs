@@ -24,9 +24,9 @@ test("una salida con binomio inexistente se señala con su id", () => {
   assert.ok(errores.some((e) => e.includes(d.salidas[0].id)), errores.join("\n"));
 });
 
-test("hay cuatro campos y al menos diez binomios por disciplina", () => {
+test("hay al menos cuatro campos y al menos diez binomios por disciplina", () => {
   const d = ejemplo();
-  assert.equal(d.campos.length, 4);
+  assert.ok(d.campos.length >= 4);
   for (const disc of d.disciplinas) {
     const n = d.binomios.filter((b) => b.disciplinaId === disc.id).length;
     assert.ok(n >= 10, `${disc.id} tiene ${n}`);

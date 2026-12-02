@@ -105,7 +105,12 @@
     "restauracion": "Food and drink",
     "feria": "Dog Fair",
     "encuentro": "Meeting point",
-    "canicross": "Canicross access (Fadricas)"
+    "canicross": "Canicross access (Fadricas)",
+    "hotel": "Hotel",
+    "village": "Village and participant services",
+    "premiaciones": "Gathering and prize-giving",
+    "caravanas": "Camper van parking",
+    "arco": "Canicross start arch"
   },
   "pais": {
     "ES": "Spain",

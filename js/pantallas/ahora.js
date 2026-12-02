@@ -16,7 +16,7 @@ function disciplinaDeCampo(campo, datos, e) {
 
 export function plano(datos, estados, campoActivo) {
   return el("div", { class: "plano" },
-    el("img", { src: "assets/plano.jpg", alt: datos.campeonato.sede, width: 1600, height: 1381 }),
+    el("img", { src: "assets/plano-deportivo.jpg", alt: datos.campeonato.sede, width: 1600, height: 1381 }),
     datos.campos.map((c) => {
       const e = estados.get(c.id);
       const disc = disciplinaDeCampo(c, datos, e);

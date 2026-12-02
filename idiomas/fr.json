@@ -105,7 +105,12 @@
     "restauracion": "Restauration",
     "feria": "Foire du Chien",
     "encuentro": "Point de rencontre",
-    "canicross": "Accès au Canicross (Fadricas)"
+    "canicross": "Accès au Canicross (Fadricas)",
+    "hotel": "Hôtel",
+    "village": "Village et accueil des participants",
+    "premiaciones": "Rassemblement et remise des prix",
+    "caravanas": "Parking camping-cars",
+    "arco": "Arche de départ du Canicross"
   },
   "pais": {
     "ES": "Espagne",

@@ -105,7 +105,12 @@
     "restauracion": "Gastronomie",
     "feria": "Hundemesse",
     "encuentro": "Treffpunkt",
-    "canicross": "Zugang Canicross (Fadricas)"
+    "canicross": "Zugang Canicross (Fadricas)",
+    "hotel": "Hotel",
+    "village": "Village und Teilnehmerservice",
+    "premiaciones": "Sammelpunkt und Siegerehrung",
+    "caravanas": "Wohnmobil-Parkplatz",
+    "arco": "Startbogen Canicross"
   },
   "pais": {
     "ES": "Spanien",
