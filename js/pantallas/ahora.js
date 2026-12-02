@@ -118,7 +118,7 @@ export function pantallaAhora(raiz, ctx) {
   const ultimoAviso = (datos.avisos || []).filter((a) => { const d = Date.now() - Date.parse(a.fecha); return d >= 0 && d < 24 * 3600 * 1000; })[0];
   montar(raiz,
     el("h2", {}, t("ahora.titulo")),
-    ultimoAviso ? el("a", { class: "provisional", href: "#/mas", style: { display: "block", textDecoration: "none" } }, "📣 ", el("b", {}, t("ahora.ultimoAviso"), ": "), ultimoAviso.texto) : null,
+    ultimoAviso ? el("a", { class: "provisional", href: "#/mas/avisos", style: { display: "block", textDecoration: "none" } }, "📣 ", el("b", {}, t("ahora.ultimoAviso"), ": "), ultimoAviso.texto) : null,
     avisoAgenda(ctx),
     marcoPlano(dibujo),
     el("p", { class: "plano-pista" }, t("ahora.deslizar")),
