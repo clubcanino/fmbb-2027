@@ -49,6 +49,22 @@
     "Clase trabajo",
     "Clase campeones"
    ]
+  },
+  {
+   "id": "obediencia",
+   "nombre": "Obediencia",
+   "tipo": "Obediencia",
+   "campoId": "obediencia",
+   "categorias": [
+    "Clase 3"
+   ]
+  },
+  {
+   "id": "canicross",
+   "nombre": "Canicross",
+   "tipo": "Canicross",
+   "campoId": null,
+   "categorias": []
   }
  ],
  "campos": [
@@ -2023,5 +2039,13 @@
   },
   "radioMetros": 1500,
   "comprobadaSobreElTerreno": false
+ },
+ "oficina": {
+  "visitante": {
+   "whatsapp": null
+  },
+  "participante": {
+   "whatsapp": null
+  }
  }
 }

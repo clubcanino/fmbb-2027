@@ -33,3 +33,8 @@ test("el panel de pista tiene su sección y sus parámetros", () => {
 test("Mi agenda tiene su sección", () => {
   assert.equal(seccionDesdeHash("#/agenda"), "agenda");
 });
+
+test("la oficina virtual y las premiaciones tienen sección", () => {
+  assert.equal(seccionDesdeHash("#/oficina"), "oficina");
+  assert.equal(seccionDesdeHash("#/premiaciones/premios"), "premiaciones");
+});

@@ -10,8 +10,10 @@ create table if not exists campeonato (
   desde date not null,
   hasta date not null,
   geo jsonb,
-  actual boolean not null default false
+  actual boolean not null default false,
+  oficina jsonb
 );
+alter table campeonato add column if not exists oficina jsonb;
 
 create table if not exists campo (
   campeonato_id text not null references campeonato(id),

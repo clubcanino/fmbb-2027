@@ -89,6 +89,7 @@ returns jsonb language sql stable security definer set search_path = public as $
   select jsonb_build_object(
     'campeonato', (select jsonb_build_object('id', c.id, 'nombre', c.nombre, 'sede', c.sede, 'desde', to_char(c.desde, 'YYYY-MM-DD'), 'hasta', to_char(c.hasta, 'YYYY-MM-DD')) from campeonato c where c.id = p_id),
     'geo', (select c.geo from campeonato c where c.id = p_id),
+    'oficina', (select c.oficina from campeonato c where c.id = p_id),
     'disciplinas', coalesce((select jsonb_agg(jsonb_build_object('id', d.id, 'nombre', d.nombre, 'tipo', d.tipo, 'campoId', d.campo_id, 'categorias', d.categorias) order by d.orden, d.id) from disciplina d where d.campeonato_id = p_id), '[]'::jsonb),
     'campos', coalesce((select jsonb_agg(jsonb_build_object('id', k.id, 'nombre', k.nombre, 'x', k.x, 'y', k.y, 'etiqueta', k.etiqueta, 'videoUrl', k.video_url, 'lat', k.lat, 'lng', k.lng) order by k.id) from campo k where k.campeonato_id = p_id), '[]'::jsonb),
     'binomios', coalesce((select jsonb_agg(jsonb_build_object('id', b.id, 'disciplinaId', b.disciplina_id, 'dorsal', b.dorsal, 'pais', b.pais, 'guia', b.guia, 'perro', b.perro, 'variedad', b.variedad, 'categoria', b.categoria, 'fotoUrl', b.foto_url, 'estado', b.estado) order by b.disciplina_id, b.dorsal) from binomio b where b.campeonato_id = p_id), '[]'::jsonb),

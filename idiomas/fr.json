@@ -312,5 +312,34 @@
     "expositores": "Exposants",
     "escribir": "Écrire sur WhatsApp",
     "saludo": "Bonjour, je vous écris depuis l'app FMBB 2027 / Nationaux CEPPB."
+  },
+  "campo": {
+    "enPistaAhora": "Sur le terrain maintenant",
+    "clasificacion": "Classement",
+    "horario": "Horaires",
+    "nadie": "Personne sur le terrain"
+  },
+  "oficina": {
+    "titulo": "Bureau virtuel",
+    "ayuda": "Assistance WhatsApp pendant le championnat.",
+    "visitante": "Accueil des visiteurs",
+    "participante": "Accueil des participants",
+    "visitanteAyuda": "Billets, horaires, services du site, Foire du Chien",
+    "participanteAyuda": "Inscriptions, dossards, documents, vétérinaire, hébergement",
+    "sinNumero": "Numéro à configurer",
+    "saludoVisitante": "Bonjour, je suis visiteur du championnat et j'ai une question.",
+    "saludoParticipante": "Bonjour, je suis participant au championnat et j'ai une question."
+  },
+  "premiaciones": {
+    "titulo": "Remise des prix",
+    "elegir": "Que voulez-vous voir ?",
+    "belleza": "Exposition de beauté",
+    "bellezaAyuda": "Classement et programme de l'exposition",
+    "premios": "Remise des prix",
+    "premiosAyuda": "Programme des cérémonies et résultats de toutes les compétitions",
+    "ceremonias": "Programme des cérémonies",
+    "resultados": "Résultats par compétition",
+    "sinParticipantes": "Aucun participant dans ce championnat",
+    "verCompleta": "Voir le classement complet"
   }
 }

@@ -312,5 +312,34 @@
     "expositores": "Expositores",
     "escribir": "Escribir por WhatsApp",
     "saludo": "Hola, os escribo desde la app del Mundial FMBB 2027 / Nacionales CEPPB."
+  },
+  "campo": {
+    "enPistaAhora": "En pista ahora",
+    "clasificacion": "Clasificación",
+    "horario": "Horario",
+    "nadie": "Nadie en pista ahora"
+  },
+  "oficina": {
+    "titulo": "Oficina virtual",
+    "ayuda": "Atención por WhatsApp durante el campeonato.",
+    "visitante": "Atención al visitante",
+    "participante": "Atención al participante",
+    "visitanteAyuda": "Entradas, horarios, servicios del recinto, Feria del Perro",
+    "participanteAyuda": "Inscripciones, dorsales, documentación, veterinario, alojamiento",
+    "sinNumero": "Número pendiente de configurar",
+    "saludoVisitante": "Hola, soy visitante del campeonato y tengo una consulta.",
+    "saludoParticipante": "Hola, soy participante del campeonato y tengo una consulta."
+  },
+  "premiaciones": {
+    "titulo": "Premiaciones",
+    "elegir": "¿Qué quieres ver?",
+    "belleza": "Exposición de belleza",
+    "bellezaAyuda": "Clasificación y programa de la exposición",
+    "premios": "Premiaciones",
+    "premiosAyuda": "Programa de ceremonias y resultados de todas las competiciones",
+    "ceremonias": "Programa de ceremonias",
+    "resultados": "Resultados por competición",
+    "sinParticipantes": "Sin participantes en este campeonato",
+    "verCompleta": "Ver clasificación completa"
   }
 }

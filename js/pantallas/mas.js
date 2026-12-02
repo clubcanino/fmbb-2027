@@ -43,6 +43,8 @@ export function pantallaMas(raiz, ctx) {
     el("div", { class: "tarjeta" }, puntos.map((p) => el("div", { class: "fila" }, el("span", { class: "bandera" }, ICONO[p.tipo] || "•"), el("div", { style: { flex: 1 } }, el("div", { class: "guia" }, p.nombre), el("div", { class: "secundario-texto" }, t(`servicio.${p.tipo}`))), p.lat != null ? el("a", { href: enlaceGoogleMaps(p.lat, p.lng), target: "_blank", rel: "noopener", class: "boton secundario", style: { minHeight: "40px", padding: "0 0.7rem" } }, "🗺") : null))),
     el("h3", {}, t("agenda.titulo")),
     el("p", {}, el("a", { class: "boton secundario", href: "#/agenda" }, "★ ", t("agenda.ver"))),
+    el("h3", {}, t("oficina.titulo")),
+    el("p", { style: { display: "flex", gap: "0.5rem", flexWrap: "wrap" } }, el("a", { class: "boton secundario", href: "#/oficina" }, "🪪 ", t("oficina.titulo")), el("a", { class: "boton secundario", href: "#/premiaciones" }, "🏆 ", t("premiaciones.titulo"))),
     feria ? seccionFeria(feria) : null,
     el("h3", {}, t("mas.enlaces")),
     el("div", { class: "tarjeta" }, datos.enlaces.map((e) => el("a", { class: "fila", href: e.url, target: "_blank", rel: "noopener", style: { textDecoration: "none" } }, el("span", { style: { flex: 1, fontWeight: 600 } }, e.nombre), "↗"))),

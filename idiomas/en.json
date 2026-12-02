@@ -312,5 +312,34 @@
     "expositores": "Exhibitors",
     "escribir": "Message on WhatsApp",
     "saludo": "Hello, I am writing from the FMBB 2027 / CEPPB Nationals app."
+  },
+  "campo": {
+    "enPistaAhora": "In the ring now",
+    "clasificacion": "Ranking",
+    "horario": "Schedule",
+    "nadie": "Nobody in the ring now"
+  },
+  "oficina": {
+    "titulo": "Virtual office",
+    "ayuda": "WhatsApp support during the championship.",
+    "visitante": "Visitor support",
+    "participante": "Participant support",
+    "visitanteAyuda": "Tickets, schedule, venue services, Dog Fair",
+    "participanteAyuda": "Entries, numbers, paperwork, vet check, accommodation",
+    "sinNumero": "Number not configured yet",
+    "saludoVisitante": "Hello, I am a visitor at the championship and have a question.",
+    "saludoParticipante": "Hello, I am a participant at the championship and have a question."
+  },
+  "premiaciones": {
+    "titulo": "Prize-giving",
+    "elegir": "What do you want to see?",
+    "belleza": "Conformation show",
+    "bellezaAyuda": "Ranking and programme of the show",
+    "premios": "Prize-giving",
+    "premiosAyuda": "Ceremony programme and results of all competitions",
+    "ceremonias": "Ceremony programme",
+    "resultados": "Results by competition",
+    "sinParticipantes": "No participants in this championship",
+    "verCompleta": "See full ranking"
   }
 }

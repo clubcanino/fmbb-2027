@@ -312,5 +312,34 @@
     "expositores": "Aussteller",
     "escribir": "Per WhatsApp schreiben",
     "saludo": "Hallo, ich schreibe aus der App FMBB 2027 / CEPPB Nationals."
+  },
+  "campo": {
+    "enPistaAhora": "Jetzt auf dem Platz",
+    "clasificacion": "Rangliste",
+    "horario": "Zeitplan",
+    "nadie": "Niemand auf dem Platz"
+  },
+  "oficina": {
+    "titulo": "Virtuelles Büro",
+    "ayuda": "WhatsApp-Betreuung während der Meisterschaft.",
+    "visitante": "Besucherservice",
+    "participante": "Teilnehmerservice",
+    "visitanteAyuda": "Tickets, Zeitplan, Services im Gelände, Hundemesse",
+    "participanteAyuda": "Meldungen, Startnummern, Unterlagen, Tierarzt, Unterkunft",
+    "sinNumero": "Nummer noch nicht eingerichtet",
+    "saludoVisitante": "Hallo, ich bin Besucher der Meisterschaft und habe eine Frage.",
+    "saludoParticipante": "Hallo, ich bin Teilnehmer der Meisterschaft und habe eine Frage."
+  },
+  "premiaciones": {
+    "titulo": "Siegerehrung",
+    "elegir": "Was möchtest du sehen?",
+    "belleza": "Schönheitsausstellung",
+    "bellezaAyuda": "Rangliste und Programm der Ausstellung",
+    "premios": "Siegerehrung",
+    "premiosAyuda": "Zeremonienprogramm und Ergebnisse aller Wettbewerbe",
+    "ceremonias": "Zeremonienprogramm",
+    "resultados": "Ergebnisse je Wettbewerb",
+    "sinParticipantes": "Keine Teilnehmer in dieser Meisterschaft",
+    "verCompleta": "Ganze Rangliste ansehen"
   }
 }

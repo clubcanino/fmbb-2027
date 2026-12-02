@@ -7,16 +7,16 @@ const j = (v) => `${q(JSON.stringify(v))}::jsonb`;
 const n = (v) => (v == null ? "null" : Number(v));
 const L = [];
 L.push("-- App FMBB 2027 · 04 Datos iniciales (generado por herramientas/datos-iniciales-sql.mjs). Idempotente.");
-L.push(`insert into campeonato (id, nombre, sede, desde, hasta, geo, actual) values
-  (${q(d.campeonato.id)}, ${q(d.campeonato.nombre)}, ${q(d.campeonato.sede)}, ${q(d.campeonato.desde)}, ${q(d.campeonato.hasta)}, ${j(d.geo)}, true),
-  ('mundial-2027', 'FMBB World Championship Spain 2027', ${q(d.campeonato.sede)}, '2027-04-26', '2027-05-02', ${j(d.geo)}, false)
-on conflict (id) do update set nombre = excluded.nombre, sede = excluded.sede, desde = excluded.desde, hasta = excluded.hasta, geo = excluded.geo;`);
+L.push(`insert into campeonato (id, nombre, sede, desde, hasta, geo, actual, oficina) values
+  (${q(d.campeonato.id)}, ${q(d.campeonato.nombre)}, ${q(d.campeonato.sede)}, ${q(d.campeonato.desde)}, ${q(d.campeonato.hasta)}, ${j(d.geo)}, true, ${j(d.oficina || null)}),
+  ('mundial-2027', 'FMBB World Championship Spain 2027', ${q(d.campeonato.sede)}, '2027-04-26', '2027-05-02', ${j(d.geo)}, false, ${j(d.oficina || null)})
+on conflict (id) do update set nombre = excluded.nombre, sede = excluded.sede, desde = excluded.desde, hasta = excluded.hasta, geo = excluded.geo, oficina = coalesce(campeonato.oficina, excluded.oficina);`);
 for (const c of d.campos) {
   L.push(`insert into campo (campeonato_id, id, nombre, x, y, etiqueta, video_url, lat, lng) values (${q(d.campeonato.id)}, ${q(c.id)}, ${q(c.nombre)}, ${n(c.x)}, ${n(c.y)}, ${q(c.etiqueta || "arriba")}, ${q(c.videoUrl)}, ${n(c.lat)}, ${n(c.lng)})
 on conflict (campeonato_id, id) do update set nombre = excluded.nombre, x = excluded.x, y = excluded.y, etiqueta = excluded.etiqueta, lat = excluded.lat, lng = excluded.lng;`);
 }
 d.disciplinas.forEach((x, i) => {
-  L.push(`insert into disciplina (campeonato_id, id, nombre, tipo, campo_id, categorias, orden) values (${q(d.campeonato.id)}, ${q(x.id)}, ${q(x.nombre)}, ${q(x.tipo)}, ${q(x.campoId)}, ${j(x.categorias)}, ${i})
+  L.push(`insert into disciplina (campeonato_id, id, nombre, tipo, campo_id, categorias, orden) values (${q(d.campeonato.id)}, ${q(x.id)}, ${q(x.nombre)}, ${q(x.tipo)}, ${x.campoId ? q(x.campoId) : "null"}, ${j(x.categorias)}, ${i})
 on conflict (campeonato_id, id) do update set nombre = excluded.nombre, tipo = excluded.tipo, campo_id = excluded.campo_id, categorias = excluded.categorias, orden = excluded.orden;`);
 });
 L.push(`delete from punto_plano where campeonato_id = ${q(d.campeonato.id)};`);

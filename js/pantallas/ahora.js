@@ -33,11 +33,14 @@ export function plano(datos, estados, campoActivo) {
     datos.campos.map((c) => {
       const e = estados.get(c.id);
       const disc = disciplinaDeCampo(c, datos, e);
-      return el("a", { class: `campo-punto lado-${c.etiqueta || "arriba"}${c.id === campoActivo ? " activo" : ""}`, href: `#/ahora/${c.id}`, style: { left: `${c.x * FACTOR_DEPORTIVO}%`, top: `${c.y}%` } },
+      const destino = c.id === "estructura" ? "#/premiaciones" : `#/ahora/${c.id}`;
+      return el("a", { class: `campo-punto lado-${c.etiqueta || "arriba"}${c.id === campoActivo ? " activo" : ""}`, href: destino, style: { left: `${c.x * FACTOR_DEPORTIVO}%`, top: `${c.y}%` } },
         el("span", { class: "globo" }, c.nombre, disc ? el("small", {}, disc.nombre, e.enPista ? ` · ${e.enPista.binomio?.dorsal ?? ""}` : "") : null),
         el("span", { class: "pin" }),
       );
     }),
+    (datos.puntos || []).filter((p) => p.tipo === "village").map((p) => el("a", { class: "campo-punto lado-derecha", href: "#/oficina", style: { left: `${p.x}%`, top: `${p.y}%` } },
+      el("span", { class: "globo", style: { background: "var(--oscuro)" } }, "🪪 ", t("oficina.titulo")), el("span", { class: "pin", style: { borderRightColor: "var(--oscuro)" } }))),
   );
 }
 
@@ -57,6 +60,7 @@ function tarjetaCampo(c, e, datos) {
     ) : null,
     el("div", { style: { display: "flex", gap: "0.5rem", marginTop: "0.6rem", flexWrap: "wrap" } },
       el("a", { class: "boton secundario", href: `#/ahora/${c.id}` }, t("ahora.ordenSalida")),
+      disc ? el("a", { class: "boton amarillo", href: `#/resultados/${disc.id}` }, "🏆 ", t("campo.clasificacion")) : null,
       c.videoUrl ? el("a", { class: "boton", href: c.videoUrl, target: "_blank", rel: "noopener" }, "▶ ", t("ahora.verDirecto")) : null,
       c.lat != null ? el("a", { class: "boton secundario", href: enlaceGoogleMaps(c.lat, c.lng), target: "_blank", rel: "noopener" }, "🗺 ", t("geo.verMapa")) : null,
     ),
@@ -68,9 +72,16 @@ function ordenSalida(campo, e, datos) {
   const lista = disc ? ordenDelDia(disc.id, e.dia, datos).filter((s) => s.campoId === campo.id) : [];
   const idioma = idiomaActual();
   return el("div", {},
-    titulo(`${campo.nombre}${disc ? " · " + disc.nombre : ""}`, "#/ahora"),
+    titulo(`${campo.nombre}${disc ? " · " + disc.nombre : ""}`, campo.id === "estructura" ? "#/premiaciones" : "#/ahora"),
     el("div", { class: "secundario-texto" }, textoRetraso(e), e.estimado && !e.sinActividad ? ` · ${t("ahora.estimado")}` : ""),
+    el("div", { class: "tarjeta" },
+      el("div", { class: "secundario-texto" }, t("campo.enPistaAhora")),
+      e.enPista ? fichaBinomio(e.enPista.binomio, { categoria: true }) : el("p", { class: "vacio", style: { padding: "0.4rem 0" } }, t("campo.nadie")),
+      e.siguiente ? el("div", { class: "secundario-texto", style: { marginTop: "0.4rem" } }, t("ahora.siguiente"), ": ", e.siguiente.binomio?.dorsal, " · ", e.siguiente.binomio?.guia, " · ", t("ahora.previsto", { hora: horaCorta(horaRealEstimada(e.siguiente, e.retrasoMin, e), idioma) })) : null,
+    ),
     el("p", { style: { display: "flex", gap: "0.5rem", flexWrap: "wrap" } },
+      disc ? el("a", { class: "boton amarillo", href: `#/resultados/${disc.id}` }, "🏆 ", t("campo.clasificacion")) : null,
+      disc ? el("a", { class: "boton secundario", href: `#/horarios/${e.dia}/${disc.id}` }, "📅 ", t("campo.horario")) : null,
       campo.videoUrl ? el("a", { class: "boton", href: campo.videoUrl, target: "_blank", rel: "noopener" }, "▶ ", t("ahora.verDirecto")) : null,
       campo.lat != null ? el("a", { class: "boton secundario", href: enlaceGoogleMaps(campo.lat, campo.lng), target: "_blank", rel: "noopener" }, "🗺 ", t("geo.verMapa")) : null,
     ),

@@ -13,6 +13,7 @@ export function normalizarDatos(d) {
   for (const k of LISTAS) if (!Array.isArray(n[k])) n[k] = [];
   n.disciplinas = n.disciplinas.map((x) => ({ ...x, categorias: Array.isArray(x.categorias) ? x.categorias : [] }));
   n.campeonato = n.campeonato || { id: "", nombre: "", sede: "", desde: "", hasta: "" };
+  n.oficina = n.oficina || { visitante: {}, participante: {} };
   return n;
 }
 

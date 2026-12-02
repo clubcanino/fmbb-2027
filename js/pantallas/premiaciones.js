@@ -1,0 +1,37 @@
+// Sala de exposición (lila 2): «Exposición de belleza» o «Premiaciones» (programa de ceremonias + resultados de todo).
+import { t, idiomaActual } from "../i18n.js";
+import { el, montar, titulo, bandera, formatoDia } from "../ui.js";
+import { clasificar } from "../clasificacion.js";
+
+function tablaCorta(disc, datos) {
+  const filas = clasificar(disc.id, null, datos).slice(0, 5);
+  const n = datos.binomios.filter((b) => b.disciplinaId === disc.id).length;
+  return el("div", { class: "tarjeta" },
+    el("div", { class: "cabecera" }, el("h3", {}, disc.nombre), el("a", { href: `#/resultados/${disc.id}`, class: "secundario-texto" }, t("premiaciones.verCompleta"), " ›")),
+    n === 0 ? el("p", { class: "vacio" }, t("premiaciones.sinParticipantes")) :
+    filas.length === 0 ? el("p", { class: "vacio" }, t("resultados.sinResultados")) :
+    filas.map((f) => el("div", { class: "fila" }, el("span", { class: "puesto" }, f.puesto), el("span", { class: "dorsal" }, f.binomio.dorsal), el("div", { style: { flex: 1 } }, el("div", { class: "guia" }, bandera(f.binomio.pais), " ", f.binomio.guia), el("div", { class: "secundario-texto" }, f.binomio.perro)), el("b", {}, f.total))),
+  );
+}
+
+export function pantallaPremiaciones(raiz, ctx) {
+  const { datos, params } = ctx;
+  const idioma = idiomaActual();
+  if (params[0] !== "premios") {
+    montar(raiz,
+      titulo(t("premiaciones.titulo"), "#/ahora"),
+      el("p", { class: "secundario-texto" }, t("premiaciones.elegir")),
+      el("a", { class: "tarjeta enlace", href: "#/ahora/estructura", style: { display: "block", textDecoration: "none", color: "inherit" } }, el("h3", {}, "🐕 ", t("premiaciones.belleza")), el("div", { class: "secundario-texto" }, t("premiaciones.bellezaAyuda"))),
+      el("a", { class: "tarjeta enlace", href: "#/premiaciones/premios", style: { display: "block", textDecoration: "none", color: "inherit" } }, el("h3", {}, "🏆 ", t("premiaciones.premios")), el("div", { class: "secundario-texto" }, t("premiaciones.premiosAyuda"))),
+    );
+    return;
+  }
+  const ceremonias = [...datos.actividades].sort((a, b) => (a.dia + a.hora).localeCompare(b.dia + b.hora));
+  montar(raiz,
+    titulo(t("premiaciones.premios"), "#/premiaciones"),
+    el("h3", {}, t("premiaciones.ceremonias")),
+    el("div", { class: "tarjeta" }, ceremonias.length === 0 ? el("p", { class: "vacio" }, "—") : ceremonias.map((a) => el("div", { class: "fila" }, el("span", { class: "hora" }, a.hora), el("div", {}, el("div", { class: "guia" }, a.nombre), el("div", { class: "secundario-texto" }, formatoDia(a.dia, idioma), " · ", a.lugar))))),
+    el("h3", {}, t("premiaciones.resultados")),
+    datos.disciplinas.map((d) => tablaCorta(d, datos)),
+  );
+}
