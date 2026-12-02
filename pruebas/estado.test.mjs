@@ -108,3 +108,14 @@ test("una pausa vigente aparece y retrasa al siguiente; una pausa pasada no cuen
   d.estadosCampo[0].pausaHasta = "2027-02-20T09:30:00+01:00"; // ya pasada
   assert.equal(estadoCampo("estadio", d, ahora).pausaHasta, null);
 });
+
+test("estadoCampo acepta un día concreto (el panel del operador mira el día del sorteo, no el de hoy)", () => {
+  const d = base();
+  d.salidas = [salida({ id: "s1", dia: "2027-02-21", orden: 1, horaPrevista: "09:00" })];
+  d.estadosCampo = [{ campoId: "estadio", dia: "2027-02-21", retrasoMin: 7, pausaHasta: "2027-02-21T10:00:00+01:00" }];
+  const e = estadoCampo("estadio", d, new Date("2027-02-20T09:50:00+01:00"), "2027-02-21");
+  assert.equal(e.dia, "2027-02-21");
+  assert.equal(e.siguiente.id, "s1");
+  assert.equal(e.retrasoMin, 7);
+  assert.equal(e.pausaHasta, "2027-02-21T10:00:00+01:00");
+});

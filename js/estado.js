@@ -61,8 +61,8 @@ export function ordenDelDia(disciplinaId, dia, d) {
     .map(conBinomio(d));
 }
 
-export function estadoCampo(campoId, d, ahora) {
-  const dia = diaEnEspana(ahora);
+export function estadoCampo(campoId, d, ahora, diaElegido = null) {
+  const dia = diaElegido || diaEnEspana(ahora);
   const hoy = d.salidas.filter((s) => s.campoId === campoId && s.dia === dia).sort((a, b) => a.orden - b.orden).map(conBinomio(d));
   const { retrasoDeclarado, pausaHasta } = estadoDeclarado(campoId, dia, d, ahora);
   const vacio = { enPista: null, siguiente: null, pendientes: 0, retrasoMin: 0, estimado: true, sinActividad: true, dia, pausaHasta };

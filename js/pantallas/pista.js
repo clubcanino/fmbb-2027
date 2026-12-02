@@ -95,7 +95,7 @@ function panel(ctx, repintar) {
   const lista = ordenDelDia(disc, dia, ctx.datos);
   const campoId = lista[0]?.campoId || d?.campoId;
   const campo = ctx.datos.campos.find((c) => c.id === campoId);
-  const e = estadoCampo(campoId, ctx.datos, ctx.ahora());
+  const e = estadoCampo(campoId, ctx.datos, ctx.ahora(), dia);
   const enPista = lista.find((s) => s.estado === "enPista");
   const siguiente = lista.find((s) => s.estado === "pendiente");
   const sel = lista.find((s) => s.id === estado.seleccionada) || null;

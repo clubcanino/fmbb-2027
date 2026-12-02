@@ -1,6 +1,7 @@
 import { cargarIdioma, detectarIdioma, idiomaGuardado, guardarIdioma, idiomaActual, aplicarTraducciones, t } from "./i18n.js";
 import { cargarDatos, validarDatos } from "./datos.js";
 import { urlDatos, esEjemplo, cargadorDatos } from "./supabase.js";
+import { iniciarRefresco } from "./refresco.js";
 import { iniciarRouter } from "./router.js";
 import { pantallaAhora } from "./pantallas/ahora.js";
 import { pantallaHorarios } from "./pantallas/horarios.js";
@@ -68,7 +69,13 @@ async function arrancar() {
     aviso.textContent = t("comun.datosEjemplo");
   }
   const ctx = { datos, ahora, repintar: () => pintar(), textoError: () => t("comun.error") };
-  ctx.recargarDatos = async () => { ctx.datos = await cargarDatos(DATOS_URL, cargadorDatos); pintar(); };
+  let refresco = null;
+  ctx.recargarDatos = async () => { ctx.datos = await cargarDatos(DATOS_URL, cargadorDatos); refresco?.marcar(ctx.datos); pintar(); };
+  // Directo: con datos del servidor, se consulta cada 10 s mientras la pestaña está a la vista
+  if (!esEjemplo(origen)) {
+    refresco = iniciarRefresco({ cargar: () => cargarDatos(DATOS_URL, cargadorDatos), alCambiar: (nuevos) => { ctx.datos = nuevos; pintar(); } });
+    refresco.marcar(datos);
+  }
   // Selector de idioma de la cabecera: cambia y repinta sin recargar
   const selector = document.getElementById("selector-idioma");
   selector.value = idiomaActual();
