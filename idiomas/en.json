@@ -40,7 +40,7 @@
     "pendientes": "{n} ahead",
     "terminadoHoy": "Finished for today",
     "previsto": "Scheduled {hora}",
-    "deslizar": "Pinch, double-tap or ＋ to zoom, then drag to move around",
+    "deslizar": "Pinch to zoom (or Ctrl + scroll with a mouse) and drag to move; double-tap to fit the whole map",
     "zoomAmpliar": "Zoom in",
     "zoomReducir": "Zoom out",
     "zoomEntero": "Fit whole map",

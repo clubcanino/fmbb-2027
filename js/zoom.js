@@ -23,17 +23,18 @@ export function hacerAmpliable(marco, plano, { textos = {} } = {}) {
     plano.style.width = z === 1 ? "" : `${Math.round(marco.clientWidth * z)}px`;
     marco.scrollLeft = d.scrollLeft; marco.scrollTop = d.scrollTop;
     marco.classList.toggle("ampliado", z > 1);
-    botones.querySelector(".menos").disabled = z <= ZOOM_MIN;
-    botones.querySelector(".mas").disabled = z >= ZOOM_MAX;
   }
-  // Botones
-  const botones = document.createElement("div");
-  botones.className = "zoom-botones";
-  botones.innerHTML = `<button type="button" class="mas" aria-label="${textos.ampliar || "+"}">＋</button><button type="button" class="menos" aria-label="${textos.reducir || "−"}" disabled>－</button><button type="button" class="entero" aria-label="${textos.entero || "1:1"}">⤢</button>`;
-  botones.querySelector(".mas").onclick = () => aplicar(z * 1.5);
-  botones.querySelector(".menos").onclick = () => aplicar(z / 1.5);
-  botones.querySelector(".entero").onclick = () => aplicar(1);
-  marco.append(botones);
+  // Trackpad (pellizco → rueda con Ctrl) y ratón (Ctrl/Cmd + rueda)
+  marco.addEventListener("wheel", (e) => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    e.preventDefault();
+    const r = marco.getBoundingClientRect();
+    aplicar(z * Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+  // Safari (Mac): eventos de gesto del trackpad
+  let gestoZ = 1;
+  marco.addEventListener("gesturestart", (e) => { e.preventDefault(); gestoZ = z; });
+  marco.addEventListener("gesturechange", (e) => { e.preventDefault(); const r = marco.getBoundingClientRect(); aplicar(gestoZ * e.scale, e.clientX - r.left, e.clientY - r.top); });
   // Pellizco
   let pellizco = null;
   const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);

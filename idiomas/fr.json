@@ -40,7 +40,7 @@
     "pendientes": "{n} avant",
     "terminadoHoy": "Terminé pour aujourd'hui",
     "previsto": "Prévu {hora}",
-    "deslizar": "Pincez, touchez deux fois ou ＋ pour agrandir, puis faites glisser",
+    "deslizar": "Pincez pour agrandir (ou Ctrl + molette) et faites glisser ; touchez deux fois pour tout revoir",
     "zoomAmpliar": "Agrandir",
     "zoomReducir": "Réduire",
     "zoomEntero": "Voir en entier",
