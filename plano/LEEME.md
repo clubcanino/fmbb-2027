@@ -30,7 +30,7 @@ Marcada por Santi sobre el plano ilustrado. El plano que usa la app es `plano_ba
 |---|---|
 | Verde 2 (franja grande junto a la playa) | Hotel |
 | Verde 1 (pista pequeña) | Campo de obediencia |
-| Lila 1 (pista pequeña contigua) | Campo de Mondioring |
+| Lila 1 (pista pequeña contigua) | Pista de Agility (corrección de Santi, 02-12-2026) |
 | Campo de fútbol (sin marcar) | Se deja tal cual: campo de Mondioring |
 | Rojo 1 (estadio) | Ceremonia de apertura y competición de IGP |
 | Rojo 2 (edificio junto al estadio) | Village y atención al visitante y al competidor |
@@ -40,4 +40,4 @@ Marcada por Santi sobre el plano ilustrado. El plano que usa la app es `plano_ba
 | Azul 2 (explanada a la derecha) | Aparcamiento de caravanas |
 | Zona rosa (toda la derecha) | Canicross; el cuadrado rosa es el arco de salida |
 
-Sin asignar por Santi (decisión provisional de la app): Agility en el campo de obediencia (verde 1) y Belleza en lila 2 (exposición de estructura).
+Sin asignar por Santi (decisión provisional de la app): Belleza en lila 2 (exposición de estructura). Agility va en su pista (lila 1); el campo de obediencia no se usa en febrero.
