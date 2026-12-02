@@ -1,5 +1,5 @@
 // Navegación por #/seccion/parametros. Sección desconocida o vacía → Ahora.
-export const SECCIONES = ["ahora", "horarios", "equipos", "resultados", "mas", "admin"];
+export const SECCIONES = ["ahora", "horarios", "equipos", "resultados", "mas", "admin", "pista"];
 
 function partes(hash) {
   return String(hash || "").replace(/^#\/?/, "").split("/").filter(Boolean);
@@ -25,7 +25,8 @@ export function iniciarRouter(pantallas, raiz, ctx) {
     raiz.replaceChildren();
     raiz.scrollTop = 0;
     try {
-      pantallas[seccion](raiz, { ...ctx, params });
+      // El contexto de pantalla hereda del global: si los datos se recargan, la pantalla los ve al repintar
+      pantallas[seccion](raiz, Object.assign(Object.create(ctx), { params }));
     } catch (e) {
       console.error(e);
       const p = document.createElement("p");

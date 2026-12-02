@@ -175,6 +175,7 @@ export function pantallaAdmin(raiz, ctx) {
     el("div", { class: "chips" },
       el("a", { class: "chip activo", href: "#/admin/importar" }, t("admin.importar")),
       estado.perfil?.rol === "admin" ? el("a", { class: "chip", href: "#/admin/cuentas" }, t("admin.cuentas")) : null,
+      estado.perfil && ["admin", "operador"].includes(estado.perfil.rol) ? el("a", { class: "chip", href: "#/pista" }, t("admin.pista")) : null,
     ),
     el("div", { class: "secundario-texto", style: { display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" } },
       t("admin.sesion", { correo: estado.sesion.user.email, rol: estado.perfil?.rol || "—" }),

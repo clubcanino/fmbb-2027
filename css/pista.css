@@ -1,0 +1,16 @@
+.pista-cabecera { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; }
+.pista-red { font-size: 0.85rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--gris-claro); }
+.pista-red.pendiente { background: var(--amarillo); color: var(--oscuro); }
+.pista-red.sinred { background: var(--naranja); color: var(--blanco); }
+.pista-lista .fila { cursor: pointer; border-left: 6px solid transparent; padding-left: 0.5rem; }
+.pista-lista .fila.seleccionada { border-left-color: var(--amarillo); background: #FFF8C2; }
+.pista-lista .fila.enpista { border-left-color: var(--verde); background: #E7F5EC; }
+.pista-acciones {
+  position: sticky; bottom: calc(var(--barra-alto) + env(safe-area-inset-bottom)); z-index: 4;
+  background: var(--claro); padding: 0.5rem 0 0.75rem; border-top: 1px solid var(--gris-claro);
+}
+.pista-acciones .principal { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.pista-acciones .principal button { min-height: 60px; font-size: 1.15rem; }
+.pista-acciones .secundaria { display: flex; gap: 0.4rem; overflow-x: auto; padding-top: 0.5rem; scrollbar-width: none; }
+.pista-acciones .secundaria button { min-height: 48px; white-space: nowrap; }
+.pista-acciones button.confirmando { background: var(--naranja); color: var(--blanco); }

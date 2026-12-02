@@ -66,7 +66,7 @@ create table if not exists salida (
   campo_id text not null,
   orden int not null check (orden > 0),
   hora_prevista time not null,
-  estado text not null default 'pendiente' check (estado in ('pendiente','enPista','terminado','saltado','noPresentado','retirado','descalificado')),
+  estado text not null default 'pendiente' check (estado in ('pendiente','enPista','terminado','saltado','noPresentado','retirado','descalificado','anulada')),
   hora_entrada timestamptz,
   hora_salida timestamptz,
   actualizado_en timestamptz not null default now(),
@@ -75,6 +75,21 @@ create table if not exists salida (
   foreign key (campeonato_id, disciplina_id) references disciplina(campeonato_id, id)
 );
 create index if not exists salida_campeonato_dia on salida (campeonato_id, dia, campo_id, orden);
+-- Si una versión anterior creó la restricción sin 'anulada', se amplía
+alter table salida drop constraint if exists salida_estado_check;
+alter table salida add constraint salida_estado_check check (estado in ('pendiente','enPista','terminado','saltado','noPresentado','retirado','descalificado','anulada'));
+
+-- Retraso declarado por el operador y pausa, por campo y día (lo que no se deduce de las salidas)
+create table if not exists estado_campo (
+  campeonato_id text not null references campeonato(id),
+  campo_id text not null,
+  dia date not null,
+  retraso_min int not null default 0,
+  pausa_hasta timestamptz,
+  actualizado_en timestamptz not null default now(),
+  primary key (campeonato_id, campo_id, dia),
+  foreign key (campeonato_id, campo_id) references campo(campeonato_id, id)
+);
 
 create table if not exists calificacion (
   salida_id uuid primary key references salida(id),
@@ -138,10 +153,14 @@ create table if not exists perfil (
   rol text not null check (rol in ('admin','operador','comunicacion','jefe_equipo')),
   pais text check (pais is null or pais ~ '^[A-Z]{2}$'),
   disciplinas text[] not null default '{}',
+  campeonato_id text references campeonato(id),
   aceptado boolean not null default false,
   creado_en timestamptz not null default now(),
   constraint jefe_con_pais check (rol <> 'jefe_equipo' or pais is not null)
 );
+alter table perfil add column if not exists campeonato_id text references campeonato(id);
+-- Un jefe de equipo por país y campeonato
+create unique index if not exists perfil_un_jefe_por_pais on perfil (campeonato_id, pais) where rol = 'jefe_equipo' and aceptado;
 
 -- Registro de acciones de pista (deshacer, auditoría, dos operadores). El id lo genera el móvil: reenviar no duplica.
 create table if not exists accion (

@@ -94,6 +94,67 @@ begin
   exception when others then fallo := true; end;
   if not fallo then raise exception 'un operador de IGP pudo actuar en Agility'; end if;
 
+  -- Retraso y pausa: se declaran por campo y día; deshacer los revierte
+  r := aplicar_accion(jsonb_build_object('id', 'aaaaaaaa-0000-0000-0000-000000000010', 'campeonatoId', 'nacionales-2027', 'disciplinaId', 'igp', 'tipo', 'retraso', 'datos', jsonb_build_object('campoId', 'estadio', 'dia', '2027-02-20', 'minutos', 5)));
+  r := aplicar_accion(jsonb_build_object('id', 'aaaaaaaa-0000-0000-0000-000000000011', 'campeonatoId', 'nacionales-2027', 'disciplinaId', 'igp', 'tipo', 'pausa', 'datos', jsonb_build_object('campoId', 'estadio', 'dia', '2027-02-20', 'hasta', '2027-02-20T12:00:00+01:00')));
+  if (select retraso_min from estado_campo where campo_id = 'estadio' and dia = '2027-02-20') <> 5 then raise exception 'retraso no guardado'; end if;
+  if (select pausa_hasta from estado_campo where campo_id = 'estadio' and dia = '2027-02-20') is null then raise exception 'pausa no guardada'; end if;
+  r := aplicar_accion(jsonb_build_object('id', 'aaaaaaaa-0000-0000-0000-000000000012', 'campeonatoId', 'nacionales-2027', 'disciplinaId', 'igp', 'tipo', 'deshacer'));
+  if (select pausa_hasta from estado_campo where campo_id = 'estadio' and dia = '2027-02-20') is not null then raise exception 'deshacer no quitó la pausa'; end if;
+  r := datos_campeonato('nacionales-2027');
+  if (r->'estadosCampo'->0->>'retrasoMin')::int <> 5 then raise exception 'datos_campeonato no trae estadosCampo: %', r->'estadosCampo'; end if;
+
+  -- Dos operadores: terminar lo ya terminado no cambia nada
+  r := aplicar_accion(jsonb_build_object('id', 'aaaaaaaa-0000-0000-0000-000000000013', 'campeonatoId', 'nacionales-2027', 'disciplinaId', 'igp', 'salidaId', s1, 'tipo', 'termina'));
+  r := aplicar_accion(jsonb_build_object('id', 'aaaaaaaa-0000-0000-0000-000000000014', 'campeonatoId', 'nacionales-2027', 'disciplinaId', 'igp', 'salidaId', s1, 'tipo', 'termina'));
+  if coalesce((r->>'sinCambio')::boolean, false) is not true then raise exception 'terminar dos veces debía ser sinCambio: %', r; end if;
+
+  -- Campeonato que no cuadra con la salida: rechazado
+  fallo := false;
+  begin
+    perform aplicar_accion(jsonb_build_object('id', gen_random_uuid(), 'campeonatoId', 'mundial-2027', 'disciplinaId', 'igp', 'salidaId', s1, 'tipo', 'entra'));
+  exception when others then fallo := true; end;
+  if not fallo then raise exception 'se aceptó una acción con campeonato que no es el de la salida'; end if;
+
+  -- Un operador no gestiona cuentas, ni un jefe de equipo se cambia de país
+  fallo := false;
+  begin
+    perform admin_perfil('prueba-operador@example.org', 'admin');
+  exception when others then fallo := true; end;
+  if not fallo then raise exception 'un operador pudo ascenderse'; end if;
+  perform set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated"}', true);
+  fallo := false;
+  begin
+    perform admin_perfil('prueba-jefe-fr@example.org', 'jefe_equipo', 'ES');
+  exception when others then fallo := true; end;
+  if not fallo then raise exception 'un jefe de equipo pudo cambiarse de país'; end if;
+
+  -- El administrador no se toca a sí mismo ni deja la app sin administrador
+  perform set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
+  fallo := false;
+  begin
+    perform admin_perfil('prueba-admin@example.org', 'operador');
+  exception when others then fallo := true; end;
+  if not fallo then raise exception 'el administrador pudo cambiar su propia cuenta'; end if;
+  perform admin_perfil('nuevo-operador@example.org', 'operador', null, '{agility}', true, 'nacionales-2027');
+  if (select count(*) from accion where tipo = 'perfil') < 1 then raise exception 'admin_perfil no dejó rastro en accion'; end if;
+
+  -- Termina no pasa a pista a una salida de otra disciplina en el mismo campo y día
+  perform importar('nacionales-2027', '{"binomios":[{"disciplinaId":"agility","dorsal":950,"pais":"ES","guia":"Prueba AG","perro":"Perro AG"}],
+    "salidas":[{"disciplinaId":"agility","dorsal":950,"fase":"Manga 1","dia":"2027-02-20","campoId":"estadio","orden":903,"horaPrevista":"17:40"}]}'::jsonb);
+  perform set_config('request.jwt.claims', '{"sub":"44444444-4444-4444-4444-444444444444","role":"authenticated"}', true);
+  r := aplicar_accion(jsonb_build_object('id', 'aaaaaaaa-0000-0000-0000-000000000015', 'campeonatoId', 'nacionales-2027', 'disciplinaId', 'igp', 'salidaId', (select id from salida where binomio_id = b_fr), 'tipo', 'reincorpora'));
+  r := aplicar_accion(jsonb_build_object('id', 'aaaaaaaa-0000-0000-0000-000000000016', 'campeonatoId', 'nacionales-2027', 'disciplinaId', 'igp', 'salidaId', (select id from salida where binomio_id = b_fr), 'tipo', 'entra'));
+  r := aplicar_accion(jsonb_build_object('id', 'aaaaaaaa-0000-0000-0000-000000000017', 'campeonatoId', 'nacionales-2027', 'disciplinaId', 'igp', 'salidaId', (select id from salida where binomio_id = b_fr), 'tipo', 'termina'));
+  if (select estado from salida where disciplina_id = 'agility' and orden = 903) <> 'pendiente' then raise exception 'termina pasó a pista una salida de otra disciplina'; end if;
+
+  -- El público no ve perfiles ni acciones
+  perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+  perform set_config('role', 'anon', true);
+  if (select count(*) from perfil) <> 0 then raise exception 'anon ve perfiles'; end if;
+  if (select count(*) from accion) <> 0 then raise exception 'anon ve acciones'; end if;
+  perform set_config('role', 'authenticated', true);
+
   -- datos_campeonato devuelve los binomios de prueba con la forma de la app
   perform set_config('request.jwt.claims', '{"role":"anon"}', true);
   r := datos_campeonato('nacionales-2027');

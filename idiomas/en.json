@@ -234,7 +234,8 @@
     "aceptar": "Accept",
     "rechazar": "Leave unaccepted",
     "ayudaCuentas": "Enter the person's email and role. When they sign in with their link, the app will recognise them. A team leader can only edit their own country's data.",
-    "pendientes": "Awaiting acceptance"
+    "pendientes": "Awaiting acceptance",
+    "pista": "Ring panel"
   },
   "geo": {
     "miPosicion": "Where am I",
@@ -246,5 +247,35 @@
     "verMapa": "Open in Google Maps",
     "sinGps": "Your phone did not give a position. Check the location permission.",
     "sinSoporte": "This browser does not support location"
+  },
+  "pista": {
+    "titulo": "Ring panel",
+    "elegir": "Choose discipline and day",
+    "entra": "Enter the ring",
+    "termina": "Finish",
+    "deshacer": "Undo",
+    "saltar": "Skip",
+    "reincorporar": "Reinstate",
+    "noPresentado": "No show",
+    "retirado": "Withdrawn",
+    "descalificado": "Disqualified",
+    "confirmar": "Sure? Tap again",
+    "retrasoMas": "+5 min",
+    "retrasoMenos": "−5 min",
+    "pausa": "Pause 15 min",
+    "finPausa": "End pause",
+    "pendientes": "{n} not sent",
+    "enviando": "Sending…",
+    "todoEnviado": "All sent",
+    "sinRed": "Offline: actions are saved and sent when back online",
+    "rechazada": "The server rejected an action: {error}",
+    "seleccionada": "Selected",
+    "nadieEnPista": "Nobody in the ring",
+    "toca": "Tap a team to select it",
+    "sinAcceso": "This screen is for ring operators. Sign in from More → Administration.",
+    "retrasoDeclarado": "Declared delay: {n} min",
+    "enPausaHasta": "Paused until {hora}",
+    "calificar": "Score",
+    "total": "Total"
   }
 }

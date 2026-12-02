@@ -234,7 +234,8 @@
     "aceptar": "Accepter",
     "rechazar": "Laisser non accepté",
     "ayudaCuentas": "Saisissez l'e-mail de la personne et son rôle. Quand elle se connectera avec son lien, l'app la reconnaîtra. Un chef d'équipe ne peut modifier que les données de son pays.",
-    "pendientes": "En attente d'acceptation"
+    "pendientes": "En attente d'acceptation",
+    "pista": "Panneau de terrain"
   },
   "geo": {
     "miPosicion": "Où suis-je",
@@ -246,5 +247,35 @@
     "verMapa": "Ouvrir dans Google Maps",
     "sinGps": "Votre téléphone n'a pas donné de position. Vérifiez l'autorisation de localisation.",
     "sinSoporte": "Ce navigateur ne permet pas la localisation"
+  },
+  "pista": {
+    "titulo": "Panneau de terrain",
+    "elegir": "Choisissez discipline et jour",
+    "entra": "Entre sur le terrain",
+    "termina": "Termine",
+    "deshacer": "Annuler",
+    "saltar": "Passer",
+    "reincorporar": "Réintégrer",
+    "noPresentado": "Absent",
+    "retirado": "Retiré",
+    "descalificado": "Disqualifié",
+    "confirmar": "Sûr ? Appuyez encore",
+    "retrasoMas": "+5 min",
+    "retrasoMenos": "−5 min",
+    "pausa": "Pause 15 min",
+    "finPausa": "Fin de pause",
+    "pendientes": "{n} non envoyées",
+    "enviando": "Envoi…",
+    "todoEnviado": "Tout envoyé",
+    "sinRed": "Hors ligne : les actions sont gardées et envoyées au retour du réseau",
+    "rechazada": "Le serveur a refusé une action : {error}",
+    "seleccionada": "Sélectionné",
+    "nadieEnPista": "Personne sur le terrain",
+    "toca": "Touchez une équipe pour la sélectionner",
+    "sinAcceso": "Cet écran est réservé aux opérateurs. Connectez-vous depuis Plus → Administration.",
+    "retrasoDeclarado": "Retard déclaré : {n} min",
+    "enPausaHasta": "En pause jusqu'à {hora}",
+    "calificar": "Noter",
+    "total": "Total"
   }
 }

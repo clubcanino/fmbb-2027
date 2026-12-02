@@ -21,19 +21,32 @@ drop trigger if exists atar_perfil on auth.users;
 create trigger atar_perfil after insert on auth.users for each row execute function atar_perfil_al_entrar();
 
 -- Nadie se asciende: perfiles solo por esta función y solo el administrador.
-create or replace function admin_perfil(p_correo text, p_rol text, p_pais text default null, p_disciplinas text[] default '{}', p_aceptado boolean default true)
+drop function if exists admin_perfil(text, text, text, text[], boolean);
+create or replace function admin_perfil(p_correo text, p_rol text, p_pais text default null, p_disciplinas text[] default '{}', p_aceptado boolean default true, p_campeonato text default null)
 returns perfil language plpgsql security definer set search_path = public as $$
-declare r perfil; u uuid;
+declare r perfil; u uuid; v_antes perfil; mio text;
 begin
   if not es_admin() then raise exception 'Solo el administrador gestiona cuentas' using errcode = '42501'; end if;
+  if p_rol not in ('admin','operador','comunicacion','jefe_equipo') then raise exception 'Rol desconocido'; end if;
   if p_rol = 'jefe_equipo' and (p_pais is null or p_pais !~ '^[A-Z]{2}$') then raise exception 'Un jefe de equipo necesita país (código de dos letras)'; end if;
+  select correo into mio from perfil where user_id = auth.uid();
+  if lower(p_correo) = mio then raise exception 'No puedes cambiar tu propia cuenta; que lo haga otro administrador' using errcode = '42501'; end if;
+  select * into v_antes from perfil where correo = lower(p_correo);
+  if v_antes.id is not null and v_antes.rol = 'admin' and v_antes.aceptado and (p_rol <> 'admin' or not p_aceptado)
+     and (select count(*) from perfil where rol = 'admin' and aceptado) <= 1 then
+    raise exception 'No puede quedar la app sin administrador';
+  end if;
   select id into u from auth.users where lower(email) = lower(p_correo) limit 1;
-  insert into perfil (user_id, correo, rol, pais, disciplinas, aceptado)
-  values (u, lower(p_correo), p_rol, p_pais, coalesce(p_disciplinas, '{}'), p_aceptado)
+  insert into perfil (user_id, correo, rol, pais, disciplinas, aceptado, campeonato_id)
+  values (u, lower(p_correo), p_rol, p_pais, coalesce(p_disciplinas, '{}'), p_aceptado, p_campeonato)
   on conflict (correo) do update
     set rol = excluded.rol, pais = excluded.pais, disciplinas = excluded.disciplinas, aceptado = excluded.aceptado,
-        user_id = coalesce(perfil.user_id, excluded.user_id)
+        campeonato_id = excluded.campeonato_id, user_id = coalesce(perfil.user_id, excluded.user_id)
   returning * into r;
+  insert into accion (id, campeonato_id, tipo, datos, antes, autor)
+  values (gen_random_uuid(), coalesce(p_campeonato, (select id from campeonato where actual limit 1)), 'perfil',
+          jsonb_build_object('correo', lower(p_correo), 'rol', p_rol, 'pais', p_pais, 'disciplinas', p_disciplinas, 'aceptado', p_aceptado),
+          case when v_antes.id is null then null else to_jsonb(v_antes) - 'user_id' end, auth.uid());
   return r;
 end $$;
 
@@ -85,6 +98,7 @@ returns jsonb language sql stable security definer set search_path = public as $
     'puntos', coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'tipo', p.tipo, 'nombre', p.nombre, 'x', p.x, 'y', p.y, 'lat', p.lat, 'lng', p.lng)) from punto_plano p where p.campeonato_id = p_id), '[]'::jsonb),
     'enlaces', coalesce((select jsonb_agg(jsonb_build_object('id', e.id, 'nombre', e.nombre, 'url', e.url) order by e.orden) from enlace e where e.campeonato_id = p_id), '[]'::jsonb),
     'avisos', coalesce((select jsonb_agg(jsonb_build_object('id', v.id, 'fecha', v.fecha, 'texto', v.texto, 'disciplinaId', v.disciplina_id) order by v.fecha desc) from aviso v where v.campeonato_id = p_id and v.publicado), '[]'::jsonb),
+    'estadosCampo', coalesce((select jsonb_agg(jsonb_build_object('campoId', x.campo_id, 'dia', to_char(x.dia, 'YYYY-MM-DD'), 'retrasoMin', x.retraso_min, 'pausaHasta', x.pausa_hasta)) from estado_campo x where x.campeonato_id = p_id), '[]'::jsonb),
     'generado', now()
   );
 $$;
@@ -95,7 +109,8 @@ $$;
 create or replace function importar(p_campeonato text, p_json jsonb)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare
-  b jsonb; s jsonb; n_crear int := 0; n_cambiar int := 0; n_igual int := 0; existente binomio; existente_s salida; bid uuid; k text;
+  b jsonb; s jsonb; n_crear int := 0; n_cambiar int := 0; n_igual int := 0; existente binomio; existente_s salida; bid uuid;
+  cambios jsonb := '[]'::jsonb; choque record;
 begin
   if not es_admin() then raise exception 'Solo el administrador puede importar' using errcode = '42501'; end if;
   if not exists (select 1 from campeonato where id = p_campeonato) then raise exception 'Campeonato % inexistente', p_campeonato; end if;
@@ -119,6 +134,7 @@ begin
       n_crear := n_crear + 1;
     elsif existente.pais is distinct from upper(b->>'pais') or existente.guia is distinct from (b->>'guia') or existente.perro is distinct from (b->>'perro')
           or existente.variedad is distinct from nullif(b->>'variedad','') or existente.categoria is distinct from nullif(b->>'categoria','') then
+      cambios := cambios || jsonb_build_object('tabla', 'binomio', 'id', existente.id, 'antes', jsonb_build_object('pais', existente.pais, 'guia', existente.guia, 'perro', existente.perro, 'variedad', existente.variedad, 'categoria', existente.categoria));
       update binomio set pais = upper(b->>'pais'), guia = b->>'guia', perro = b->>'perro', variedad = nullif(b->>'variedad',''), categoria = nullif(b->>'categoria',''), actualizado_en = now()
       where id = existente.id;
       n_cambiar := n_cambiar + 1;
@@ -137,6 +153,7 @@ begin
       values (p_campeonato, s->>'disciplinaId', bid, coalesce(s->>'fase','Único'), (s->>'dia')::date, s->>'campoId', (s->>'orden')::int, (s->>'horaPrevista')::time);
       n_crear := n_crear + 1;
     elsif existente_s.dia <> (s->>'dia')::date or existente_s.campo_id <> (s->>'campoId') or existente_s.orden <> (s->>'orden')::int or existente_s.hora_prevista <> (s->>'horaPrevista')::time then
+      cambios := cambios || jsonb_build_object('tabla', 'salida', 'id', existente_s.id, 'antes', jsonb_build_object('dia', existente_s.dia, 'campoId', existente_s.campo_id, 'orden', existente_s.orden, 'horaPrevista', existente_s.hora_prevista));
       update salida set dia = (s->>'dia')::date, campo_id = s->>'campoId', orden = (s->>'orden')::int, hora_prevista = (s->>'horaPrevista')::time, actualizado_en = now()
       where id = existente_s.id;
       n_cambiar := n_cambiar + 1;
@@ -145,21 +162,42 @@ begin
     end if;
   end loop;
 
-  insert into accion (id, campeonato_id, tipo, datos, autor)
-  values (gen_random_uuid(), p_campeonato, 'importar', jsonb_build_object('creados', n_crear, 'cambiados', n_cambiar, 'iguales', n_igual), auth.uid());
+  -- Dos salidas vivas no pueden compartir campo, día y orden (una antigua que ya no viene en el archivo chocaría con la nueva)
+  select s1.orden, s1.campo_id, s1.dia, b1.dorsal as dorsal1, b2.dorsal as dorsal2 into choque
+  from salida s1 join salida s2 on s1.campeonato_id = s2.campeonato_id and s1.dia = s2.dia and s1.campo_id = s2.campo_id and s1.orden = s2.orden and s1.id < s2.id
+  join binomio b1 on b1.id = s1.binomio_id join binomio b2 on b2.id = s2.binomio_id
+  where s1.campeonato_id = p_campeonato and s1.estado <> 'anulada' and s2.estado <> 'anulada' limit 1;
+  if choque is not null then
+    raise exception 'Dos salidas ocupan el orden % del campo % el día %: dorsales % y %. Anula la que sobre desde administración (ausentes) y vuelve a publicar', choque.orden, choque.campo_id, choque.dia, choque.dorsal1, choque.dorsal2;
+  end if;
+  insert into accion (id, campeonato_id, tipo, datos, antes, autor)
+  values (gen_random_uuid(), p_campeonato, 'importar', jsonb_build_object('creados', n_crear, 'cambiados', n_cambiar, 'iguales', n_igual), cambios, auth.uid());
   return jsonb_build_object('creados', n_crear, 'cambiados', n_cambiar, 'iguales', n_igual);
+end $$;
+
+-- Anular una salida que ya no está en el sorteo (no se borra: queda como anulada). Solo administrador.
+create or replace function admin_anula_salida(p_salida uuid)
+returns void language plpgsql security definer set search_path = public as $$
+declare s salida;
+begin
+  if not es_admin() then raise exception 'Solo el administrador' using errcode = '42501'; end if;
+  select * into s from salida where id = p_salida;
+  if s.id is null then raise exception 'Salida inexistente'; end if;
+  insert into accion (id, campeonato_id, disciplina_id, salida_id, tipo, antes, autor)
+  values (gen_random_uuid(), s.campeonato_id, s.disciplina_id, s.id, 'anular', jsonb_build_object('estado', s.estado, 'hora_entrada', s.hora_entrada, 'hora_salida', s.hora_salida), auth.uid());
+  update salida set estado = 'anulada', actualizado_en = now() where id = s.id;
 end $$;
 
 -- ---------- Acciones de pista ----------
 -- p: {"id": uuid del móvil, "campeonatoId", "disciplinaId", "salidaId", "tipo", "datos": {...}, "horaMovil": iso}
--- Tipos: entra, termina, salta, reincorpora, noPresentado, retirado, descalificado, calificar, deshacer.
--- (retraso y pausa llegan con el panel de operador, entrega 3.)
+-- Tipos: entra, termina, salta, reincorpora, noPresentado, retirado, descalificado, calificar, deshacer,
+-- retraso {minutos} y pausa {hasta} (sobre datos.campoId + datos.dia, sin salida).
 create or replace function aplicar_accion(p jsonb)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare
-  s salida; q calificacion; n_filas int; insertada boolean; hora timestamptz; ultima accion; v_antes jsonb; siguiente uuid;
+  s salida; q calificacion; n_filas int; insertada boolean; hora timestamptz; ultima accion; v_antes jsonb; siguiente uuid; ec estado_campo;
 begin
-  if (p->>'disciplinaId') is null or not puede_operar(p->>'disciplinaId') then
+  if (p->>'disciplinaId') is null or (p->>'campeonatoId') is null or not puede_operar(p->>'campeonatoId', p->>'disciplinaId') then
     raise exception 'Sin permiso para operar en esta disciplina' using errcode = '42501';
   end if;
   hora := coalesce((p->>'horaMovil')::timestamptz, now());
@@ -185,13 +223,41 @@ begin
         update salida set estado = 'pendiente', hora_entrada = null, actualizado_en = now() where id = (ultima.datos->>'siguienteId')::uuid and estado = 'enPista';
       end if;
     end if;
+    if ultima.tipo in ('retraso', 'pausa') then
+      update estado_campo set retraso_min = (ultima.antes->>'retraso_min')::int, pausa_hasta = (ultima.antes->>'pausa_hasta')::timestamptz, actualizado_en = now()
+      where campeonato_id = ultima.campeonato_id and campo_id = ultima.datos->>'campoId' and dia = (ultima.datos->>'dia')::date;
+    end if;
     update accion set deshecha = true where id = ultima.id;
     update accion set datos = datos || jsonb_build_object('deshizo', ultima.id) where id = (p->>'id')::uuid;
     return jsonb_build_object('deshecha', ultima.id, 'tipo', ultima.tipo);
   end if;
 
-  select * into s from salida where id = (p->>'salidaId')::uuid and disciplina_id = p->>'disciplinaId';
-  if s is null then raise exception 'Salida inexistente'; end if;
+  if p->>'tipo' in ('retraso', 'pausa') then
+    if (p->'datos'->>'campoId') is null or (p->'datos'->>'dia') is null then raise exception 'Retraso y pausa necesitan campo y día'; end if;
+    if not exists (select 1 from campo where campeonato_id = p->>'campeonatoId' and id = p->'datos'->>'campoId') then raise exception 'Campo inexistente'; end if;
+    insert into estado_campo (campeonato_id, campo_id, dia) values (p->>'campeonatoId', p->'datos'->>'campoId', (p->'datos'->>'dia')::date)
+    on conflict (campeonato_id, campo_id, dia) do nothing;
+    select * into ec from estado_campo where campeonato_id = p->>'campeonatoId' and campo_id = p->'datos'->>'campoId' and dia = (p->'datos'->>'dia')::date;
+    v_antes := jsonb_build_object('retraso_min', ec.retraso_min, 'pausa_hasta', ec.pausa_hasta);
+    if p->>'tipo' = 'retraso' then
+      update estado_campo set retraso_min = retraso_min + coalesce((p->'datos'->>'minutos')::int, 0), actualizado_en = now()
+      where campeonato_id = ec.campeonato_id and campo_id = ec.campo_id and dia = ec.dia;
+    else
+      update estado_campo set pausa_hasta = (p->'datos'->>'hasta')::timestamptz, actualizado_en = now()
+      where campeonato_id = ec.campeonato_id and campo_id = ec.campo_id and dia = ec.dia;
+    end if;
+    update accion set antes = v_antes where id = (p->>'id')::uuid;
+    return jsonb_build_object('ok', true);
+  end if;
+
+  select * into s from salida where id = (p->>'salidaId')::uuid and disciplina_id = p->>'disciplinaId' and campeonato_id = p->>'campeonatoId';
+  if s.id is null then raise exception 'Salida inexistente en esta disciplina y campeonato'; end if;
+  if s.estado = 'anulada' then raise exception 'La salida está anulada'; end if;
+  -- Dos operadores: si la acción ya no cambia nada (el otro la hizo antes), no se repite
+  if (p->>'tipo' = 'termina' and s.estado = 'terminado') or (p->>'tipo' = 'entra' and s.estado = 'enPista') then
+    update accion set datos = datos || '{"sinCambio": true}'::jsonb where id = (p->>'id')::uuid;
+    return jsonb_build_object('sinCambio', true);
+  end if;
 
   if p->>'tipo' = 'calificar' then
     select * into q from calificacion where salida_id = s.id;
@@ -208,7 +274,7 @@ begin
     when 'termina' then
       update salida set estado = 'terminado', hora_salida = hora, hora_entrada = coalesce(hora_entrada, hora), actualizado_en = now() where id = s.id;
       -- el siguiente pendiente del mismo campo y día pasa a pista
-      select id into siguiente from salida where campeonato_id = s.campeonato_id and campo_id = s.campo_id and dia = s.dia and estado = 'pendiente' and orden > s.orden order by orden limit 1;
+      select id into siguiente from salida where campeonato_id = s.campeonato_id and disciplina_id = s.disciplina_id and fase = s.fase and campo_id = s.campo_id and dia = s.dia and estado = 'pendiente' and orden > s.orden order by orden limit 1;
       if siguiente is not null then
         update salida set estado = 'enPista', hora_entrada = hora, actualizado_en = now() where id = siguiente;
         update accion set datos = datos || jsonb_build_object('siguienteId', siguiente) where id = (p->>'id')::uuid;
@@ -231,8 +297,10 @@ revoke all on function importar(text, jsonb) from public, anon;
 grant execute on function importar(text, jsonb) to authenticated;
 revoke all on function aplicar_accion(jsonb) from public, anon;
 grant execute on function aplicar_accion(jsonb) to authenticated;
-revoke all on function admin_perfil(text, text, text, text[], boolean) from public, anon;
-grant execute on function admin_perfil(text, text, text, text[], boolean) to authenticated;
+revoke all on function admin_perfil(text, text, text, text[], boolean, text) from public, anon;
+grant execute on function admin_perfil(text, text, text, text[], boolean, text) to authenticated;
+revoke all on function admin_anula_salida(uuid) from public, anon;
+grant execute on function admin_anula_salida(uuid) to authenticated;
 revoke all on function jefe_corrige_binomio(uuid, jsonb) from public, anon;
 grant execute on function jefe_corrige_binomio(uuid, jsonb) to authenticated;
 revoke all on function admin_resuelve_correccion(uuid, boolean) from public, anon;
@@ -241,4 +309,5 @@ revoke all on function mi_perfil() from public, anon;
 grant execute on function mi_perfil() to authenticated;
 grant execute on function es_admin() to anon, authenticated;
 grant execute on function tiene_perfil() to authenticated;
-grant execute on function puede_operar(text) to authenticated;
+grant execute on function puede_operar(text, text) to authenticated;
+grant execute on function correo_confirmado() to authenticated;

@@ -234,7 +234,8 @@
     "aceptar": "Aceptar",
     "rechazar": "Dejar sin aceptar",
     "ayudaCuentas": "Escribe el correo de la persona y su papel. Cuando entre con su enlace, la app la reconocerá. Un jefe de equipo solo puede tocar los datos de su país.",
-    "pendientes": "Pendientes de aceptar"
+    "pendientes": "Pendientes de aceptar",
+    "pista": "Panel de pista"
   },
   "geo": {
     "miPosicion": "Dónde estoy",
@@ -246,5 +247,35 @@
     "verMapa": "Ver en Google Maps",
     "sinGps": "Tu móvil no da la posición. Comprueba el permiso de ubicación.",
     "sinSoporte": "Este navegador no permite la ubicación"
+  },
+  "pista": {
+    "titulo": "Panel de pista",
+    "elegir": "Elige disciplina y día",
+    "entra": "Entra en pista",
+    "termina": "Termina",
+    "deshacer": "Deshacer",
+    "saltar": "Saltar",
+    "reincorporar": "Reincorporar",
+    "noPresentado": "No presentado",
+    "retirado": "Retirado",
+    "descalificado": "Descalificado",
+    "confirmar": "¿Seguro? Pulsa otra vez",
+    "retrasoMas": "+5 min",
+    "retrasoMenos": "−5 min",
+    "pausa": "Pausa 15 min",
+    "finPausa": "Fin de la pausa",
+    "pendientes": "{n} sin enviar",
+    "enviando": "Enviando…",
+    "todoEnviado": "Todo enviado",
+    "sinRed": "Sin red: las acciones se guardan y se envían al volver",
+    "rechazada": "El servidor rechazó una acción: {error}",
+    "seleccionada": "Seleccionado",
+    "nadieEnPista": "Nadie en pista",
+    "toca": "Toca un binomio para seleccionarlo",
+    "sinAcceso": "Esta pantalla es para operadores de pista. Entra desde Más → Administración.",
+    "retrasoDeclarado": "Retraso declarado: {n} min",
+    "enPausaHasta": "En pausa hasta {hora}",
+    "calificar": "Calificar",
+    "total": "Total"
   }
 }

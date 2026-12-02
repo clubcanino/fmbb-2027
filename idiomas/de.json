@@ -234,7 +234,8 @@
     "aceptar": "Freigeben",
     "rechazar": "Nicht freigeben",
     "ayudaCuentas": "Gib E-Mail und Rolle der Person ein. Wenn sie sich mit ihrem Link anmeldet, erkennt die App sie. Ein Teamleiter kann nur die Daten seines Landes bearbeiten.",
-    "pendientes": "Warten auf Freigabe"
+    "pendientes": "Warten auf Freigabe",
+    "pista": "Platz-Panel"
   },
   "geo": {
     "miPosicion": "Wo bin ich",
@@ -246,5 +247,35 @@
     "verMapa": "In Google Maps öffnen",
     "sinGps": "Dein Handy liefert keine Position. Prüfe die Standortfreigabe.",
     "sinSoporte": "Dieser Browser unterstützt keine Ortung"
+  },
+  "pista": {
+    "titulo": "Platz-Panel",
+    "elegir": "Disziplin und Tag wählen",
+    "entra": "Betritt den Platz",
+    "termina": "Beenden",
+    "deshacer": "Rückgängig",
+    "saltar": "Überspringen",
+    "reincorporar": "Wieder aufnehmen",
+    "noPresentado": "Nicht erschienen",
+    "retirado": "Zurückgezogen",
+    "descalificado": "Disqualifiziert",
+    "confirmar": "Sicher? Nochmal tippen",
+    "retrasoMas": "+5 Min.",
+    "retrasoMenos": "−5 Min.",
+    "pausa": "Pause 15 Min.",
+    "finPausa": "Pause beenden",
+    "pendientes": "{n} nicht gesendet",
+    "enviando": "Wird gesendet…",
+    "todoEnviado": "Alles gesendet",
+    "sinRed": "Offline: Aktionen werden gespeichert und später gesendet",
+    "rechazada": "Der Server hat eine Aktion abgelehnt: {error}",
+    "seleccionada": "Ausgewählt",
+    "nadieEnPista": "Niemand auf dem Platz",
+    "toca": "Tippe ein Team an, um es auszuwählen",
+    "sinAcceso": "Dieser Bildschirm ist für Platzbetreuer. Anmeldung über Mehr → Verwaltung.",
+    "retrasoDeclarado": "Gemeldete Verspätung: {n} Min.",
+    "enPausaHasta": "Pause bis {hora}",
+    "calificar": "Bewerten",
+    "total": "Gesamt"
   }
 }
