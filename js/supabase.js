@@ -39,7 +39,7 @@ function cargarScript(src) {
 export function cliente() {
   if (!clientePromesa) {
     clientePromesa = (globalThis.supabase ? Promise.resolve() : cargarScript("vendor/supabase.umd.js"))
-      .then(() => globalThis.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }));
+      .then(() => globalThis.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" } }));
   }
   return clientePromesa;
 }

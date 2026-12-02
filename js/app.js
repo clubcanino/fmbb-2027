@@ -20,7 +20,17 @@ function avisoRed() {
   pintar();
 }
 
+// Vuelta del enlace mágico: Supabase deja #access_token=… en la dirección; se guarda la sesión y se va a administración.
+async function recogerSesionDelEnlace() {
+  if (!/[#&](access_token|error|error_description)=/.test(location.hash)) return;
+  const { cliente } = await import("./supabase.js");
+  const sb = await cliente();
+  await new Promise((ok) => { let hecho = false; const fin = () => { if (!hecho) { hecho = true; ok(); } }; sb.auth.onAuthStateChange(fin); setTimeout(fin, 4000); });
+  location.hash = "#/admin";
+}
+
 async function arrancar() {
+  await recogerSesionDelEnlace();
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Sin service worker:", e.message));
     // Cuando entra una versión nueva de la app, se recarga una vez para no seguir con la copia vieja.

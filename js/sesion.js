@@ -9,7 +9,8 @@ export async function sesionActual() {
 
 export async function enviarEnlace(correo) {
   const sb = await cliente();
-  const volverA = `${location.origin}${location.pathname}#/admin`;
+  // Sin «#»: Supabase añade al volver su propio fragmento (#access_token=…); la app lo detecta y lleva a administración.
+  const volverA = `${location.origin}${location.pathname}`;
   const { error } = await sb.auth.signInWithOtp({ email: correo, options: { emailRedirectTo: volverA } });
   if (error) throw error;
 }
