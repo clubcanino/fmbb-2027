@@ -53,6 +53,7 @@ export function pantallaEquipos(raiz, ctx) {
   montar(raiz, 
     el("h2", {}, t("equipos.titulo")),
     el("div", { class: "secundario-texto" }, t("equipos.porPais")),
+    datos.binomios.length === 0 ? el("p", { class: "vacio" }, t("equipos.sinEquipos")) : null,
     el("div", { class: "tarjeta" }, listaPaises(datos).map((p) => el("a", { class: "fila", href: `#/equipos/pais/${p.pais}`, style: { textDecoration: "none", color: "inherit" } },
       el("span", { class: "bandera" }, bandera(p.pais)),
       el("div", { style: { flex: 1 } }, el("div", { class: "guia" }, p.nombre), el("div", { class: "secundario-texto" }, p.n === 1 ? t("equipos.binomio") : t("equipos.binomios", { n: p.n }))),

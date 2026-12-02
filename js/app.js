@@ -1,5 +1,6 @@
 import { cargarIdioma, detectarIdioma, idiomaGuardado, guardarIdioma, idiomaActual, aplicarTraducciones, t } from "./i18n.js";
 import { cargarDatos, validarDatos } from "./datos.js";
+import { urlDatos, esEjemplo, cargadorDatos } from "./supabase.js";
 import { iniciarRouter } from "./router.js";
 import { pantallaAhora } from "./pantallas/ahora.js";
 import { pantallaHorarios } from "./pantallas/horarios.js";
@@ -8,7 +9,8 @@ import { pantallaResultados } from "./pantallas/resultados.js";
 import { pantallaMas } from "./pantallas/mas.js";
 import { pantallaAdmin } from "./pantallas/admin.js";
 
-const DATOS_URL = "datos/ejemplo/nacionales-2027.json";
+const DATOS_URL = urlDatos();
+const DATOS_EJEMPLO = "datos/ejemplo/nacionales-2027.json";
 
 let avisoRedListo = false;
 function avisoRed() {
@@ -32,15 +34,28 @@ async function arrancar() {
   await cargarIdioma(detectarIdioma(navigator.language, idiomaGuardado()));
   aplicarTraducciones(document);
   avisoRed();
-  const datos = await cargarDatos(DATOS_URL);
+  let datos;
+  let origen = DATOS_URL;
+  try {
+    datos = await cargarDatos(DATOS_URL, cargadorDatos);
+  } catch (e) {
+    // Sin red y sin copia en caché del servidor: se enseñan los datos de ejemplo, avisando
+    console.warn("Datos del servidor no disponibles, se usan los de ejemplo:", e.message);
+    datos = await cargarDatos(DATOS_EJEMPLO, cargadorDatos);
+    origen = DATOS_EJEMPLO;
+  }
   const errores = validarDatos(datos);
   if (errores.length) console.warn("Datos con errores:", errores);
   const h1 = document.getElementById("titulo-cabecera");
   h1.textContent = datos.campeonato.nombre;
   h1.removeAttribute("data-t"); // el nombre viene de los datos; no se retraduce al cambiar de idioma
   // Solo los datos de ejemplo pueden fijar «ahora» (demoAhora); con datos reales se ignora.
-  const esEjemplo = DATOS_URL.includes("datos/ejemplo/");
-  const ahora = esEjemplo && datos.demoAhora ? () => new Date(datos.demoAhora) : () => new Date();
+  const ahora = esEjemplo(origen) && datos.demoAhora ? () => new Date(datos.demoAhora) : () => new Date();
+  if (esEjemplo(origen) && DATOS_URL !== DATOS_EJEMPLO) {
+    const aviso = document.getElementById("aviso-red");
+    aviso.hidden = false;
+    aviso.textContent = t("comun.datosEjemplo");
+  }
   const ctx = { datos, ahora, repintar: () => pintar(), textoError: () => t("comun.error") };
   // Selector de idioma de la cabecera: cambia y repinta sin recargar
   const selector = document.getElementById("selector-idioma");

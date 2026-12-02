@@ -1,5 +1,5 @@
 // Service worker: la app funciona sin cobertura. Caché primero para la app; red primero para los datos.
-const VERSION = "e1-7cdc465e";
+const VERSION = "e1-35aab59a";
 const CACHE = `fmbb-${VERSION}`;
 const PRECACHE = [
   "./",
@@ -15,6 +15,8 @@ const PRECACHE = [
   "js/router.js",
   "js/ui.js",
   "js/clasificacion.js",
+  "js/config.js",
+  "js/supabase.js",
   "js/geo.js",
   "js/posicion.js",
   "js/pantallas/ahora.js",
@@ -41,7 +43,7 @@ const PRECACHE = [
   "marca/logos/franja_institucional-peq.png",
   "datos/ejemplo/nacionales-2027.json",
 ];
-const RED_PRIMERO = /\/datos\//;
+const RED_PRIMERO = /\/datos\/|\/rest\/v1\/rpc\/datos_campeonato/;
 
 self.addEventListener("install", (e) => {
   // cache: "reload" salta la caché HTTP del navegador: así una versión nueva nunca guarda archivos de la anterior.
@@ -54,7 +56,9 @@ self.addEventListener("activate", (e) => {
 
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
+  const esSupabase = url.hostname.endsWith(".supabase.co");
+  if (e.request.method !== "GET" || (url.origin !== self.location.origin && !esSupabase)) return;
+  if (esSupabase && !RED_PRIMERO.test(url.pathname)) return;
   if (RED_PRIMERO.test(url.pathname)) {
     e.respondWith(fetch(e.request).then(async (r) => {
       if (!r.ok) return (await caches.match(e.request)) || r;

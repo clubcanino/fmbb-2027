@@ -24,7 +24,8 @@
     "siguiendo": "Suivi",
     "proximamente": "Disponible dans la prochaine version",
     "instalar": "Ajoutez l'app à votre écran d'accueil pour recevoir les alertes",
-    "error": "Impossible d'afficher cet écran"
+    "error": "Impossible d'afficher cet écran",
+    "datosEjemplo": "Pas de connexion au serveur : données d'exemple"
   },
   "ahora": {
     "titulo": "En direct à Bahía Sur",
@@ -65,7 +66,8 @@
     "sinResultado": "Pas encore de résultat",
     "porPais": "Par pays",
     "porDisciplina": "Par discipline",
-    "ficha": "Fiche de l'équipe"
+    "ficha": "Fiche de l'équipe",
+    "sinEquipos": "Aucun participant publié pour l'instant"
   },
   "resultados": {
     "titulo": "Résultats",

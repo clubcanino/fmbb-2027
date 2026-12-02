@@ -24,7 +24,8 @@
     "siguiendo": "Siguiendo",
     "proximamente": "Disponible en la próxima entrega",
     "instalar": "Añade la app a tu pantalla de inicio para recibir avisos",
-    "error": "No se ha podido mostrar esta pantalla"
+    "error": "No se ha podido mostrar esta pantalla",
+    "datosEjemplo": "Sin conexión con el servidor: se muestran datos de ejemplo"
   },
   "ahora": {
     "titulo": "Ahora en Bahía Sur",
@@ -65,7 +66,8 @@
     "sinResultado": "Todavía sin resultado",
     "porPais": "Por país",
     "porDisciplina": "Por disciplina",
-    "ficha": "Ficha del binomio"
+    "ficha": "Ficha del binomio",
+    "sinEquipos": "Todavía no hay participantes publicados"
   },
   "resultados": {
     "titulo": "Resultados",

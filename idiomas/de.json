@@ -24,7 +24,8 @@
     "siguiendo": "Gefolgt",
     "proximamente": "In der nächsten Version verfügbar",
     "instalar": "Füge die App zum Startbildschirm hinzu, um Benachrichtigungen zu erhalten",
-    "error": "Diese Ansicht konnte nicht angezeigt werden"
+    "error": "Diese Ansicht konnte nicht angezeigt werden",
+    "datosEjemplo": "Keine Verbindung zum Server: Beispieldaten"
   },
   "ahora": {
     "titulo": "Jetzt in Bahía Sur",
@@ -65,7 +66,8 @@
     "sinResultado": "Noch kein Ergebnis",
     "porPais": "Nach Land",
     "porDisciplina": "Nach Disziplin",
-    "ficha": "Teamkarte"
+    "ficha": "Teamkarte",
+    "sinEquipos": "Noch keine Teilnehmer veröffentlicht"
   },
   "resultados": {
     "titulo": "Ergebnisse",

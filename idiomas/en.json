@@ -24,7 +24,8 @@
     "siguiendo": "Following",
     "proximamente": "Available in the next release",
     "instalar": "Add the app to your home screen to receive alerts",
-    "error": "This screen could not be shown"
+    "error": "This screen could not be shown",
+    "datosEjemplo": "No connection to the server: showing sample data"
   },
   "ahora": {
     "titulo": "Now at Bahía Sur",
@@ -65,7 +66,8 @@
     "sinResultado": "No result yet",
     "porPais": "By country",
     "porDisciplina": "By discipline",
-    "ficha": "Team card"
+    "ficha": "Team card",
+    "sinEquipos": "No participants published yet"
   },
   "resultados": {
     "titulo": "Results",
