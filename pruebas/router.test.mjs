@@ -1,0 +1,16 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { seccionDesdeHash, parametrosDesdeHash } from "../js/router.js";
+
+test("un hash vacío o desconocido lleva a Ahora", () => {
+  assert.equal(seccionDesdeHash(""), "ahora");
+  assert.equal(seccionDesdeHash("#/"), "ahora");
+  assert.equal(seccionDesdeHash("#/loquesea"), "ahora");
+});
+
+test("un hash conocido lleva a su sección, con o sin parámetros", () => {
+  assert.equal(seccionDesdeHash("#/equipos"), "equipos");
+  assert.equal(seccionDesdeHash("#/equipos/IGP"), "equipos");
+  assert.deepEqual(parametrosDesdeHash("#/equipos/b001"), ["b001"]);
+  assert.deepEqual(parametrosDesdeHash("#/ahora"), []);
+});

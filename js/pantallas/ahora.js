@@ -1,0 +1,83 @@
+import { t, idiomaActual } from "../i18n.js";
+import { el, fichaBinomio, etiquetaEstado, titulo, horaCorta } from "../ui.js";
+import { estadoCampo, ordenDelDia, horaRealEstimada } from "../estado.js";
+
+function textoRetraso(e) {
+  if (e.sinActividad) return t("ahora.sinActividad");
+  if (!e.enPista && !e.siguiente) return t("ahora.terminadoHoy");
+  return e.retrasoMin > 0 ? t("ahora.retraso", { n: e.retrasoMin }) : t("ahora.sinRetraso");
+}
+
+function disciplinaDeCampo(campo, datos, e) {
+  const salida = e.enPista || e.siguiente;
+  const id = salida ? salida.disciplinaId : datos.disciplinas.find((d) => d.campoId === campo.id)?.id;
+  return datos.disciplinas.find((d) => d.id === id) || null;
+}
+
+export function plano(datos, estados, campoActivo) {
+  return el("div", { class: "plano" },
+    el("img", { src: "assets/plano.jpg", alt: datos.campeonato.sede, width: 1600, height: 1381 }),
+    datos.campos.map((c) => {
+      const e = estados.get(c.id);
+      const disc = disciplinaDeCampo(c, datos, e);
+      return el("a", { class: `campo-punto lado-${c.etiqueta || "arriba"}${c.id === campoActivo ? " activo" : ""}`, href: `#/ahora/${c.id}`, style: { left: `${c.x}%`, top: `${c.y}%` } },
+        el("span", { class: "globo" }, c.nombre, disc ? el("small", {}, disc.nombre, e.enPista ? ` · ${e.enPista.binomio?.dorsal ?? ""}` : "") : null),
+        el("span", { class: "pin" }),
+      );
+    }),
+  );
+}
+
+function tarjetaCampo(c, e, datos) {
+  const disc = disciplinaDeCampo(c, datos, e);
+  const idioma = idiomaActual();
+  return el("div", { class: "tarjeta" },
+    el("div", { class: "cabecera" },
+      el("h3", {}, c.nombre, disc ? ` · ${disc.nombre}` : ""),
+      el("span", { class: `etiqueta ${e.retrasoMin > 0 ? "naranja" : "verde"}${e.sinActividad ? " gris" : ""}` }, textoRetraso(e)),
+    ),
+    e.estimado && !e.sinActividad ? el("div", { class: "secundario-texto" }, t("ahora.estimado")) : null,
+    e.enPista ? el("div", {}, el("div", { class: "secundario-texto" }, t("ahora.enPista")), fichaBinomio(e.enPista.binomio)) : null,
+    e.siguiente ? el("div", {},
+      el("div", { class: "secundario-texto" }, t("ahora.siguiente"), " · ", t("ahora.previsto", { hora: horaCorta(horaRealEstimada(e.siguiente, e.retrasoMin), idioma) })),
+      fichaBinomio(e.siguiente.binomio),
+    ) : null,
+    el("div", { style: { display: "flex", gap: "0.5rem", marginTop: "0.6rem", flexWrap: "wrap" } },
+      el("a", { class: "boton secundario", href: `#/ahora/${c.id}` }, t("ahora.ordenSalida")),
+      c.videoUrl ? el("a", { class: "boton", href: c.videoUrl, target: "_blank", rel: "noopener" }, "▶ ", t("ahora.verDirecto")) : null,
+    ),
+  );
+}
+
+function ordenSalida(campo, e, datos) {
+  const disc = disciplinaDeCampo(campo, datos, e);
+  const lista = disc ? ordenDelDia(disc.id, e.dia, datos).filter((s) => s.campoId === campo.id) : [];
+  const idioma = idiomaActual();
+  return el("div", {},
+    titulo(`${campo.nombre}${disc ? " · " + disc.nombre : ""}`, "#/ahora"),
+    el("div", { class: "secundario-texto" }, textoRetraso(e), e.estimado && !e.sinActividad ? ` · ${t("ahora.estimado")}` : ""),
+    lista.length === 0 ? el("p", { class: "vacio" }, t("ahora.sinActividad")) :
+    el("div", { class: "tarjeta" }, lista.map((s) => el("div", { class: "fila" },
+      el("span", { class: "hora" }, s.estado === "pendiente" ? horaCorta(horaRealEstimada(s, e.retrasoMin), idioma) : s.horaPrevista),
+      el("div", { style: { flex: 1 } }, fichaBinomio(s.binomio, { categoria: true })),
+      etiquetaEstado(s.estado),
+    ))),
+  );
+}
+
+export function pantallaAhora(raiz, ctx) {
+  const { datos } = ctx;
+  const ahora = ctx.ahora();
+  const estados = new Map(datos.campos.map((c) => [c.id, estadoCampo(c.id, datos, ahora)]));
+  const campoId = ctx.params[0];
+  const campo = datos.campos.find((c) => c.id === campoId);
+  if (campo) {
+    raiz.append(plano(datos, estados, campo.id), ordenSalida(campo, estados.get(campo.id), datos));
+    return;
+  }
+  raiz.append(
+    el("h2", {}, t("ahora.titulo")),
+    plano(datos, estados, null),
+    ...datos.campos.map((c) => tarjetaCampo(c, estados.get(c.id), datos)),
+  );
+}

@@ -13,7 +13,13 @@
 .plano .campo-punto .pin {
   width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid var(--granate);
 }
+.plano .campo-punto.lado-derecha { transform: translate(0, -50%); flex-direction: row-reverse; }
+.plano .campo-punto.lado-derecha .pin { border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 9px solid var(--granate); border-left: 0; }
+.plano .campo-punto.lado-izquierda { transform: translate(-100%, -50%); flex-direction: row; }
+.plano .campo-punto.lado-izquierda .pin { border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 9px solid var(--granate); border-right: 0; }
 .plano .campo-punto.activo .globo { background: var(--amarillo); color: var(--oscuro); }
+.plano .campo-punto.activo.lado-derecha .pin { border-right-color: var(--amarillo); }
+.plano .campo-punto.activo.lado-izquierda .pin { border-left-color: var(--amarillo); }
 .plano .campo-punto.activo .pin { border-top-color: var(--amarillo); }
 .plano .servicio {
   position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%;
