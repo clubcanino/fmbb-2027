@@ -86,9 +86,17 @@ Si `pg_net` diera problemas, alternativa: la Edge Function regenera el JSON al r
 salida) + retraso declarado + pausas`. Si una pista no tiene operador activo (sin acción en 20 min),
 se estima por horario con el último retraso declarado y se marca «estimado».
 
-**Cuentas de la organización.** Supabase Auth con enlace mágico por correo (como Mi CEPPB); PIN de
-6 cifras como alternativa en fase 3 si hace falta. Perfiles: admin, operador (con disciplinas
-asignadas), comunicación. RLS: `aplicar_accion` comprueba perfil y disciplina; nadie se asciende.
+**Cuentas de la organización** (Santi, 02-12-2026). Supabase Auth con enlace mágico por correo
+(como Mi CEPPB); PIN de 6 cifras como alternativa en fase 3 si hace falta.
+- **Santi es el administrador** (cuenta pres.ceppb@gmail.com). Solo él da de alta y acepta a
+  **colaboradores y comisarios** (operadores de pista, comunicación) y les asigna disciplinas; ellos
+  pasan la información sobre el terreno.
+- **Jefes de equipo: uno por país.** El administrador crea la cuenta y la ata a su país. Un jefe de
+  equipo solo ve y edita los datos de los binomios de **su** país (fotos, correcciones de ficha,
+  retiradas); RLS lo impide para cualquier otro país, no solo la interfaz. Esto se adelanta de la
+  fase 3 a la entrega 2b porque Santi quiere las cuentas listas con Supabase.
+- RLS: `aplicar_accion` comprueba perfil y disciplina; nadie se asciende; el país de un jefe de
+  equipo solo lo cambia el administrador.
 
 **Seguimiento y «Mi agenda».** Lo seguido se guarda en el móvil (localStorage). «Mi agenda» se
 calcula en el móvil a partir de `estado.json` + sorteo en caché: hora real estimada = hora prevista +
