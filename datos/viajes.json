@@ -1,8 +1,31 @@
 {
-  "comprobado": null,
-  "autobuses": [],
-  "taxis": [],
-  "trenes": [],
-  "aeropuertos": [],
-  "ayuntamiento": { "web": null, "turismo": null, "deportes": null, "telefonoDeportes": null }
+  "comprobado": "2026-12-02",
+  "autobuses": [
+    { "nombre": "Autobús urbano de San Fernando · Línea 1 Bahía Sur – Ardila – Bazán – Casería de Ossio", "url": "https://tranviadecadizasanfernandoycarraca.es/lineas-urbanas-de-san-fernando", "telefono": "900841787", "nota": "Es la línea que para en Bahía Sur. Horario de la línea 1 (PDF): https://tranviadecadizasanfernandoycarraca.es/wp-content/uploads/Linea21.pdf · app «SFDO Bus»" },
+    { "nombre": "Consorcio de Transportes Bahía de Cádiz · horarios y líneas", "url": "https://siu.cmtbc.es/es/horarios.php", "telefono": "955038665", "nota": "Líneas M-010 y M-011 Cádiz–San Fernando, M-120 Chiclana–San Fernando. Ninguna para en Bahía Sur: desde la parada, el urbano línea 1 o taxi" },
+    { "nombre": "Transportes Generales Comes · horarios y billetes", "url": "https://www.tgcomes.es/consulta-los-horarios/", "telefono": "956807059", "nota": "Paradas «San Fernando», «San Fernando Norte» y «San Fernando Sur». Atención: 900 100 204" }
+  ],
+  "taxis": [
+    { "nombre": "Taxi San Fernando · parada de Bahía Sur", "url": null, "telefono": "956593333", "nota": "Número de directorios (radiotaxi.tel, taxi24horas.com); paradas en Bahía Sur, estación centro, Plaza del Rey y Hospital San Carlos. Pendiente de confirmar con la asociación local del taxi" },
+    { "nombre": "Radio Taxi Cádiz (capital, 24 h)", "url": "https://radiotaxicadiz.es/", "telefono": "956212121", "nota": "Para traslados desde Cádiz. También 956 26 26 26" }
+  ],
+  "trenes": [
+    { "nombre": "Cercanías C-1 Cádiz – San Fernando-Bahía Sur – Jerez – Aeropuerto de Jerez · horario completo", "url": "https://siu.cmtbc.es/es/horarios_lineas_tabla.php?linea=158", "telefono": "912320320", "nota": "La estación San Fernando-Bahía Sur está junto al recinto. Tabla con todas las paradas, vigente desde el 05-11-2026" },
+    { "nombre": "Renfe Cercanías Cádiz · horarios y tiempo real", "url": "https://www.renfe.com/es/es/cercanias/cercanias-cadiz/horarios", "telefono": "912320320", "nota": "Elige origen y destino. Atención Cercanías: 856 170 290" },
+    { "nombre": "Media Distancia y AVE · buscador de horarios y billetes", "url": "https://www.renfe.com/es/es/viajar/informacion-util/horarios", "telefono": "912320320", "nota": "Media Distancia Sevilla–Jerez–Aeropuerto–San Fernando-Bahía Sur–Cádiz (tabla: https://siu.cmtbc.es/es/horarios_lineas_tabla.php?linea=214)" }
+  ],
+  "aeropuertos": [
+    { "nombre": "Aeropuerto de Jerez", "codigo": "XRY", "url": "https://www.aena.es/es/jerez.html", "comoLlegar": "https://www.aena.es/es/jerez/como-llegar/tren.html", "telefono": "913211000", "nota": "El más cercano (35 min en coche). Estación de tren en la terminal: Cercanías C-1 a San Fernando-Bahía Sur en 38 min, Media Distancia en 34 min. No hay autobús directo" },
+    { "nombre": "Aeropuerto de Sevilla", "codigo": "SVQ", "url": "https://www.aena.es/es/sevilla.html", "comoLlegar": "https://www.aena.es/es/sevilla/como-llegar/autobus.html", "telefono": "913211000", "nota": "Autobús EA de Tussam a Sevilla-Santa Justa y desde allí tren a San Fernando-Bahía Sur (1 h 10 min). En coche, 1 h 15 min por la AP-4" },
+    { "nombre": "Aeropuerto de Málaga-Costa del Sol", "codigo": "AGP", "url": "https://www.aena.es/es/malaga-costa-del-sol.html", "comoLlegar": "https://www.aena.es/es/malaga-costa-del-sol/como-llegar/tren.html", "telefono": "913211000", "nota": "Cercanías a Málaga-María Zambrano (8 min) y tren hacia Sevilla/Cádiz, o autobús Avanza Málaga–San Fernando (https://www.avanzabus.com/). En coche, 2 h 20 min" }
+  ],
+  "ayuntamiento": {
+    "web": "https://www.sanfernando.es/",
+    "turismo": "https://turismosanfernando.es/",
+    "comoLlegarTurismo": "https://turismosanfernando.es/como-llegar/",
+    "deportes": "https://www.sanfernando.es/ayto/visor.asp?hidOptNav=227",
+    "telefonoDeportes": "956944257",
+    "ciudadDeportiva": "https://www.sanfernando.es/ayto/visor.asp?hidOptNav=1479",
+    "nota": "Atención al ciudadano 956 944 000 · Turismo (C/ Real 26) 956 944 226 · Concejalía de Deporte (C/ General Pujales) 956 944 257 · Ciudad Deportiva Bahía Sur 956 105 758"
+  }
 }

@@ -43,7 +43,9 @@ export function pantallaViajes(raiz, ctx) {
       ay.web ? boton(ay.web, "🌐 " + t("viajes.webOficial")) : null,
       ay.turismo ? boton(ay.turismo, "🧳 " + t("viajes.turismo"), "amarillo") : null,
       ay.deportes ? boton(ay.deportes, "🏅 " + t("viajes.deportes"), "amarillo") : null,
+      ay.comoLlegarTurismo ? boton(ay.comoLlegarTurismo, "🧭 " + t("viajes.comoLlegar")) : null,
+      ay.ciudadDeportiva ? boton(ay.ciudadDeportiva, "🏟️ Ciudad Deportiva Bahía Sur") : null,
       ay.telefonoDeportes ? boton(tel(ay.telefonoDeportes), "📞 " + ay.telefonoDeportes) : null,
-    ), !ay.web && !ay.turismo && !ay.deportes ? el("p", { class: "vacio" }, t("viajes.pendiente")) : null),
+    ), ay.nota ? el("div", { class: "secundario-texto", style: { marginTop: "0.5rem" } }, ay.nota) : null, !ay.web && !ay.turismo && !ay.deportes ? el("p", { class: "vacio" }, t("viajes.pendiente")) : null),
   );
 }
