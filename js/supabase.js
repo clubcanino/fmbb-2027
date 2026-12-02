@@ -23,10 +23,23 @@ export async function cargadorDatos(url) {
 }
 
 let clientePromesa = null;
+
+/** El UMD de supabase-js define una variable global solo si se carga como script clásico (no con import()). */
+function cargarScript(src) {
+  return new Promise((ok, mal) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = () => ok();
+    s.onerror = () => mal(new Error(`No se pudo cargar ${src}`));
+    document.head.append(s);
+  });
+}
+
 /** Cliente supabase-js, solo para administración (entrada por correo y llamadas con sesión). */
 export function cliente() {
   if (!clientePromesa) {
-    clientePromesa = import("../vendor/supabase.umd.js").then(() => globalThis.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } }));
+    clientePromesa = (globalThis.supabase ? Promise.resolve() : cargarScript("vendor/supabase.umd.js"))
+      .then(() => globalThis.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }));
   }
   return clientePromesa;
 }

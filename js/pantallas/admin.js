@@ -147,9 +147,15 @@ function pantallaEntrada(raiz, repintar) {
 }
 
 async function cargarSesion() {
-  if (!SUPABASE_URL) return;
-  estado.sesion = await sesionActual();
-  estado.perfil = estado.sesion ? await miPerfil().catch(() => null) : null;
+  if (!SUPABASE_URL) { estado.sesion = null; return; }
+  try {
+    estado.sesion = await sesionActual();
+    estado.perfil = estado.sesion ? await miPerfil().catch(() => null) : null;
+  } catch (e) {
+    console.error(e);
+    estado.sesion = null;
+    estado.mensaje = `${t("comun.error")} (${e.message})`;
+  }
 }
 
 export function pantallaAdmin(raiz, ctx) {
