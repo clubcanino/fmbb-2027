@@ -408,7 +408,9 @@
     "mapa": "Directions",
     "farmacias": "On-duty pharmacies",
     "pendiente": "Information being prepared",
-    "aviso": "In an emergency call 112."
+    "aviso": "In an emergency call 112.",
+    "porConfirmar": "To be confirmed",
+    "urgencias": "emergencies"
   },
   "patrocinadores": {
     "titulo": "Sponsors",

@@ -1,23 +1,194 @@
 {
   "comprobado": "2026-12-02",
   "autobuses": [
-    { "nombre": "Autobús urbano de San Fernando · Línea 1 Bahía Sur – Ardila – Bazán – Casería de Ossio", "url": "https://tranviadecadizasanfernandoycarraca.es/lineas-urbanas-de-san-fernando", "telefono": "900841787", "nota": "Es la línea que para en Bahía Sur. Horario de la línea 1 (PDF): https://tranviadecadizasanfernandoycarraca.es/wp-content/uploads/Linea21.pdf · app «SFDO Bus»" },
-    { "nombre": "Consorcio de Transportes Bahía de Cádiz · horarios y líneas", "url": "https://siu.cmtbc.es/es/horarios.php", "telefono": "955038665", "nota": "Líneas M-010 y M-011 Cádiz–San Fernando, M-120 Chiclana–San Fernando. Ninguna para en Bahía Sur: desde la parada, el urbano línea 1 o taxi" },
-    { "nombre": "Transportes Generales Comes · horarios y billetes", "url": "https://www.tgcomes.es/consulta-los-horarios/", "telefono": "956807059", "nota": "Paradas «San Fernando», «San Fernando Norte» y «San Fernando Sur». Atención: 900 100 204" }
+    {
+      "nombre": {
+        "es": "Autobús urbano de San Fernando · Línea 1 Bahía Sur – Ardila – Bazán – Casería de Ossio",
+        "en": "San Fernando city bus · Line 1 Bahía Sur – Ardila – Bazán – Casería de Ossio",
+        "fr": "Bus urbain de San Fernando · Ligne 1 Bahía Sur – Ardila – Bazán – Casería de Ossio",
+        "de": "Stadtbus San Fernando · Linie 1 Bahía Sur – Ardila – Bazán – Casería de Ossio"
+      },
+      "url": "https://tranviadecadizasanfernandoycarraca.es/lineas-urbanas-de-san-fernando",
+      "telefono": "900841787",
+      "nota": {
+        "es": "Es la línea que para en Bahía Sur. Horario de la línea 1 (PDF): https://tranviadecadizasanfernandoycarraca.es/wp-content/uploads/Linea21.pdf · app «SFDO Bus»",
+        "en": "This is the line that stops at Bahía Sur. Line 1 timetable (PDF): https://tranviadecadizasanfernandoycarraca.es/wp-content/uploads/Linea21.pdf · “SFDO Bus” app",
+        "fr": "C'est la ligne qui s'arrête à Bahía Sur. Horaires de la ligne 1 (PDF) : https://tranviadecadizasanfernandoycarraca.es/wp-content/uploads/Linea21.pdf · appli « SFDO Bus »",
+        "de": "Diese Linie hält in Bahía Sur. Fahrplan Linie 1 (PDF): https://tranviadecadizasanfernandoycarraca.es/wp-content/uploads/Linea21.pdf · App „SFDO Bus“"
+      }
+    },
+    {
+      "nombre": {
+        "es": "Consorcio de Transportes Bahía de Cádiz · horarios y líneas",
+        "en": "Bahía de Cádiz Transport Consortium · timetables and lines",
+        "fr": "Consortium des transports de la baie de Cadix · horaires et lignes",
+        "de": "Verkehrsverbund Bahía de Cádiz · Fahrpläne und Linien"
+      },
+      "url": "https://siu.cmtbc.es/es/horarios.php",
+      "telefono": "955038665",
+      "nota": {
+        "es": "Líneas M-010 y M-011 Cádiz–San Fernando, M-120 Chiclana–San Fernando. Ninguna para en Bahía Sur: desde la parada, el urbano línea 1 o taxi",
+        "en": "Lines M-010 and M-011 Cádiz–San Fernando, M-120 Chiclana–San Fernando. None stop at Bahía Sur: from the stop, take city bus line 1 or a taxi",
+        "fr": "Lignes M-010 et M-011 Cadix–San Fernando, M-120 Chiclana–San Fernando. Aucune ne s'arrête à Bahía Sur : depuis l'arrêt, bus urbain ligne 1 ou taxi",
+        "de": "Linien M-010 und M-011 Cádiz–San Fernando, M-120 Chiclana–San Fernando. Keine hält in Bahía Sur: ab der Haltestelle Stadtbus Linie 1 oder Taxi"
+      }
+    },
+    {
+      "nombre": {
+        "es": "Transportes Generales Comes · horarios y billetes",
+        "en": "Comes coaches · timetables and tickets",
+        "fr": "Autocars Comes · horaires et billets",
+        "de": "Fernbusse Comes · Fahrpläne und Tickets"
+      },
+      "url": "https://www.tgcomes.es/consulta-los-horarios/",
+      "telefono": "956807059",
+      "nota": {
+        "es": "Paradas «San Fernando», «San Fernando Norte» y «San Fernando Sur». Atención: 900 100 204",
+        "en": "Stops “San Fernando”, “San Fernando Norte” and “San Fernando Sur”. Customer service: 900 100 204",
+        "fr": "Arrêts « San Fernando », « San Fernando Norte » et « San Fernando Sur ». Service client : 900 100 204",
+        "de": "Haltestellen „San Fernando“, „San Fernando Norte“ und „San Fernando Sur“. Kundenservice: 900 100 204"
+      }
+    }
   ],
   "taxis": [
-    { "nombre": "Taxi San Fernando · parada de Bahía Sur", "url": null, "telefono": "956593333", "nota": "Número de directorios (radiotaxi.tel, taxi24horas.com); paradas en Bahía Sur, estación centro, Plaza del Rey y Hospital San Carlos. Pendiente de confirmar con la asociación local del taxi" },
-    { "nombre": "Radio Taxi Cádiz (capital, 24 h)", "url": "https://radiotaxicadiz.es/", "telefono": "956212121", "nota": "Para traslados desde Cádiz. También 956 26 26 26" }
+    {
+      "nombre": {
+        "es": "Taxi San Fernando · parada de Bahía Sur",
+        "en": "San Fernando taxi · Bahía Sur rank",
+        "fr": "Taxi San Fernando · station de Bahía Sur",
+        "de": "Taxi San Fernando · Stand Bahía Sur"
+      },
+      "url": null,
+      "telefono": "956593333",
+      "nota": {
+        "es": "Número de directorios (radiotaxi.tel, taxi24horas.com); paradas en Bahía Sur, estación centro, Plaza del Rey y Hospital San Carlos. Pendiente de confirmar con la asociación local del taxi",
+        "en": "Number from directories (radiotaxi.tel, taxi24horas.com); ranks at Bahía Sur, central station, Plaza del Rey and San Carlos Hospital. To be confirmed with the local taxi association",
+        "fr": "Numéro issu d'annuaires (radiotaxi.tel, taxi24horas.com) ; stations à Bahía Sur, gare centrale, Plaza del Rey et hôpital San Carlos. À confirmer avec l'association locale des taxis",
+        "de": "Nummer aus Verzeichnissen (radiotaxi.tel, taxi24horas.com); Stände in Bahía Sur, Hauptbahnhof, Plaza del Rey und Krankenhaus San Carlos. Noch mit dem örtlichen Taxiverband zu bestätigen"
+      }
+    },
+    {
+      "nombre": {
+        "es": "Radio Taxi Cádiz (capital, 24 h)",
+        "en": "Radio Taxi Cádiz (city, 24 h)",
+        "fr": "Radio Taxi Cadix (ville, 24 h)",
+        "de": "Radio Taxi Cádiz (Stadt, 24 h)"
+      },
+      "url": "https://radiotaxicadiz.es/",
+      "telefono": "956212121",
+      "nota": {
+        "es": "Para traslados desde Cádiz. También 956 26 26 26",
+        "en": "For transfers from Cádiz. Also 956 26 26 26",
+        "fr": "Pour les trajets depuis Cadix. Aussi 956 26 26 26",
+        "de": "Für Fahrten ab Cádiz. Auch 956 26 26 26"
+      }
+    }
   ],
   "trenes": [
-    { "nombre": "Cercanías C-1 Cádiz – San Fernando-Bahía Sur – Jerez – Aeropuerto de Jerez · horario completo", "url": "https://siu.cmtbc.es/es/horarios_lineas_tabla.php?linea=158", "telefono": "912320320", "nota": "La estación San Fernando-Bahía Sur está junto al recinto. Tabla con todas las paradas, vigente desde el 05-11-2026" },
-    { "nombre": "Renfe Cercanías Cádiz · horarios y tiempo real", "url": "https://www.renfe.com/es/es/cercanias/cercanias-cadiz/horarios", "telefono": "912320320", "nota": "Elige origen y destino. Atención Cercanías: 856 170 290" },
-    { "nombre": "Media Distancia y AVE · buscador de horarios y billetes", "url": "https://www.renfe.com/es/es/viajar/informacion-util/horarios", "telefono": "912320320", "nota": "Media Distancia Sevilla–Jerez–Aeropuerto–San Fernando-Bahía Sur–Cádiz (tabla: https://siu.cmtbc.es/es/horarios_lineas_tabla.php?linea=214)" }
+    {
+      "nombre": {
+        "es": "Cercanías C-1 Cádiz – San Fernando-Bahía Sur – Jerez – Aeropuerto de Jerez · horario completo",
+        "en": "Cercanías C-1 Cádiz – San Fernando-Bahía Sur – Jerez – Jerez Airport · full timetable",
+        "fr": "Cercanías C-1 Cadix – San Fernando-Bahía Sur – Jerez – Aéroport de Jerez · horaires complets",
+        "de": "Cercanías C-1 Cádiz – San Fernando-Bahía Sur – Jerez – Flughafen Jerez · kompletter Fahrplan"
+      },
+      "url": "https://siu.cmtbc.es/es/horarios_lineas_tabla.php?linea=158",
+      "telefono": "912320320",
+      "nota": {
+        "es": "La estación San Fernando-Bahía Sur está junto al recinto. Tabla con todas las paradas, vigente desde el 05-11-2026",
+        "en": "San Fernando-Bahía Sur station is next to the venue. Table with every stop, valid from 05-11-2026",
+        "fr": "La gare San Fernando-Bahía Sur est à côté du site. Tableau avec tous les arrêts, en vigueur depuis le 05-11-2026",
+        "de": "Der Bahnhof San Fernando-Bahía Sur liegt direkt am Gelände. Tabelle mit allen Halten, gültig ab 05.11.2026"
+      }
+    },
+    {
+      "nombre": {
+        "es": "Renfe Cercanías Cádiz · horarios y tiempo real",
+        "en": "Renfe Cercanías Cádiz · timetables and real time",
+        "fr": "Renfe Cercanías Cadix · horaires et temps réel",
+        "de": "Renfe Cercanías Cádiz · Fahrpläne und Echtzeit"
+      },
+      "url": "https://www.renfe.com/es/es/cercanias/cercanias-cadiz/horarios",
+      "telefono": "912320320",
+      "nota": {
+        "es": "Elige origen y destino. Atención Cercanías: 856 170 290",
+        "en": "Choose origin and destination. Cercanías helpline: 856 170 290",
+        "fr": "Choisissez origine et destination. Service Cercanías : 856 170 290",
+        "de": "Start und Ziel wählen. Cercanías-Hotline: 856 170 290"
+      }
+    },
+    {
+      "nombre": {
+        "es": "Media Distancia y AVE · buscador de horarios y billetes",
+        "en": "Regional and AVE trains · timetable and ticket search",
+        "fr": "Trains régionaux et AVE · recherche d'horaires et billets",
+        "de": "Regional- und AVE-Züge · Fahrplan- und Ticketsuche"
+      },
+      "url": "https://www.renfe.com/es/es/viajar/informacion-util/horarios",
+      "telefono": "912320320",
+      "nota": {
+        "es": "Media Distancia Sevilla–Jerez–Aeropuerto–San Fernando-Bahía Sur–Cádiz (tabla: https://siu.cmtbc.es/es/horarios_lineas_tabla.php?linea=214)",
+        "en": "Regional trains Seville–Jerez–Airport–San Fernando-Bahía Sur–Cádiz (table: https://siu.cmtbc.es/es/horarios_lineas_tabla.php?linea=214)",
+        "fr": "Trains régionaux Séville–Jerez–Aéroport–San Fernando-Bahía Sur–Cadix (tableau : https://siu.cmtbc.es/es/horarios_lineas_tabla.php?linea=214)",
+        "de": "Regionalzüge Sevilla–Jerez–Flughafen–San Fernando-Bahía Sur–Cádiz (Tabelle: https://siu.cmtbc.es/es/horarios_lineas_tabla.php?linea=214)"
+      }
+    }
   ],
   "aeropuertos": [
-    { "nombre": "Aeropuerto de Jerez", "codigo": "XRY", "url": "https://www.aena.es/es/jerez.html", "comoLlegar": "https://www.aena.es/es/jerez/como-llegar/tren.html", "telefono": "913211000", "nota": "El más cercano (35 min en coche). Estación de tren en la terminal: Cercanías C-1 a San Fernando-Bahía Sur en 38 min, Media Distancia en 34 min. No hay autobús directo" },
-    { "nombre": "Aeropuerto de Sevilla", "codigo": "SVQ", "url": "https://www.aena.es/es/sevilla.html", "comoLlegar": "https://www.aena.es/es/sevilla/como-llegar/autobus.html", "telefono": "913211000", "nota": "Autobús EA de Tussam a Sevilla-Santa Justa y desde allí tren a San Fernando-Bahía Sur (1 h 10 min). En coche, 1 h 15 min por la AP-4" },
-    { "nombre": "Aeropuerto de Málaga-Costa del Sol", "codigo": "AGP", "url": "https://www.aena.es/es/malaga-costa-del-sol.html", "comoLlegar": "https://www.aena.es/es/malaga-costa-del-sol/como-llegar/tren.html", "telefono": "913211000", "nota": "Cercanías a Málaga-María Zambrano (8 min) y tren hacia Sevilla/Cádiz, o autobús Avanza Málaga–San Fernando (https://www.avanzabus.com/). En coche, 2 h 20 min" }
+    {
+      "nombre": {
+        "es": "Aeropuerto de Jerez",
+        "en": "Jerez Airport",
+        "fr": "Aéroport de Jerez",
+        "de": "Flughafen Jerez"
+      },
+      "codigo": "XRY",
+      "url": "https://www.aena.es/es/jerez.html",
+      "comoLlegar": "https://www.aena.es/es/jerez/como-llegar/tren.html",
+      "telefono": "913211000",
+      "nota": {
+        "es": "El más cercano (35 min en coche). Estación de tren en la terminal: Cercanías C-1 a San Fernando-Bahía Sur en 38 min, Media Distancia en 34 min. No hay autobús directo",
+        "en": "The closest (35 min by car). Train station at the terminal: Cercanías C-1 to San Fernando-Bahía Sur in 38 min, regional train in 34 min. No direct bus",
+        "fr": "Le plus proche (35 min en voiture). Gare dans le terminal : Cercanías C-1 vers San Fernando-Bahía Sur en 38 min, train régional en 34 min. Pas de bus direct",
+        "de": "Der nächste (35 Min. mit dem Auto). Bahnhof im Terminal: Cercanías C-1 nach San Fernando-Bahía Sur in 38 Min., Regionalzug in 34 Min. Kein Direktbus"
+      }
+    },
+    {
+      "nombre": {
+        "es": "Aeropuerto de Sevilla",
+        "en": "Seville Airport",
+        "fr": "Aéroport de Séville",
+        "de": "Flughafen Sevilla"
+      },
+      "codigo": "SVQ",
+      "url": "https://www.aena.es/es/sevilla.html",
+      "comoLlegar": "https://www.aena.es/es/sevilla/como-llegar/autobus.html",
+      "telefono": "913211000",
+      "nota": {
+        "es": "Autobús EA de Tussam a Sevilla-Santa Justa y desde allí tren a San Fernando-Bahía Sur (1 h 10 min). En coche, 1 h 15 min por la AP-4",
+        "en": "Tussam EA bus to Seville-Santa Justa and from there a train to San Fernando-Bahía Sur (1 h 10 min). By car, 1 h 15 min via the AP-4",
+        "fr": "Bus EA de Tussam jusqu'à Séville-Santa Justa puis train vers San Fernando-Bahía Sur (1 h 10). En voiture, 1 h 15 par l'AP-4",
+        "de": "Tussam-Bus EA nach Sevilla-Santa Justa und von dort Zug nach San Fernando-Bahía Sur (1 h 10 Min.). Mit dem Auto 1 h 15 Min. über die AP-4"
+      }
+    },
+    {
+      "nombre": {
+        "es": "Aeropuerto de Málaga-Costa del Sol",
+        "en": "Málaga-Costa del Sol Airport",
+        "fr": "Aéroport de Malaga-Costa del Sol",
+        "de": "Flughafen Málaga-Costa del Sol"
+      },
+      "codigo": "AGP",
+      "url": "https://www.aena.es/es/malaga-costa-del-sol.html",
+      "comoLlegar": "https://www.aena.es/es/malaga-costa-del-sol/como-llegar/tren.html",
+      "telefono": "913211000",
+      "nota": {
+        "es": "Cercanías a Málaga-María Zambrano (8 min) y tren hacia Sevilla/Cádiz, o autobús Avanza Málaga–San Fernando (https://www.avanzabus.com/). En coche, 2 h 20 min",
+        "en": "Cercanías to Málaga-María Zambrano (8 min) and train towards Seville/Cádiz, or Avanza bus Málaga–San Fernando (https://www.avanzabus.com/). By car, 2 h 20 min",
+        "fr": "Cercanías jusqu'à Malaga-María Zambrano (8 min) puis train vers Séville/Cadix, ou bus Avanza Malaga–San Fernando (https://www.avanzabus.com/). En voiture, 2 h 20",
+        "de": "Cercanías nach Málaga-María Zambrano (8 Min.) und Zug Richtung Sevilla/Cádiz, oder Avanza-Bus Málaga–San Fernando (https://www.avanzabus.com/). Mit dem Auto 2 h 20 Min."
+      }
+    }
   ],
   "ayuntamiento": {
     "web": "https://www.sanfernando.es/",
@@ -26,6 +197,11 @@
     "deportes": "https://www.sanfernando.es/ayto/visor.asp?hidOptNav=227",
     "telefonoDeportes": "956944257",
     "ciudadDeportiva": "https://www.sanfernando.es/ayto/visor.asp?hidOptNav=1479",
-    "nota": "Atención al ciudadano 956 944 000 · Turismo (C/ Real 26) 956 944 226 · Concejalía de Deporte (C/ General Pujales) 956 944 257 · Ciudad Deportiva Bahía Sur 956 105 758"
+    "nota": {
+      "es": "Atención al ciudadano 956 944 000 · Turismo (C/ Real 26) 956 944 226 · Concejalía de Deporte (C/ General Pujales) 956 944 257 · Ciudad Deportiva Bahía Sur 956 105 758",
+      "en": "Citizen service 956 944 000 · Tourism (C/ Real 26) 956 944 226 · Sports Department (C/ General Pujales) 956 944 257 · Bahía Sur Sports Complex 956 105 758",
+      "fr": "Accueil citoyens 956 944 000 · Tourisme (C/ Real 26) 956 944 226 · Service des sports (C/ General Pujales) 956 944 257 · Cité sportive Bahía Sur 956 105 758",
+      "de": "Bürgerservice 956 944 000 · Tourismus (C/ Real 26) 956 944 226 · Sportamt (C/ General Pujales) 956 944 257 · Sportzentrum Bahía Sur 956 105 758"
+    }
   }
 }

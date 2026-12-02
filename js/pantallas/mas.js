@@ -1,5 +1,6 @@
 import { t, IDIOMAS, idiomaActual, cargarIdioma, guardarIdioma, aplicarTraducciones } from "../i18n.js";
 import { el, montar, titulo } from "../ui.js";
+import { texto } from "../texto.js";
 import { botonPosicion } from "../posicion.js";
 import { enlaceGoogleMaps } from "../geo.js";
 import { cargarFeria, cargarRestauracion, enlaceWhatsApp } from "../feria.js";
@@ -26,7 +27,7 @@ function botonEnlace(href, texto, clase = "secundario") {
 function tarjetaLocal(l) {
   return el("div", { class: "tarjeta" },
     el("div", { class: "guia" }, l.nombre),
-    el("div", { class: "secundario-texto" }, l.tipo, " · ", l.zona),
+    el("div", { class: "secundario-texto" }, texto(l.tipo), " · ", texto(l.zona)),
     el("div", { style: { display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.5rem" } },
       l.reserva ? botonEnlace(l.reserva, "📅 " + t("restauracion.reservar"), "amarillo") : null,
       l.domicilio ? botonEnlace(l.domicilio, "🛵 " + t("restauracion.domicilio")) : null,

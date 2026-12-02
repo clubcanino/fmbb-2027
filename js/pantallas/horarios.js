@@ -44,7 +44,7 @@ export function pantallaHorarios(raiz, ctx) {
       datos.disciplinas.map((d) => el("a", { class: `chip${d.id === disciplinaId ? " activo" : ""}`, href: enlace(dia, d.id) }, d.nombre)),
     ),
     el("div", { class: "tarjeta" }, bloques(datos, dia, disciplinaId).map((b) => b.tipo === "actividad"
-      ? el("div", { class: "fila" }, el("span", { class: "hora" }, b.inicio), el("div", { style: { flex: 1 } }, el("div", { class: "guia" }, b.actividad.nombre), el("div", { class: "secundario-texto" }, b.actividad.lugar), (() => { const l = lugarPorNombre(b.actividad.lugar); return l ? el("div", { style: { marginTop: "0.3rem" } }, botonesNavegacion(l.lat, l.lng, l.nombre)) : null; })()), el("span", { class: "etiqueta amarilla" }, t("horarios.actividades")))
+      ? el("div", { class: "fila" }, el("span", { class: "hora" }, b.inicio), el("div", { style: { flex: 1 } }, el("div", { class: "guia" }, b.actividad.nombre), el("div", { class: "secundario-texto" }, b.actividad.lugar), (() => { const l = lugarPorNombre(b.actividad.lugar); return l ? el("div", { style: { marginTop: "0.3rem" } }, botonesNavegacion(l.lat, l.lng, typeof l.nombre === "object" ? (l.nombre[idioma] || l.nombre.es) : l.nombre)) : null; })()), el("span", { class: "etiqueta amarilla" }, t("horarios.actividades")))
       : el("a", { class: "fila", href: `#/ahora/${b.campoId}`, style: { textDecoration: "none", color: "inherit" } },
           el("span", { class: "hora" }, b.inicio),
           el("div", { style: { flex: 1 } },

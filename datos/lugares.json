@@ -1,9 +1,84 @@
 {
   "lugares": [
-    { "id": "plaza-del-rey", "nombre": "Plaza del Rey (Ayuntamiento de San Fernando)", "alias": ["Plaza del Rey", "Plaza del Ayuntamiento", "Ayuntamiento"], "direccion": "Plaza del Rey, San Fernando", "lat": 36.4645556, "lng": -6.1981703 },
-    { "id": "parque-laulhe", "nombre": "Parque Almirante Laulhé", "alias": ["Parque Almirante Laulhé", "Parque Almirante Lauhlé", "Parque Laulhé"], "direccion": "Parque Almirante Laulhé, San Fernando", "lat": 36.4662601, "lng": -6.2009954 },
-    { "id": "estadio", "nombre": "Estadio Iberoamericano · Bahía Sur", "alias": ["Estadio"], "direccion": "Avda. Caño Herrera s/n, San Fernando", "lat": 36.47012, "lng": -6.20745 },
-    { "id": "centro-comercial", "nombre": "Centro Comercial Bahía Sur", "alias": ["Centro comercial", "Bahía Sur"], "direccion": "Avda. Caño Herrera s/n, San Fernando", "lat": 36.47063, "lng": -6.21047 },
-    { "id": "hotel-salymar", "nombre": "Hotel Salymar", "alias": ["Hotel Salymar"], "direccion": "Calle Real, 32, San Fernando", "lat": 36.4662494, "lng": -6.1962732 }
+    {
+      "id": "plaza-del-rey",
+      "nombre": {
+        "es": "Plaza del Rey (Ayuntamiento de San Fernando)",
+        "en": "Plaza del Rey (San Fernando Town Hall)",
+        "fr": "Plaza del Rey (Mairie de San Fernando)",
+        "de": "Plaza del Rey (Rathaus San Fernando)"
+      },
+      "alias": [
+        "Plaza del Rey",
+        "Plaza del Ayuntamiento",
+        "Ayuntamiento"
+      ],
+      "direccion": "Plaza del Rey, San Fernando",
+      "lat": 36.4645556,
+      "lng": -6.1981703
+    },
+    {
+      "id": "parque-laulhe",
+      "nombre": {
+        "es": "Parque Almirante Laulhé",
+        "en": "Almirante Laulhé Park",
+        "fr": "Parc Almirante Laulhé",
+        "de": "Park Almirante Laulhé"
+      },
+      "alias": [
+        "Parque Almirante Laulhé",
+        "Parque Almirante Lauhlé",
+        "Parque Laulhé"
+      ],
+      "direccion": "Parque Almirante Laulhé, San Fernando",
+      "lat": 36.4662601,
+      "lng": -6.2009954
+    },
+    {
+      "id": "estadio",
+      "nombre": {
+        "es": "Estadio Iberoamericano · Bahía Sur",
+        "en": "Iberoamericano Stadium · Bahía Sur",
+        "fr": "Stade Iberoamericano · Bahía Sur",
+        "de": "Stadion Iberoamericano · Bahía Sur"
+      },
+      "alias": [
+        "Estadio"
+      ],
+      "direccion": "Avda. Caño Herrera s/n, San Fernando",
+      "lat": 36.47012,
+      "lng": -6.20745
+    },
+    {
+      "id": "centro-comercial",
+      "nombre": {
+        "es": "Centro Comercial Bahía Sur",
+        "en": "Bahía Sur Shopping Centre",
+        "fr": "Centre commercial Bahía Sur",
+        "de": "Einkaufszentrum Bahía Sur"
+      },
+      "alias": [
+        "Centro comercial",
+        "Bahía Sur"
+      ],
+      "direccion": "Avda. Caño Herrera s/n, San Fernando",
+      "lat": 36.47063,
+      "lng": -6.21047
+    },
+    {
+      "id": "hotel-salymar",
+      "nombre": {
+        "es": "Hotel Salymar",
+        "en": "Hotel Salymar",
+        "fr": "Hôtel Salymar",
+        "de": "Hotel Salymar"
+      },
+      "alias": [
+        "Hotel Salymar"
+      ],
+      "direccion": "Calle Real, 32, San Fernando",
+      "lat": 36.4662494,
+      "lng": -6.1962732
+    }
   ]
 }

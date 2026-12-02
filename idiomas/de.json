@@ -408,7 +408,9 @@
     "mapa": "Route",
     "farmacias": "Notdienst-Apotheken",
     "pendiente": "Information in Vorbereitung",
-    "aviso": "Im Notfall 112 anrufen."
+    "aviso": "Im Notfall 112 anrufen.",
+    "porConfirmar": "Noch zu bestätigen",
+    "urgencias": "Notfall"
   },
   "patrocinadores": {
     "titulo": "Sponsoren",

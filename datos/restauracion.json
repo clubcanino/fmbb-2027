@@ -1,23 +1,384 @@
 {
   "comprobado": "2026-12-02",
   "locales": [
-    { "nombre": "Fogón de Mariana · La Terraza de Bahía Sur", "tipo": "Carnes, ibéricos y tapas", "zona": "Terrazas del paseo marítimo", "telefono": "956882249", "web": "https://fogondemariana.com/restaurantes/", "reserva": "https://www.thefork.es/restaurante/el-fogon-de-mariana-bahia-sur-las-terrazas-r624347", "domicilio": null, "recogida": null, "grupos": "https://www.elfogondemarianashop.com/products/reserva-de-grupo" },
-    { "nombre": "Foster's Hollywood Bahía Sur", "tipo": "Americana", "zona": "Terrazas", "telefono": "856626135", "web": "https://www.fostershollywood.es/restaurante-americano/san-fernando/fh-bahia-sur", "reserva": "https://www.fostershollywood.es/reservas?storeId=F001192&storeName=Foster%27s%20Hollywood%20Bah%C3%ADa%20Sur&storePhone=856626135", "domicilio": "https://www.ubereats.com/es/store/fosters-hollywood-bahia-sur/PtLgbADqRbmcrlmefDTwjw", "recogida": "https://www.fostershollywood.es/inicio-takeaway", "grupos": null },
-    { "nombre": "Sushisom Bahía Sur", "tipo": "Japonesa", "zona": "Terraza a la bahía", "telefono": "856240050", "web": "https://sushisom-cadiz.com/es", "reserva": "https://sushisom-cadiz.com/es#bookingSection", "domicilio": "https://www.ubereats.com/es/store/sushisom-cadiz/lho3HEu9RcaZyWQuDo4jvg", "recogida": null, "grupos": null },
-    { "nombre": "Taco Bell Bahía Sur", "tipo": "Tex-mex", "zona": "Planta baja", "telefono": "671050304", "web": null, "reserva": null, "domicilio": "https://www.just-eat.es/restaurants-taco-bell-bahia-sur-san-fernando/menu", "recogida": "https://www.just-eat.es/restaurants-taco-bell-bahia-sur-san-fernando/menu", "grupos": null },
-    { "nombre": "Burger King Bahía Sur", "tipo": "Hamburguesas", "zona": "Centro comercial", "telefono": "956591964", "web": null, "reserva": null, "domicilio": "https://www.ubereats.com/es/store/burger-king-bahia-sur/Gl4B3UwKXTCDS-XUbJY44w", "recogida": null, "grupos": null },
-    { "nombre": "Popeyes Bahía Sur", "tipo": "Pollo frito", "zona": "Centro comercial", "telefono": "722831037", "web": null, "reserva": null, "domicilio": "https://www.just-eat.es/restaurants-popeyes-san-fernando-bahia-sur-11100/menu", "recogida": null, "grupos": null },
-    { "nombre": "Pomodoro Pizza", "tipo": "Italiana", "zona": "Centro comercial", "telefono": "956801425", "web": "https://pomodoro.es", "reserva": null, "domicilio": "https://glovoapp.com/es/es/san-fernando/stores/pomodoro-san-fernando", "recogida": null, "grupos": null },
-    { "nombre": "Original Kebab Bahía Sur", "tipo": "Kebab", "zona": "Galería exterior", "telefono": "956722962", "web": null, "reserva": null, "domicilio": "https://glovoapp.com/es/es/san-fernando/stores/original-kebab-san-fernanado", "recogida": null, "grupos": null },
-    { "nombre": "Don G", "tipo": "Bocadillos y hamburguesas", "zona": "Entrada principal de la galería", "telefono": "655047439", "web": null, "reserva": null, "domicilio": "https://glovoapp.com/es/es/san-fernando/stores/don-g-san-fernando", "recogida": null, "grupos": null },
-    { "nombre": "Braba", "tipo": "Brasa tradicional", "zona": "La Tajería", "telefono": "856171508", "web": "https://www.brabarestaurante.com", "reserva": null, "domicilio": null, "recogida": null, "grupos": "mailto:reservas@braba.es" },
-    { "nombre": "Esencias del Mar", "tipo": "Cocina gaditana, marisco y arroces", "zona": "La Tajería", "telefono": "643763336", "web": null, "reserva": null, "domicilio": null, "recogida": null, "grupos": null },
-    { "nombre": "La Bodeguita de BEHER", "tipo": "Ibéricos y tapas", "zona": "La Tajería", "telefono": "689622639", "web": null, "reserva": null, "domicilio": null, "recogida": null, "grupos": null },
-    { "nombre": "100 Montaditos Bahía Sur", "tipo": "Montaditos", "zona": "Terrazas", "telefono": "956895432", "web": "https://spain.100montaditos.com", "reserva": null, "domicilio": null, "recogida": null, "grupos": null },
-    { "nombre": "Mariola Café", "tipo": "Cafetería y cócteles", "zona": "Paseo marítimo", "telefono": "956801425", "web": null, "reserva": null, "domicilio": null, "recogida": null, "grupos": null },
-    { "nombre": "Telepollo", "tipo": "Pollos asados para llevar", "zona": "Centro comercial", "telefono": "956593105", "web": null, "reserva": null, "domicilio": null, "recogida": null, "grupos": null },
-    { "nombre": "DonPanes", "tipo": "Cafetería, pastelería y heladería", "zona": "Centro comercial", "telefono": "956060343", "web": null, "reserva": null, "domicilio": null, "recogida": null, "grupos": null },
-    { "nombre": "llaollao", "tipo": "Yogur helado", "zona": "Terrazas, junto a 100 Montaditos", "telefono": "648627689", "web": "https://llaollaoweb.com/donde/", "reserva": null, "domicilio": null, "recogida": null, "grupos": null },
-    { "nombre": "Hotel Bahía Sur · restaurante y cafetería", "tipo": "Buffet, cafetería y bar", "zona": "Planta superior del centro", "telefono": "956880086", "web": "https://www.hotelbahiasur.com", "reserva": null, "domicilio": null, "recogida": null, "grupos": null, "whatsapp": "34630931659" }
+    {
+      "nombre": "Fogón de Mariana · La Terraza de Bahía Sur",
+      "tipo": {
+        "es": "Carnes, ibéricos y tapas",
+        "en": "Grilled meat, Iberian ham and tapas",
+        "fr": "Viandes, charcuterie ibérique et tapas",
+        "de": "Fleisch, iberischer Schinken und Tapas"
+      },
+      "zona": {
+        "es": "Terrazas del paseo marítimo",
+        "en": "Seafront terraces",
+        "fr": "Terrasses du front de mer",
+        "de": "Terrassen an der Promenade"
+      },
+      "telefono": "956882249",
+      "web": "https://fogondemariana.com/restaurantes/",
+      "reserva": "https://www.thefork.es/restaurante/el-fogon-de-mariana-bahia-sur-las-terrazas-r624347",
+      "domicilio": null,
+      "recogida": null,
+      "grupos": "https://www.elfogondemarianashop.com/products/reserva-de-grupo"
+    },
+    {
+      "nombre": "Foster's Hollywood Bahía Sur",
+      "tipo": {
+        "es": "Americana",
+        "en": "American",
+        "fr": "Américaine",
+        "de": "Amerikanisch"
+      },
+      "zona": {
+        "es": "Terrazas",
+        "en": "Terraces",
+        "fr": "Terrasses",
+        "de": "Terrassen"
+      },
+      "telefono": "856626135",
+      "web": "https://www.fostershollywood.es/restaurante-americano/san-fernando/fh-bahia-sur",
+      "reserva": "https://www.fostershollywood.es/reservas?storeId=F001192&storeName=Foster%27s%20Hollywood%20Bah%C3%ADa%20Sur&storePhone=856626135",
+      "domicilio": "https://www.ubereats.com/es/store/fosters-hollywood-bahia-sur/PtLgbADqRbmcrlmefDTwjw",
+      "recogida": "https://www.fostershollywood.es/inicio-takeaway",
+      "grupos": null
+    },
+    {
+      "nombre": "Sushisom Bahía Sur",
+      "tipo": {
+        "es": "Japonesa",
+        "en": "Japanese",
+        "fr": "Japonaise",
+        "de": "Japanisch"
+      },
+      "zona": {
+        "es": "Terraza a la bahía",
+        "en": "Terrace over the bay",
+        "fr": "Terrasse sur la baie",
+        "de": "Terrasse zur Bucht"
+      },
+      "telefono": "856240050",
+      "web": "https://sushisom-cadiz.com/es",
+      "reserva": "https://sushisom-cadiz.com/es#bookingSection",
+      "domicilio": "https://www.ubereats.com/es/store/sushisom-cadiz/lho3HEu9RcaZyWQuDo4jvg",
+      "recogida": null,
+      "grupos": null
+    },
+    {
+      "nombre": "Taco Bell Bahía Sur",
+      "tipo": {
+        "es": "Tex-mex",
+        "en": "Tex-Mex",
+        "fr": "Tex-mex",
+        "de": "Tex-Mex"
+      },
+      "zona": {
+        "es": "Planta baja",
+        "en": "Ground floor",
+        "fr": "Rez-de-chaussée",
+        "de": "Erdgeschoss"
+      },
+      "telefono": "671050304",
+      "web": null,
+      "reserva": null,
+      "domicilio": "https://www.just-eat.es/restaurants-taco-bell-bahia-sur-san-fernando/menu",
+      "recogida": "https://www.just-eat.es/restaurants-taco-bell-bahia-sur-san-fernando/menu",
+      "grupos": null
+    },
+    {
+      "nombre": "Burger King Bahía Sur",
+      "tipo": {
+        "es": "Hamburguesas",
+        "en": "Burgers",
+        "fr": "Burgers",
+        "de": "Burger"
+      },
+      "zona": {
+        "es": "Centro comercial",
+        "en": "Shopping centre",
+        "fr": "Centre commercial",
+        "de": "Einkaufszentrum"
+      },
+      "telefono": "956591964",
+      "web": null,
+      "reserva": null,
+      "domicilio": "https://www.ubereats.com/es/store/burger-king-bahia-sur/Gl4B3UwKXTCDS-XUbJY44w",
+      "recogida": null,
+      "grupos": null
+    },
+    {
+      "nombre": "Popeyes Bahía Sur",
+      "tipo": {
+        "es": "Pollo frito",
+        "en": "Fried chicken",
+        "fr": "Poulet frit",
+        "de": "Brathähnchen"
+      },
+      "zona": {
+        "es": "Centro comercial",
+        "en": "Shopping centre",
+        "fr": "Centre commercial",
+        "de": "Einkaufszentrum"
+      },
+      "telefono": "722831037",
+      "web": null,
+      "reserva": null,
+      "domicilio": "https://www.just-eat.es/restaurants-popeyes-san-fernando-bahia-sur-11100/menu",
+      "recogida": null,
+      "grupos": null
+    },
+    {
+      "nombre": "Pomodoro Pizza",
+      "tipo": {
+        "es": "Italiana",
+        "en": "Italian",
+        "fr": "Italienne",
+        "de": "Italienisch"
+      },
+      "zona": {
+        "es": "Centro comercial",
+        "en": "Shopping centre",
+        "fr": "Centre commercial",
+        "de": "Einkaufszentrum"
+      },
+      "telefono": "956801425",
+      "web": "https://pomodoro.es",
+      "reserva": null,
+      "domicilio": "https://glovoapp.com/es/es/san-fernando/stores/pomodoro-san-fernando",
+      "recogida": null,
+      "grupos": null
+    },
+    {
+      "nombre": "Original Kebab Bahía Sur",
+      "tipo": {
+        "es": "Kebab",
+        "en": "Kebab",
+        "fr": "Kebab",
+        "de": "Kebab"
+      },
+      "zona": {
+        "es": "Galería exterior",
+        "en": "Outdoor gallery",
+        "fr": "Galerie extérieure",
+        "de": "Außengalerie"
+      },
+      "telefono": "956722962",
+      "web": null,
+      "reserva": null,
+      "domicilio": "https://glovoapp.com/es/es/san-fernando/stores/original-kebab-san-fernanado",
+      "recogida": null,
+      "grupos": null
+    },
+    {
+      "nombre": "Don G",
+      "tipo": {
+        "es": "Bocadillos y hamburguesas",
+        "en": "Sandwiches and burgers",
+        "fr": "Sandwichs et burgers",
+        "de": "Sandwiches und Burger"
+      },
+      "zona": {
+        "es": "Entrada principal de la galería",
+        "en": "Main entrance of the gallery",
+        "fr": "Entrée principale de la galerie",
+        "de": "Haupteingang der Galerie"
+      },
+      "telefono": "655047439",
+      "web": null,
+      "reserva": null,
+      "domicilio": "https://glovoapp.com/es/es/san-fernando/stores/don-g-san-fernando",
+      "recogida": null,
+      "grupos": null
+    },
+    {
+      "nombre": "Braba",
+      "tipo": {
+        "es": "Brasa tradicional",
+        "en": "Traditional charcoal grill",
+        "fr": "Grillades traditionnelles",
+        "de": "Traditionelles Grillrestaurant"
+      },
+      "zona": {
+        "es": "La Tajería",
+        "en": "La Tajería (food boulevard)",
+        "fr": "La Tajería (boulevard gastronomique)",
+        "de": "La Tajería (Gastro-Boulevard)"
+      },
+      "telefono": "856171508",
+      "web": "https://www.brabarestaurante.com",
+      "reserva": null,
+      "domicilio": null,
+      "recogida": null,
+      "grupos": "mailto:reservas@braba.es"
+    },
+    {
+      "nombre": "Esencias del Mar",
+      "tipo": {
+        "es": "Cocina gaditana, marisco y arroces",
+        "en": "Cádiz cuisine, seafood and rice dishes",
+        "fr": "Cuisine de Cadix, fruits de mer et riz",
+        "de": "Küche aus Cádiz, Meeresfrüchte und Reisgerichte"
+      },
+      "zona": {
+        "es": "La Tajería",
+        "en": "La Tajería (food boulevard)",
+        "fr": "La Tajería (boulevard gastronomique)",
+        "de": "La Tajería (Gastro-Boulevard)"
+      },
+      "telefono": "643763336",
+      "web": null,
+      "reserva": null,
+      "domicilio": null,
+      "recogida": null,
+      "grupos": null
+    },
+    {
+      "nombre": "La Bodeguita de BEHER",
+      "tipo": {
+        "es": "Ibéricos y tapas",
+        "en": "Iberian ham and tapas",
+        "fr": "Charcuterie ibérique et tapas",
+        "de": "Iberischer Schinken und Tapas"
+      },
+      "zona": {
+        "es": "La Tajería",
+        "en": "La Tajería (food boulevard)",
+        "fr": "La Tajería (boulevard gastronomique)",
+        "de": "La Tajería (Gastro-Boulevard)"
+      },
+      "telefono": "689622639",
+      "web": null,
+      "reserva": null,
+      "domicilio": null,
+      "recogida": null,
+      "grupos": null
+    },
+    {
+      "nombre": "100 Montaditos Bahía Sur",
+      "tipo": {
+        "es": "Montaditos",
+        "en": "Mini sandwiches (montaditos)",
+        "fr": "Mini-sandwichs (montaditos)",
+        "de": "Mini-Sandwiches (Montaditos)"
+      },
+      "zona": {
+        "es": "Terrazas",
+        "en": "Terraces",
+        "fr": "Terrasses",
+        "de": "Terrassen"
+      },
+      "telefono": "956895432",
+      "web": "https://spain.100montaditos.com",
+      "reserva": null,
+      "domicilio": null,
+      "recogida": null,
+      "grupos": null
+    },
+    {
+      "nombre": "Mariola Café",
+      "tipo": {
+        "es": "Cafetería y cócteles",
+        "en": "Café and cocktails",
+        "fr": "Café et cocktails",
+        "de": "Café und Cocktails"
+      },
+      "zona": {
+        "es": "Paseo marítimo",
+        "en": "Seafront promenade",
+        "fr": "Front de mer",
+        "de": "Strandpromenade"
+      },
+      "telefono": "956801425",
+      "web": null,
+      "reserva": null,
+      "domicilio": null,
+      "recogida": null,
+      "grupos": null
+    },
+    {
+      "nombre": "Telepollo",
+      "tipo": {
+        "es": "Pollos asados para llevar",
+        "en": "Roast chicken to take away",
+        "fr": "Poulets rôtis à emporter",
+        "de": "Grillhähnchen zum Mitnehmen"
+      },
+      "zona": {
+        "es": "Centro comercial",
+        "en": "Shopping centre",
+        "fr": "Centre commercial",
+        "de": "Einkaufszentrum"
+      },
+      "telefono": "956593105",
+      "web": null,
+      "reserva": null,
+      "domicilio": null,
+      "recogida": null,
+      "grupos": null
+    },
+    {
+      "nombre": "DonPanes",
+      "tipo": {
+        "es": "Cafetería, pastelería y heladería",
+        "en": "Café, bakery and ice cream",
+        "fr": "Café, pâtisserie et glaces",
+        "de": "Café, Konditorei und Eis"
+      },
+      "zona": {
+        "es": "Centro comercial",
+        "en": "Shopping centre",
+        "fr": "Centre commercial",
+        "de": "Einkaufszentrum"
+      },
+      "telefono": "956060343",
+      "web": null,
+      "reserva": null,
+      "domicilio": null,
+      "recogida": null,
+      "grupos": null
+    },
+    {
+      "nombre": "llaollao",
+      "tipo": {
+        "es": "Yogur helado",
+        "en": "Frozen yoghurt",
+        "fr": "Yaourt glacé",
+        "de": "Frozen Yogurt"
+      },
+      "zona": {
+        "es": "Terrazas, junto a 100 Montaditos",
+        "en": "Terraces, next to 100 Montaditos",
+        "fr": "Terrasses, à côté de 100 Montaditos",
+        "de": "Terrassen, neben 100 Montaditos"
+      },
+      "telefono": "648627689",
+      "web": "https://llaollaoweb.com/donde/",
+      "reserva": null,
+      "domicilio": null,
+      "recogida": null,
+      "grupos": null
+    },
+    {
+      "nombre": "Hotel Bahía Sur · restaurante y cafetería",
+      "tipo": {
+        "es": "Buffet, cafetería y bar",
+        "en": "Buffet, café and bar",
+        "fr": "Buffet, café et bar",
+        "de": "Buffet, Café und Bar"
+      },
+      "zona": {
+        "es": "Planta superior del centro",
+        "en": "Upper floor of the centre",
+        "fr": "Étage supérieur du centre",
+        "de": "Obergeschoss des Zentrums"
+      },
+      "telefono": "956880086",
+      "web": "https://www.hotelbahiasur.com",
+      "reserva": null,
+      "domicilio": null,
+      "recogida": null,
+      "grupos": null,
+      "whatsapp": "34630931659"
+    }
   ]
 }

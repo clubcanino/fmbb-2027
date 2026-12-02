@@ -408,7 +408,9 @@
     "mapa": "Itinéraire",
     "farmacias": "Pharmacies de garde",
     "pendiente": "Information en préparation",
-    "aviso": "En cas d'urgence, appelez le 112."
+    "aviso": "En cas d'urgence, appelez le 112.",
+    "porConfirmar": "À confirmer",
+    "urgencias": "urgences"
   },
   "patrocinadores": {
     "titulo": "Sponsors",

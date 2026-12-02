@@ -408,7 +408,9 @@
     "mapa": "Cómo llegar",
     "farmacias": "Farmacias de guardia",
     "pendiente": "Información en preparación",
-    "aviso": "En caso de emergencia llama al 112."
+    "aviso": "En caso de emergencia llama al 112.",
+    "porConfirmar": "Por confirmar",
+    "urgencias": "urgencias"
   },
   "patrocinadores": {
     "titulo": "Patrocinadores",

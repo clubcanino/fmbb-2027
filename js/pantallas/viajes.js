@@ -1,6 +1,7 @@
 // Viajes y cómo llegar (#/viajes): autobuses, taxis, trenes, aeropuertos y Ayuntamiento de San Fernando (datos/viajes.json).
 import { t } from "../i18n.js";
 import { el, montar, titulo } from "../ui.js";
+import { texto } from "../texto.js";
 
 let cache = null;
 async function cargar() {
@@ -16,8 +17,8 @@ function lista(titulo_, icono, entradas) {
   return [
     el("h3", {}, icono, " ", titulo_),
     el("div", { class: "tarjeta" }, entradas.length === 0 ? el("p", { class: "vacio" }, t("viajes.pendiente")) : entradas.map((e) => el("div", { class: "fila" }, el("div", { style: { flex: 1 } },
-      el("div", { class: "guia" }, e.nombre, e.codigo ? ` (${e.codigo})` : ""),
-      e.nota ? el("div", { class: "secundario-texto" }, e.nota) : null,
+      el("div", { class: "guia" }, texto(e.nombre), e.codigo ? ` (${e.codigo})` : ""),
+      e.nota ? el("div", { class: "secundario-texto" }, texto(e.nota)) : null,
       el("div", { style: { display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.4rem" } },
         e.url ? boton(e.url, "🌐 " + t("viajes.webOficial")) : null,
         e.comoLlegar ? boton(e.comoLlegar, "🧭 " + t("viajes.comoLlegar"), "amarillo") : null,

@@ -1,7 +1,628 @@
 {
-  "comprobado": null,
+  "comprobado": "2026-12-02",
   "urgencias": [
-    { "nombre": "Emergencias", "tipo": "emergencias", "direccion": null, "telefono": "112", "web": null, "nota": "Número único de emergencias en toda Europa, gratuito, 24 h" }
+    {
+      "nombre": {
+        "es": "Emergencias",
+        "en": "Emergencies",
+        "fr": "Urgences",
+        "de": "Notruf"
+      },
+      "tipo": "emergencias",
+      "direccion": null,
+      "telefono": "112",
+      "web": null,
+      "nota": {
+        "es": "Número único de emergencias en toda Europa, gratuito, 24 h",
+        "en": "Single European emergency number, free, 24 h",
+        "fr": "Numéro d'urgence unique européen, gratuit, 24 h",
+        "de": "Europaweite Notrufnummer, kostenlos, 24 h"
+      }
+    },
+    {
+      "nombre": {
+        "es": "Hospital San Carlos (urgencias)",
+        "en": "San Carlos Hospital (A&E)",
+        "fr": "Hôpital San Carlos (urgences)",
+        "de": "Krankenhaus San Carlos (Notaufnahme)"
+      },
+      "tipo": "hospital",
+      "direccion": "C/ Juan Sebastián Elcano, 2, 11100 San Fernando",
+      "telefono": "+34 956 012 007",
+      "web": null,
+      "horario": {
+        "es": "Urgencias 24h",
+        "en": "A&E 24 h",
+        "fr": "Urgences 24 h",
+        "de": "Notaufnahme 24 h"
+      },
+      "distanciaKm": 1.6,
+      "nota": {
+        "es": "Hospital público (SAS). Urgencias en planta baja con acceso exterior y aparcamiento. Centralita (sin confirmar): +34 956 202 452",
+        "en": "Public hospital (SAS). A&E on the ground floor with its own entrance and parking. Switchboard (unconfirmed): +34 956 202 452",
+        "fr": "Hôpital public (SAS). Urgences au rez-de-chaussée avec accès extérieur et parking. Standard (non confirmé) : +34 956 202 452",
+        "de": "Öffentliches Krankenhaus (SAS). Notaufnahme im Erdgeschoss mit eigenem Eingang und Parkplatz. Zentrale (unbestätigt): +34 956 202 452"
+      }
+    },
+    {
+      "nombre": {
+        "es": "Centro de Salud Dr. Joaquín Pece (La Ardila)",
+        "en": "Dr. Joaquín Pece Health Centre (La Ardila)",
+        "fr": "Centre de santé Dr. Joaquín Pece (La Ardila)",
+        "de": "Gesundheitszentrum Dr. Joaquín Pece (La Ardila)"
+      },
+      "tipo": "centroSalud",
+      "direccion": "Av. Cornelio Balbo, s/n, 11100 San Fernando",
+      "telefono": "+34 600 147 592",
+      "web": null,
+      "horario": {
+        "es": "L-V 8:00-20:00",
+        "en": "Mon–Fri 8:00-20:00",
+        "fr": "Lun–Ven 8:00-20:00",
+        "de": "Mo–Fr 8:00-20:00"
+      },
+      "distanciaKm": 1.5,
+      "nota": {
+        "es": "El centro de salud más cercano a Bahía Sur. Citas: Salud Responde +34 955 545 060",
+        "en": "The closest health centre to Bahía Sur. Appointments: Salud Responde +34 955 545 060",
+        "fr": "Le centre de santé le plus proche de Bahía Sur. Rendez-vous : Salud Responde +34 955 545 060",
+        "de": "Das nächste Gesundheitszentrum zu Bahía Sur. Termine: Salud Responde +34 955 545 060"
+      }
+    },
+    {
+      "nombre": {
+        "es": "Centro de Salud Dr. Cayetano Roldán",
+        "en": "Dr. Cayetano Roldán Health Centre",
+        "fr": "Centre de santé Dr. Cayetano Roldán",
+        "de": "Gesundheitszentrum Dr. Cayetano Roldán"
+      },
+      "tipo": "centroSalud",
+      "direccion": "Av. del Cid, 1, 11100 San Fernando",
+      "telefono": "+34 600 147 670",
+      "web": "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/el-sas/servicios-y-centros/informacion-por-centros/25547",
+      "horario": {
+        "es": "L-V 8:00-20:00",
+        "en": "Mon–Fri 8:00-20:00",
+        "fr": "Lun–Ven 8:00-20:00",
+        "de": "Mo–Fr 8:00-20:00"
+      },
+      "distanciaKm": 1.7,
+      "nota": null
+    },
+    {
+      "nombre": {
+        "es": "Centro de Salud Rodríguez Arias",
+        "en": "Rodríguez Arias Health Centre",
+        "fr": "Centre de santé Rodríguez Arias",
+        "de": "Gesundheitszentrum Rodríguez Arias"
+      },
+      "tipo": "centroSalud",
+      "direccion": "Plaza General Rodríguez de Arias, s/n, 11100 San Fernando",
+      "telefono": "+34 600 144 596",
+      "web": null,
+      "horario": {
+        "es": "L-V 8:00-20:00",
+        "en": "Mon–Fri 8:00-20:00",
+        "fr": "Lun–Ven 8:00-20:00",
+        "de": "Mo–Fr 8:00-20:00"
+      },
+      "distanciaKm": 1.4,
+      "nota": null
+    },
+    {
+      "nombre": {
+        "es": "Policía Local de San Fernando",
+        "en": "San Fernando Local Police",
+        "fr": "Police locale de San Fernando",
+        "de": "Stadtpolizei San Fernando"
+      },
+      "tipo": "policia",
+      "direccion": "Av. San Juan Bosco, s/n, 11100 San Fernando",
+      "telefono": "092",
+      "web": null,
+      "distanciaKm": 1.7,
+      "nota": {
+        "es": "También +34 956 942 970. Atención al público L-V 9:00-13:30",
+        "en": "Also +34 956 942 970. Public desk Mon–Fri 9:00-13:30",
+        "fr": "Aussi +34 956 942 970. Accueil Lun–Ven 9h00-13h30",
+        "de": "Auch +34 956 942 970. Publikumsverkehr Mo–Fr 9:00-13:30"
+      }
+    },
+    {
+      "nombre": {
+        "es": "Policía Nacional · Comisaría de San Fernando",
+        "en": "National Police · San Fernando station",
+        "fr": "Police nationale · Commissariat de San Fernando",
+        "de": "Nationalpolizei · Kommissariat San Fernando"
+      },
+      "tipo": "policia",
+      "direccion": null,
+      "telefono": "091",
+      "web": null,
+      "nota": {
+        "es": "También +34 956 882 020. Dirección pendiente de confirmar",
+        "en": "Also +34 956 882 020. Address to be confirmed",
+        "fr": "Aussi +34 956 882 020. Adresse à confirmer",
+        "de": "Auch +34 956 882 020. Adresse noch zu bestätigen"
+      },
+      "sinVerificar": true
+    },
+    {
+      "nombre": {
+        "es": "Guardia Civil",
+        "en": "Guardia Civil",
+        "fr": "Guardia Civil",
+        "de": "Guardia Civil"
+      },
+      "tipo": "policia",
+      "direccion": "Puesto de Puerto Real: C/ Amargura, 103, 11510 Puerto Real",
+      "telefono": "062",
+      "web": "https://web.guardiacivil.es",
+      "nota": {
+        "es": "No hay puesto en San Fernando. Puerto Real: +34 956 804 056 · Comandancia de Cádiz: +34 956 293 408",
+        "en": "There is no post in San Fernando. Puerto Real: +34 956 804 056 · Cádiz headquarters: +34 956 293 408",
+        "fr": "Pas de poste à San Fernando. Puerto Real : +34 956 804 056 · Commandement de Cadix : +34 956 293 408",
+        "de": "Kein Posten in San Fernando. Puerto Real: +34 956 804 056 · Kommandantur Cádiz: +34 956 293 408"
+      }
+    },
+    {
+      "nombre": {
+        "es": "Protección Civil San Fernando",
+        "en": "San Fernando Civil Protection",
+        "fr": "Protection civile de San Fernando",
+        "de": "Zivilschutz San Fernando"
+      },
+      "tipo": "proteccionCivil",
+      "direccion": "Av. San Juan Bosco, s/n, 11100 San Fernando",
+      "telefono": "+34 956 944 244",
+      "web": null,
+      "distanciaKm": 1.7,
+      "nota": {
+        "es": "También +34 956 944 245. Sede pendiente de confirmar",
+        "en": "Also +34 956 944 245. Premises to be confirmed",
+        "fr": "Aussi +34 956 944 245. Siège à confirmer",
+        "de": "Auch +34 956 944 245. Standort noch zu bestätigen"
+      },
+      "sinVerificar": true
+    },
+    {
+      "nombre": {
+        "es": "Cruz Roja · Asamblea Local de San Fernando",
+        "en": "Red Cross · San Fernando local branch",
+        "fr": "Croix-Rouge · Assemblée locale de San Fernando",
+        "de": "Rotes Kreuz · Ortsverband San Fernando"
+      },
+      "tipo": "cruzRoja",
+      "direccion": "Salina La Magdalena, s/n, 11100 San Fernando",
+      "telefono": "+34 956 885 852",
+      "web": "https://www.cruzroja.es",
+      "nota": null
+    },
+    {
+      "nombre": {
+        "es": "Farmacia Las Torres (la más cercana a Bahía Sur)",
+        "en": "Las Torres Pharmacy (closest to Bahía Sur)",
+        "fr": "Pharmacie Las Torres (la plus proche de Bahía Sur)",
+        "de": "Apotheke Las Torres (die nächste zu Bahía Sur)"
+      },
+      "tipo": "farmacia",
+      "direccion": "Av. Reyes Católicos, 24, 11100 San Fernando",
+      "telefono": "+34 956 890 108",
+      "web": "https://lastorresfarmacia.com",
+      "horario": {
+        "es": "L-V 8:30-22:00; S 9:00-22:00; D 10:00-14:30",
+        "en": "Mon–Fri 8:30-22:00; Satat 9:00-22:00; Sun 10:00-14:30",
+        "fr": "Lun–Ven 8:30-22:00; Samam 9:00-22:00; Dim 10:00-14:30",
+        "de": "Mo–Fr 8:30-22:00; Saa 9:00-22:00; So 10:00-14:30"
+      },
+      "distanciaKm": 0.9,
+      "nota": null
+    },
+    {
+      "nombre": {
+        "es": "Farmacias de guardia (Colegio de Farmacéuticos de Cádiz)",
+        "en": "Duty pharmacies (Cádiz Pharmacists' Association)",
+        "fr": "Pharmacies de garde (Ordre des pharmaciens de Cadix)",
+        "de": "Notdienst-Apotheken (Apothekerkammer Cádiz)"
+      },
+      "tipo": "farmacia",
+      "direccion": null,
+      "telefono": null,
+      "web": "https://www.cofcadiz.es/farmacias-de-guardia-abiertas/",
+      "nota": {
+        "es": "Buscador oficial de las farmacias abiertas ahora mismo",
+        "en": "Official search of the pharmacies open right now",
+        "fr": "Recherche officielle des pharmacies ouvertes en ce moment",
+        "de": "Offizielle Suche der gerade geöffneten Apotheken"
+      }
+    }
   ],
-  "veterinarias": []
+  "veterinarias": [
+    {
+      "nombre": "Clínica Veterinaria Ávila San Fernando",
+      "direccion": "Av. Almirante León Herrero, 5, 11100 San Fernando",
+      "telefono": "+34 956 266 788",
+      "web": "https://clinicasavila.com",
+      "horario": {
+        "es": "L-V 9:00-20:00; S 9:00-14:00",
+        "en": "Mon–Fri 9:00-20:00; Satat 9:00-14:00",
+        "fr": "Lun–Ven 9:00-20:00; Samam 9:00-14:00",
+        "de": "Mo–Fr 9:00-20:00; Saa 9:00-14:00"
+      },
+      "urgencias24h": false,
+      "distanciaKm": 1.0,
+      "nota": {
+        "es": "Sin urgencias en San Fernando: las urgencias 24 h del grupo están en el Hospital Ávila de El Puerto (+34 956 870 717). Citas por WhatsApp +34 616 775 963",
+        "en": "No emergencies in San Fernando: the group's 24 h emergencies are at Hospital Ávila in El Puerto (+34 956 870 717). Appointments by WhatsApp +34 616 775 963",
+        "fr": "Pas d'urgences à San Fernando : les urgences 24 h du groupe sont à l'hôpital Ávila d'El Puerto (+34 956 870 717). Rendez-vous par WhatsApp +34 616 775 963",
+        "de": "Keine Notfälle in San Fernando: der 24-h-Notdienst der Gruppe ist im Hospital Ávila in El Puerto (+34 956 870 717). Termine per WhatsApp +34 616 775 963"
+      },
+      "sinVerificar": false
+    },
+    {
+      "nombre": "Clínica Veterinaria Islavet",
+      "direccion": "Av. Ronda del Estero, 63, 11100 San Fernando",
+      "telefono": "+34 669 599 071",
+      "web": "https://www.clinicaveterinariaislavet.com",
+      "horario": {
+        "es": "L-V 9:00-14:00 y 17:00-20:00; S 10:00-14:00",
+        "en": "Mon–Fri 9:00-14:00 and 17:00-20:00; Satat 10:00-14:00",
+        "fr": "Lun–Ven 9:00-14:00 et 17:00-20:00; Samam 10:00-14:00",
+        "de": "Mo–Fr 9:00-14:00 und 17:00-20:00; Saa 10:00-14:00"
+      },
+      "urgencias24h": false,
+      "distanciaKm": 1.8,
+      "nota": null,
+      "sinVerificar": false
+    },
+    {
+      "nombre": "Claravet Veterinaria",
+      "direccion": "C/ Poeta Vicente Aleixandre, 6, 11100 San Fernando",
+      "telefono": "+34 856 525 983",
+      "web": "https://claravetveterinaria.com",
+      "horario": {
+        "es": "L, X, V 10-14 y 18-21; M, J 10-21; S 11-14",
+        "en": "Mon, Wed, Fri 10-14 and 18-21; Tue, Thu 10-21; Satat 11-14",
+        "fr": "Lun, Mer, Ven 10-14 et 18-21; Mar, Jeu 10-21; Samam 11-14",
+        "de": "Mo, Mi, Fr 10-14 und 18-21; Soi, Do 10-21; Saa 11-14"
+      },
+      "urgencias24h": false,
+      "distanciaKm": null,
+      "nota": null,
+      "sinVerificar": false,
+      "telefono2": "+34 722 387 509"
+    },
+    {
+      "nombre": "Clínica Veterinaria Asis",
+      "direccion": "C/ José López Rodríguez, 11, bajo, 11100 San Fernando",
+      "telefono": "+34 956 889 125",
+      "web": null,
+      "horario": {
+        "es": "L-V 9:30-19:00; S 11:00-13:00",
+        "en": "Mon–Fri 9:30-19:00; Satat 11:00-13:00",
+        "fr": "Lun–Ven 9:30-19:00; Samam 11:00-13:00",
+        "de": "Mo–Fr 9:30-19:00; Saa 11:00-13:00"
+      },
+      "urgencias24h": false,
+      "distanciaKm": 1.1,
+      "nota": {
+        "es": "Datos de directorio, pendientes de confirmar por teléfono",
+        "en": "Directory data, to be confirmed by phone",
+        "fr": "Données d'annuaire, à confirmer par téléphone",
+        "de": "Verzeichnisdaten, telefonisch noch zu bestätigen"
+      },
+      "sinVerificar": true,
+      "telefono2": "+34 689 644 846"
+    },
+    {
+      "nombre": "Clínica Veterinaria Parque",
+      "direccion": "C/ Arenal, 1, 11100 San Fernando",
+      "telefono": "+34 956 887 275",
+      "web": null,
+      "horario": {
+        "es": "L-V 10-14 y 18-21; S 11-13",
+        "en": "Mon–Fri 10-14 and 18-21; Satat 11-13",
+        "fr": "Lun–Ven 10-14 et 18-21; Samam 11-13",
+        "de": "Mo–Fr 10-14 und 18-21; Saa 11-13"
+      },
+      "urgencias24h": false,
+      "distanciaKm": 1.0,
+      "nota": {
+        "es": "Datos de directorio, pendientes de confirmar por teléfono",
+        "en": "Directory data, to be confirmed by phone",
+        "fr": "Données d'annuaire, à confirmer par téléphone",
+        "de": "Verzeichnisdaten, telefonisch noch zu bestätigen"
+      },
+      "sinVerificar": true
+    },
+    {
+      "nombre": "Clínica Veterinaria Francisco Guerrero",
+      "direccion": "C/ Hermanos Laulhé, 8 (detrás del Ayuntamiento), 11100 San Fernando",
+      "telefono": "+34 956 897 303",
+      "web": null,
+      "horario": {
+        "es": "L-V 10-13",
+        "en": "Mon–Fri 10-13",
+        "fr": "Lun–Ven 10-13",
+        "de": "Mo–Fr 10-13"
+      },
+      "urgencias24h": false,
+      "distanciaKm": 1.1,
+      "nota": {
+        "es": "Datos de directorio, pendientes de confirmar por teléfono",
+        "en": "Directory data, to be confirmed by phone",
+        "fr": "Données d'annuaire, à confirmer par téléphone",
+        "de": "Verzeichnisdaten, telefonisch noch zu bestätigen"
+      },
+      "sinVerificar": true
+    },
+    {
+      "nombre": "Clínica Veterinaria La Casería",
+      "direccion": "C/ Santo Ángel, 16, 11100 San Fernando",
+      "telefono": "+34 856 901 358",
+      "web": null,
+      "horario": {
+        "es": "L-V 9:30-19:30; S 11-13",
+        "en": "Mon–Fri 9:30-19:30; Satat 11-13",
+        "fr": "Lun–Ven 9:30-19:30; Samam 11-13",
+        "de": "Mo–Fr 9:30-19:30; Saa 11-13"
+      },
+      "urgencias24h": false,
+      "distanciaKm": 1.5,
+      "nota": {
+        "es": "Datos de directorio, pendientes de confirmar por teléfono",
+        "en": "Directory data, to be confirmed by phone",
+        "fr": "Données d'annuaire, à confirmer par téléphone",
+        "de": "Verzeichnisdaten, telefonisch noch zu bestätigen"
+      },
+      "sinVerificar": true
+    },
+    {
+      "nombre": "Clínica Veterinaria Los Olivos",
+      "direccion": "C/ José Ramos Borrero, 12, 11100 San Fernando",
+      "telefono": "+34 639 785 383",
+      "web": null,
+      "horario": null,
+      "urgencias24h": false,
+      "distanciaKm": 1.9,
+      "nota": {
+        "es": "Datos de directorio, pendientes de confirmar por teléfono",
+        "en": "Directory data, to be confirmed by phone",
+        "fr": "Données d'annuaire, à confirmer par téléphone",
+        "de": "Verzeichnisdaten, telefonisch noch zu bestätigen"
+      },
+      "sinVerificar": true
+    },
+    {
+      "nombre": "El Arenal (clínica veterinaria)",
+      "direccion": "C/ Almirante León Herrero, 4, 11100 San Fernando",
+      "telefono": "+34 956 895 770",
+      "web": null,
+      "horario": null,
+      "urgencias24h": false,
+      "distanciaKm": 1.1,
+      "nota": {
+        "es": "Datos de directorio, pendientes de confirmar por teléfono",
+        "en": "Directory data, to be confirmed by phone",
+        "fr": "Données d'annuaire, à confirmer par téléphone",
+        "de": "Verzeichnisdaten, telefonisch noch zu bestätigen"
+      },
+      "sinVerificar": true
+    },
+    {
+      "nombre": "Argos Centro Veterinario-Peluquería",
+      "direccion": "C/ San Ignacio, 11100 San Fernando",
+      "telefono": "+34 956 590 220",
+      "web": null,
+      "horario": null,
+      "urgencias24h": false,
+      "distanciaKm": 0.9,
+      "nota": {
+        "es": "Datos de directorio, pendientes de confirmar por teléfono",
+        "en": "Directory data, to be confirmed by phone",
+        "fr": "Données d'annuaire, à confirmer par téléphone",
+        "de": "Verzeichnisdaten, telefonisch noch zu bestätigen"
+      },
+      "sinVerificar": true
+    },
+    {
+      "nombre": "Centro Veterinario San Antón",
+      "direccion": "C/ Pizarro, 1, 11100 San Fernando",
+      "telefono": "+34 956 897 102",
+      "web": null,
+      "horario": null,
+      "urgencias24h": false,
+      "distanciaKm": 1.5,
+      "nota": {
+        "es": "Datos de directorio, pendientes de confirmar por teléfono",
+        "en": "Directory data, to be confirmed by phone",
+        "fr": "Données d'annuaire, à confirmer par téléphone",
+        "de": "Verzeichnisdaten, telefonisch noch zu bestätigen"
+      },
+      "sinVerificar": true
+    },
+    {
+      "nombre": "La Fauna",
+      "direccion": "C/ Colegio Naval Sacramento, 10, 11100 San Fernando",
+      "telefono": "+34 956 591 515",
+      "web": null,
+      "horario": null,
+      "urgencias24h": false,
+      "distanciaKm": 1.2,
+      "nota": {
+        "es": "Datos de directorio, pendientes de confirmar por teléfono",
+        "en": "Directory data, to be confirmed by phone",
+        "fr": "Données d'annuaire, à confirmer par téléphone",
+        "de": "Verzeichnisdaten, telefonisch noch zu bestätigen"
+      },
+      "sinVerificar": true
+    },
+    {
+      "nombre": "C. Veterinaria La Noria",
+      "direccion": "Urb. La Noria, bl. 2, loc. 14, 11100 San Fernando",
+      "telefono": "+34 956 486 969",
+      "web": null,
+      "horario": null,
+      "urgencias24h": false,
+      "distanciaKm": null,
+      "nota": {
+        "es": "Datos de directorio, pendientes de confirmar por teléfono",
+        "en": "Directory data, to be confirmed by phone",
+        "fr": "Données d'annuaire, à confirmer par téléphone",
+        "de": "Verzeichnisdaten, telefonisch noch zu bestätigen"
+      },
+      "sinVerificar": true
+    },
+    {
+      "nombre": "Clinicanimal",
+      "direccion": "C/ del Calamar, 26, Pol. Ind. Tres Caminos, 11510 Puerto Real",
+      "telefono": null,
+      "web": null,
+      "horario": {
+        "es": "L-V 11-19",
+        "en": "Mon–Fri 11-19",
+        "fr": "Lun–Ven 11-19",
+        "de": "Mo–Fr 11-19"
+      },
+      "urgencias24h": false,
+      "distanciaKm": 3.6,
+      "nota": {
+        "es": "Datos de directorio, pendientes de confirmar por teléfono",
+        "en": "Directory data, to be confirmed by phone",
+        "fr": "Données d'annuaire, à confirmer par téléphone",
+        "de": "Verzeichnisdaten, telefonisch noch zu bestätigen"
+      },
+      "sinVerificar": true
+    },
+    {
+      "nombre": "Centro Veterinario Vetercosta (Chiclana)",
+      "direccion": "Ctra. Pinar de los Franceses, 6, 11130 Chiclana de la Frontera",
+      "telefono": "+34 669 801 547",
+      "web": "https://vetercosta.es",
+      "horario": {
+        "es": "L-V 9:30-20:00; S 10-14 y 17-20",
+        "en": "Mon–Fri 9:30-20:00; Satat 10-14 and 17-20",
+        "fr": "Lun–Ven 9:30-20:00; Samam 10-14 et 17-20",
+        "de": "Mo–Fr 9:30-20:00; Saa 10-14 und 17-20"
+      },
+      "urgencias24h": true,
+      "distanciaKm": 6.7,
+      "nota": {
+        "es": "Urgencias 24/7 según su web",
+        "en": "24/7 emergencies according to its website",
+        "fr": "Urgences 24h/24 selon son site",
+        "de": "Notdienst 24/7 laut eigener Website"
+      },
+      "sinVerificar": false,
+      "telefono2": "+34 956 534 636",
+      "telefonoEtiqueta": "urgencias"
+    },
+    {
+      "nombre": "Clínica Veterinaria Cuatropatas (Puerto Real)",
+      "direccion": "Ctra. de Circunvalación, 11510 Puerto Real",
+      "telefono": "+34 956 830 268",
+      "web": null,
+      "horario": {
+        "es": "L-V 10-13:30 y 17-20:30; S 10-13:30",
+        "en": "Mon–Fri 10-13:30 and 17-20:30; Satat 10-13:30",
+        "fr": "Lun–Ven 10-13:30 et 17-20:30; Samam 10-13:30",
+        "de": "Mo–Fr 10-13:30 und 17-20:30; Saa 10-13:30"
+      },
+      "urgencias24h": true,
+      "distanciaKm": 7.0,
+      "nota": {
+        "es": "Urgencias 24 h solo según un directorio; pendiente de confirmar",
+        "en": "24 h emergencies only according to a directory; to be confirmed",
+        "fr": "Urgences 24 h seulement selon un annuaire ; à confirmer",
+        "de": "24-h-Notdienst nur laut Verzeichnis; noch zu bestätigen"
+      },
+      "sinVerificar": true,
+      "telefono2": "+34 630 440 482"
+    },
+    {
+      "nombre": "Clínica Veterinaria Alora (Chiclana)",
+      "direccion": "C/ La Vid, 12, 11130 Chiclana de la Frontera",
+      "telefono": "+34 640 763 668",
+      "web": "https://www.cvetalora.com",
+      "horario": {
+        "es": "L, J 9:30-15 y 17-20:30; M, X, V 9:30-15; S 10-13:30",
+        "en": "Mon, Thu 9:30-15 and 17-20:30; Tue, Wed, Fri 9:30-15; Satat 10-13:30",
+        "fr": "Lun, Jeu 9:30-15 et 17-20:30; Mar, Mer, Ven 9:30-15; Samam 10-13:30",
+        "de": "Mo, Do 9:30-15 und 17-20:30; Soi, Mi, Fr 9:30-15; Saa 10-13:30"
+      },
+      "urgencias24h": false,
+      "distanciaKm": 7.0,
+      "nota": {
+        "es": "Su web anuncia atención 7 días a cualquier hora, sin decir 24 h expresamente",
+        "en": "Its website advertises care 7 days a week at any hour, without stating 24 h explicitly",
+        "fr": "Son site annonce une prise en charge 7j/7 à toute heure, sans mentionner 24 h",
+        "de": "Website wirbt mit Betreuung 7 Tage rund um die Uhr, ohne ausdrücklich 24 h zu nennen"
+      },
+      "sinVerificar": false,
+      "telefono2": "+34 956 908 624",
+      "telefonoEtiqueta": "urgencias"
+    },
+    {
+      "nombre": "Centro Veterinario Animalia (Chiclana)",
+      "direccion": "Ctra. de la Barrosa, Apartaclub La Barrosa, loc. 4-5, 11130 Chiclana de la Frontera",
+      "telefono": "+34 722 200 044",
+      "web": "https://centroveterinarioanimalia.es",
+      "horario": {
+        "es": "9:00-20:30 continuo",
+        "en": "9:00-20:30 non-stop",
+        "fr": "9:00-20:30 en continu",
+        "de": "9:00-20:30 durchgehend"
+      },
+      "urgencias24h": true,
+      "distanciaKm": 9.8,
+      "nota": {
+        "es": "Urgencias 24 h según su web",
+        "en": "24 h emergencies according to its website",
+        "fr": "Urgences 24 h selon son site",
+        "de": "Notdienst 24 h laut eigener Website"
+      },
+      "sinVerificar": false,
+      "telefono2": "+34 856 101 157",
+      "telefonoEtiqueta": "urgencias"
+    },
+    {
+      "nombre": "Centro Veterinario Nueva Tavira (Cádiz)",
+      "direccion": "C/ José de Dios, 11, 11001 Cádiz",
+      "telefono": "+34 619 604 592",
+      "web": null,
+      "horario": null,
+      "urgencias24h": true,
+      "distanciaKm": 10.4,
+      "nota": {
+        "es": "«24 h, 365 días» solo según un directorio; pendiente de confirmar",
+        "en": "“24 h, 365 days” only according to a directory; to be confirmed",
+        "fr": "« 24 h, 365 jours » seulement selon un annuaire ; à confirmer",
+        "de": "„24 h, 365 Tage“ nur laut Verzeichnis; noch zu bestätigen"
+      },
+      "sinVerificar": true,
+      "telefono2": "+34 956 210 770",
+      "telefonoEtiqueta": "urgencias"
+    },
+    {
+      "nombre": "Hospital Veterinario Ávila El Puerto",
+      "direccion": "C.C. Bahía Mar, 11500 El Puerto de Santa María",
+      "telefono": "+34 956 870 717",
+      "web": "https://clinicasavila.com",
+      "horario": {
+        "es": "Consultas L-V 9-21, S 9-14; urgencias y hospitalización 24h/365",
+        "en": "Consultations Mon–Fri 9-21, Sat 9-14; emergencies and hospitalisation 24h/365",
+        "fr": "Consultations Lun–Ven 9-21, Sam 9-14; urgences et hospitalisation 24h/365",
+        "de": "Sprechstunde Mo–Fr 9-21, Sa 9-14; Notfälle und stationäre Aufnahme 24h/365"
+      },
+      "urgencias24h": true,
+      "distanciaKm": 13.5,
+      "nota": {
+        "es": "Único hospital veterinario 24 h con hospitalización confirmado en web propia; centraliza las urgencias de Ávila San Fernando, Puerto Real y Chiclana",
+        "en": "The only 24 h veterinary hospital with hospitalisation confirmed on its own website; it centralises the emergencies of Ávila San Fernando, Puerto Real and Chiclana",
+        "fr": "Seul hôpital vétérinaire 24 h avec hospitalisation confirmé sur son propre site ; il centralise les urgences d'Ávila San Fernando, Puerto Real et Chiclana",
+        "de": "Einziges 24-h-Tierkrankenhaus mit stationärer Aufnahme, auf eigener Website bestätigt; bündelt die Notfälle von Ávila San Fernando, Puerto Real und Chiclana"
+      },
+      "sinVerificar": false
+    }
+  ]
 }

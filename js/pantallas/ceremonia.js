@@ -3,6 +3,7 @@ import { t, idiomaActual } from "../i18n.js";
 import { el, formatoDia } from "../ui.js";
 import { cargarLugares, lugarPorNombre, botonesNavegacion } from "../navegacion.js";
 import { fechaEnEspana } from "../estado.js";
+import { texto } from "../texto.js";
 
 let lugaresListos = false;
 
@@ -20,8 +21,8 @@ export function tarjetaCeremonia(ctx) {
     const lugar = lugarPorNombre(a.lugar);
     return el("div", { style: { marginTop: "0.5rem" } },
       el("div", { class: "secundario-texto" }, etiqueta),
-      el("div", { class: "guia" }, formatoDia(a.dia, idioma), " · ", a.hora, " · ", lugar ? lugar.nombre : a.lugar),
-      lugar ? el("div", { style: { marginTop: "0.3rem" } }, botonesNavegacion(lugar.lat, lugar.lng, lugar.nombre)) : null,
+      el("div", { class: "guia" }, formatoDia(a.dia, idioma), " · ", a.hora, " · ", lugar ? texto(lugar.nombre) : a.lugar),
+      lugar ? el("div", { style: { marginTop: "0.3rem" } }, botonesNavegacion(lugar.lat, lugar.lng, texto(lugar.nombre))) : null,
     );
   };
   return el("div", { class: "tarjeta", style: { borderLeft: "6px solid var(--amarillo)" } },

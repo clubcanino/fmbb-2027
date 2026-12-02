@@ -1,6 +1,7 @@
 // Ayuntamiento de San Fernando (#/ayuntamiento): web oficial, Turismo, Deportes y Ciudad Deportiva Bahía Sur (datos/viajes.json → ayuntamiento).
 import { t } from "../i18n.js";
 import { el, montar, titulo } from "../ui.js";
+import { texto } from "../texto.js";
 
 let cache = null;
 async function cargar() {
@@ -29,6 +30,6 @@ export function pantallaAyuntamiento(raiz, ctx) {
       ay.ciudadDeportiva ? boton(ay.ciudadDeportiva, "🏟️ " + t("ayuntamiento.ciudadDeportiva")) : null,
       ay.telefonoDeportes ? boton(tel(ay.telefonoDeportes), "📞 " + t("viajes.deportes") + " · " + ay.telefonoDeportes) : null,
     ),
-    ay.nota ? el("p", { class: "secundario-texto" }, ay.nota) : null,
+    ay.nota ? el("p", { class: "secundario-texto" }, texto(ay.nota)) : null,
   );
 }

@@ -19,7 +19,7 @@ test("salud: urgencias y veterinarias con teléfono y enlaces seguros", () => {
   assert.ok(s.urgencias.some((u) => u.telefono === "112"));
   for (const u of [...s.urgencias, ...s.veterinarias]) {
     assert.ok(u.nombre, "nombre");
-    if (u.telefono) assert.match(String(u.telefono).replace(/[\s+]/g, ""), /^\d{3,12}$/, `${u.nombre}: teléfono`);
+    for (const k of ["telefono", "telefono2"]) if (u[k]) assert.match(String(u[k]).replace(/[\s+]/g, ""), /^\d{3,12}$/, `${u.nombre}: ${k}`);
     if (u.web) assert.match(u.web, /^https:\/\//, `${u.nombre}: web`);
   }
 });

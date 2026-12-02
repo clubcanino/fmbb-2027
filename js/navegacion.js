@@ -1,6 +1,7 @@
 // Enlaces para que las aplicaciones de navegación lleven al usuario a un sitio.
 import { t } from "./i18n.js";
 import { el } from "./ui.js";
+import { texto } from "./texto.js";
 
 export function enlacesNavegacion(lat, lng, nombre = "") {
   const q = `${Number(lat).toFixed(6)},${Number(lng).toFixed(6)}`;
@@ -22,7 +23,7 @@ const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toL
 export function lugarPorNombre(texto) {
   if (!lugares) return null;
   const n = norm(texto);
-  return lugares.find((l) => norm(l.nombre) === n || (l.alias || []).some((a) => norm(a) === n || n.includes(norm(a)))) || null;
+  return lugares.find((l) => norm(texto(l.nombre, "es")) === n || (l.alias || []).some((a) => norm(a) === n || n.includes(norm(a)))) || null;
 }
 
 export function botonesNavegacion(lat, lng, nombre) {

@@ -3,7 +3,12 @@
   "alojamientos": [
     {
       "nombre": "Hotel Bahía Sur",
-      "tipo": "Hotel 4*",
+      "tipo": {
+        "es": "Hotel 4*",
+        "en": "4-star hotel",
+        "fr": "Hôtel 4*",
+        "de": "4-Sterne-Hotel"
+      },
       "zona": "bahiaSur",
       "direccion": "Centro Comercial Bahía Sur, Avda. Caño Herrera s/n, San Fernando",
       "telefono": "956880086",
@@ -11,14 +16,24 @@
       "email": "reservas@hotelbahiasur.com",
       "web": "https://www.hotelbahiasur.com",
       "reserva": null,
-      "nota": "En el propio recinto, encima del centro comercial. Reservas directas con el hotel indicando «FMBB 2027 / CEPPB».",
+      "nota": {
+        "es": "En el propio recinto, encima del centro comercial. Reservas directas con el hotel indicando «FMBB 2027 / CEPPB».",
+        "en": "Right at the venue, above the shopping centre. Book directly with the hotel quoting “FMBB 2027 / CEPPB”.",
+        "fr": "Sur le site même, au-dessus du centre commercial. Réservation directe auprès de l'hôtel en indiquant « FMBB 2027 / CEPPB ».",
+        "de": "Direkt am Gelände, über dem Einkaufszentrum. Direkt beim Hotel buchen mit dem Hinweis „FMBB 2027 / CEPPB“."
+      },
       "acuerdo": true,
       "lat": 36.47063,
       "lng": -6.21047
     },
     {
       "nombre": "Apartamentos BS · Bahía Sur",
-      "tipo": "Apartamentos turísticos",
+      "tipo": {
+        "es": "Apartamentos turísticos",
+        "en": "Holiday apartments",
+        "fr": "Appartements touristiques",
+        "de": "Ferienwohnungen"
+      },
       "zona": "bahiaSur",
       "direccion": "Bahía Sur, San Fernando",
       "telefono": null,
@@ -26,22 +41,42 @@
       "email": null,
       "web": null,
       "reserva": null,
-      "nota": "Apartamentos junto al recinto. Contacto pendiente de confirmar.",
+      "nota": {
+        "es": "Apartamentos junto al recinto. Contacto pendiente de confirmar.",
+        "en": "Apartments next to the venue. Contact to be confirmed.",
+        "fr": "Appartements à côté du site. Contact à confirmer.",
+        "de": "Apartments neben dem Gelände. Kontakt noch zu bestätigen."
+      },
       "acuerdo": true,
       "lat": 36.4706,
       "lng": -6.2105
     },
     {
       "nombre": "Hotel Salymar",
-      "tipo": "Hotel",
+      "tipo": {
+        "es": "Hotel",
+        "en": "Hotel",
+        "fr": "Hôtel",
+        "de": "Hotel"
+      },
       "zona": "fuera",
-      "direccion": "Calle Real, 32, San Fernando (centro)",
+      "direccion": {
+        "es": "Calle Real, 32, San Fernando (centro)",
+        "en": "Calle Real, 32, San Fernando (town centre)",
+        "fr": "Calle Real, 32, San Fernando (centre-ville)",
+        "de": "Calle Real, 32, San Fernando (Stadtmitte)"
+      },
       "telefono": "956802260",
       "whatsapp": null,
       "email": null,
       "web": "https://www.hotelsalymar.com",
       "reserva": null,
-      "nota": "En el centro de San Fernando, en la calle Real. Reservas directas con el hotel indicando «FMBB 2027 / CEPPB».",
+      "nota": {
+        "es": "En el centro de San Fernando, en la calle Real. Reservas directas con el hotel indicando «FMBB 2027 / CEPPB».",
+        "en": "In the centre of San Fernando, on Calle Real. Book directly with the hotel quoting “FMBB 2027 / CEPPB”.",
+        "fr": "Au centre de San Fernando, rue Real. Réservation directe auprès de l'hôtel en indiquant « FMBB 2027 / CEPPB ».",
+        "de": "Im Zentrum von San Fernando, in der Calle Real. Direkt beim Hotel buchen mit dem Hinweis „FMBB 2027 / CEPPB“."
+      },
       "acuerdo": true,
       "lat": 36.4662494,
       "lng": -6.1962732
