@@ -3,7 +3,7 @@ import { el, montar, titulo } from "../ui.js";
 import { leerParticipantes, leerSorteo, hojaDesdeLibro } from "../importar/leer.js";
 import { revisar, aplicarPlan } from "../importar/revisar.js";
 
-const estado = { participantes: null, sorteo: null, plan: null, pestana: "errores" };
+const estado = { participantes: null, sorteo: null, plan: null, pestana: "errores", fallo: {} };
 let XLSX = null;
 let nombresPais = null;
 
@@ -24,7 +24,8 @@ async function cargarXlsx() {
 
 async function leerArchivo(archivo, tipo, ctx) {
   const X = await cargarXlsx();
-  const libro = X.read(await archivo.arrayBuffer(), { type: "array" });
+  let libro;
+  try { libro = X.read(await archivo.arrayBuffer(), { type: "array" }); } catch { throw new Error(t("admin.noExcel")); }
   const hoja = hojaDesdeLibro(libro, tipo === "participantes" ? "Participantes" : "Sorteo", X);
   if (!hoja.length) throw new Error(t("admin.vacio"));
   const r = tipo === "participantes" ? leerParticipantes(hoja, await cargarNombresPais()) : leerSorteo(hoja);
@@ -33,18 +34,18 @@ async function leerArchivo(archivo, tipo, ctx) {
 
 function selectorArchivo(tipo, ctx, repintar) {
   const input = el("input", { type: "file", accept: ".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
-  const nombre = el("div", { class: "nombre" }, estado[tipo]?.nombre || "");
+  const nombre = el("div", { class: "nombre" }, estado.fallo[tipo] || estado[tipo]?.nombre || "");
   input.addEventListener("change", async () => {
     const archivo = input.files[0];
     if (!archivo) return;
     nombre.textContent = t("admin.leyendo");
     try {
       estado[tipo] = await leerArchivo(archivo, tipo, ctx);
+      delete estado.fallo[tipo];
     } catch (e) {
       console.warn(e);
-      estado[tipo] = null;
-      nombre.textContent = `${t("admin.noExcel")} (${archivo.name})`;
-      return;
+      estado[tipo] = null; // el archivo anterior ya no vale: la revisión se rehace sin él
+      estado.fallo[tipo] = `${e.message} (${archivo.name})`;
     }
     recalcular(ctx);
     repintar();
@@ -70,19 +71,22 @@ function recalcular(ctx) {
   if (estado.plan.errores.length === 0 && estado.pestana === "errores") estado.pestana = "crear";
 }
 
-function describe(item, tipo) {
+function describe(item, tipo, ctx) {
   const d = item.despues || item.antes;
   if (tipo === "binomios") return `${d.disciplinaId} · ${d.dorsal} · ${d.guia} · ${d.perro} (${d.pais})`;
-  return `${d.disciplinaId} · ${t("equipos.dorsal")} ${d.dorsal ?? ""} · ${d.fase || ""} · ${d.dia} ${d.horaPrevista} · ${d.campoId} · #${d.orden}`;
+  const campo = ctx.datos.campos.find((c) => c.id === d.campoId)?.nombre || d.campoId;
+  const dorsal = d.dorsal ?? ctx.datos.binomios.find((b) => b.id === d.binomioId)?.dorsal ?? "";
+  return `${d.disciplinaId} · ${t("equipos.dorsal")} ${dorsal} · ${d.fase || ""} · ${d.dia} ${d.horaPrevista} · ${campo} · #${d.orden}`;
 }
 
-function tablaPlan(plan) {
+function tablaPlan(plan, ctx) {
   const pest = estado.pestana;
-  if (pest === "errores") {
+  if (pest === "errores" || pest === "avisos") {
+    const lista = plan[pest];
     return el("table", { class: "revision" },
-      el("thead", {}, el("tr", {}, el("th", {}, t("admin.fila")), el("th", {}, t("admin.errores")))),
-      el("tbody", {}, plan.errores.length === 0 ? el("tr", {}, el("td", { colspan: 2, class: "vacio" }, "—")) :
-        plan.errores.map((e) => el("tr", {}, el("td", {}, `${t(`admin.${e.origen}`)} · ${e.fila}`), el("td", {}, e.mensaje)))),
+      el("thead", {}, el("tr", {}, el("th", {}, t("admin.fila")), el("th", {}, t(`admin.${pest}`)))),
+      el("tbody", {}, lista.length === 0 ? el("tr", {}, el("td", { colspan: 2, class: "vacio" }, "—")) :
+        lista.map((e) => el("tr", {}, el("td", {}, `${t(`admin.${e.origen}`)} · ${e.fila}`), el("td", {}, e.mensaje)))),
     );
   }
   const filas = [];
@@ -90,8 +94,8 @@ function tablaPlan(plan) {
     for (const item of plan[tipo][pest]) {
       filas.push(el("tr", {},
         el("td", {}, t(`admin.${tipo}`)),
-        el("td", {}, String(item.fila)),
-        el("td", {}, item.campos ? el("span", { class: "antes" }, item.campos.map((c) => `${c}: ${item.antes[c] ?? "—"}`).join(" · ")) : null, describe(item, tipo)),
+        el("td", {}, item.fila != null ? String(item.fila) : "—"),
+        el("td", {}, item.campos ? el("span", { class: "antes" }, item.campos.map((c) => `${c}: ${item.antes[c] ?? "—"}`).join(" · ")) : null, describe(item, tipo, ctx)),
       ));
     }
   }
@@ -117,12 +121,15 @@ export function pantallaAdmin(raiz, ctx) {
     el("div", { class: "tarjeta" }, selectorArchivo("participantes", ctx, repintar), selectorArchivo("sorteo", ctx, repintar)),
     plan ? [
       el("h3", {}, t("admin.revision")),
-      el("div", { class: "resumen" }, ["crear", "cambiar", "igual", "errores"].map((k) => el("button", { class: `cifra ${k}${estado.pestana === k ? " activo" : ""}`, style: { border: estado.pestana === k ? "2px solid var(--oscuro)" : "2px solid transparent", minHeight: "0", borderRadius: "var(--radio)", padding: "0.6rem 0.4rem", background: "var(--blanco)", color: "inherit", fontWeight: "normal" }, onclick: () => { estado.pestana = k; repintar(); } }, el("b", {}, String(plan.resumen[k])), t(`admin.${k}`)))),
-      tablaPlan(plan),
+      plan.resumen.crear + plan.resumen.cambiar + plan.resumen.igual + plan.resumen.errores === 0 ? el("p", { class: "vacio" }, t("admin.nadaQueHacer")) : null,
+      el("div", { class: "resumen" }, ["crear", "cambiar", "igual", "errores", "avisos", "ausentes"].map((k) => el("button", { class: `cifra ${k}${estado.pestana === k ? " activo" : ""}`, style: { border: estado.pestana === k ? "2px solid var(--oscuro)" : "2px solid transparent", minHeight: "0", borderRadius: "var(--radio)", padding: "0.6rem 0.4rem", background: "var(--blanco)", color: "inherit", fontWeight: "normal" }, onclick: () => { estado.pestana = k; repintar(); } }, el("b", {}, String(plan.resumen[k])), t(`admin.${k}`)))),
+      estado.pestana === "ausentes" ? el("p", { class: "secundario-texto" }, t("admin.ausentesAyuda")) : null,
+      tablaPlan(plan, ctx),
       el("div", { class: "acciones" },
         el("button", { disabled: true, title: t("comun.proximamente") }, t("admin.publicar")),
-        el("button", { class: "secundario", onclick: () => descargarJson(ctx), disabled: plan.errores.length > 0 && plan.resumen.crear + plan.resumen.cambiar === 0 }, t("admin.descargar")),
+        el("button", { class: "secundario", onclick: () => descargarJson(ctx), disabled: plan.resumen.crear + plan.resumen.cambiar === 0 }, t("admin.descargar")),
       ),
+      plan.errores.length ? el("p", { class: "secundario-texto" }, t("admin.conErrores")) : null,
       el("p", { class: "secundario-texto" }, t("comun.proximamente")),
     ] : null,
   );

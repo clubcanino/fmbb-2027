@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { revisar, excelDesdeDatos } from "../js/importar/revisar.js";
+import { revisar, excelDesdeDatos, aplicarPlan } from "../js/importar/revisar.js";
 
 const ejemplo = () => JSON.parse(readFileSync(new URL("../datos/ejemplo/nacionales-2027.json", import.meta.url), "utf8"));
 
@@ -13,7 +13,7 @@ test("el mismo Excel que los datos actuales deja todo igual", () => {
   assert.equal(r.binomios.cambiar.length, 0);
   assert.equal(r.binomios.igual.length, d.binomios.length);
   assert.equal(r.salidas.igual.length, d.salidas.length);
-  assert.deepEqual(r.resumen, { crear: 0, cambiar: 0, igual: d.binomios.length + d.salidas.length, errores: 0 });
+  assert.deepEqual(r.resumen, { crear: 0, cambiar: 0, igual: d.binomios.length + d.salidas.length, errores: 0, avisos: 0, ausentes: 0 });
 });
 
 test("cambiar el nombre de un perro es un cambio con el campo señalado", () => {
@@ -46,6 +46,59 @@ test("un sorteo con dorsal inexistente y un campo desconocido son errores con su
   assert.deepEqual(r.errores.map((e) => [e.origen, e.fila]), [["sorteo", 150], ["sorteo", 151]]);
   assert.match(r.errores[0].mensaje, /dorsal 77/);
   assert.match(r.errores[1].mensaje, /Estadio Principal/);
+});
+
+test("mover una salida de día es un cambio, no un duplicado", () => {
+  const d = ejemplo();
+  const x = excelDesdeDatos(d);
+  x.sorteo[0].dia = "2027-02-21";
+  const r = revisar(x, d);
+  assert.equal(r.salidas.crear.length, 0);
+  assert.equal(r.salidas.cambiar.length, 1);
+  assert.deepEqual(r.salidas.cambiar[0].campos, ["dia"]);
+  const r2 = revisar(excelDesdeDatos(aplicarPlan(r, d)), d);
+  assert.equal(r2.salidas.cambiar.length, 1, "aplicarPlan aplica el cambio de día");
+});
+
+test("una categoría del sorteo distinta de la de participantes es un aviso, no un cambio", () => {
+  const d = ejemplo();
+  const x = excelDesdeDatos(d);
+  x.sorteo[0].categoria = "IGP3";
+  const r = revisar(x, d);
+  assert.equal(r.salidas.cambiar.length, 0);
+  assert.equal(r.avisos.length, 1);
+  assert.equal(r.avisos[0].fila, x.sorteo[0].fila);
+});
+
+test("una salida fuera de las fechas del campeonato es un error", () => {
+  const d = ejemplo();
+  const x = excelDesdeDatos(d);
+  x.sorteo[0].dia = "2027-03-01";
+  const r = revisar(x, d);
+  assert.equal(r.errores.length, 1);
+  assert.match(r.errores[0].mensaje, /2027-03-01/);
+});
+
+test("lo que está en la app y no viene en el Excel se lista como ausente y no se borra", () => {
+  const d = ejemplo();
+  const x = excelDesdeDatos(d);
+  const quitado = x.participantes.pop();
+  x.sorteo = x.sorteo.filter((s) => !(s.disciplinaId === quitado.disciplinaId && s.dorsal === quitado.dorsal));
+  const r = revisar(x, d);
+  assert.equal(r.binomios.ausentes.length, 1);
+  assert.ok(r.salidas.ausentes.length >= 1);
+  const despues = aplicarPlan(r, d);
+  assert.equal(despues.binomios.length, d.binomios.length);
+});
+
+test("aplicarPlan no repite ids aunque haya huecos", () => {
+  const d = ejemplo();
+  d.binomios = d.binomios.filter((b) => b.id !== "b010");
+  d.salidas = d.salidas.filter((s) => s.binomioId !== "b010");
+  const x = excelDesdeDatos(d);
+  x.participantes.push({ fila: 50, pais: "PT", disciplinaId: "igp", categoria: "IGP 3", guia: "Guía Nueva", perro: "Perro Nuevo", variedad: null, dorsal: 99 });
+  const despues = aplicarPlan(revisar(x, d), d);
+  assert.equal(new Set(despues.binomios.map((b) => b.id)).size, despues.binomios.length);
 });
 
 test("un dorsal repetido dentro del Excel es error en la segunda fila", () => {

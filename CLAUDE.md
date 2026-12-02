@@ -35,10 +35,13 @@ El dueño del proyecto es Santi, presidente del CEPPB y organizador del Mundial.
 - Diseño: `docs/superpowers/specs/2026-12-02-fmbb-2027-fase1-design.md`. Planes por entrega en `docs/superpowers/plans/`.
 - Fuentes Oswald e Inter en `assets/fuentes/` (woff2 de Fontsource, variables). Iconos de la app en `assets/iconos/` generados del logotipo del campeonato. Plano público: `assets/plano.jpg` (1600 px) a partir de `plano/plano_bahia_sur_ilustrado.jpg`.
 
-## Estado a 2 de diciembre de 2026 · Entrega 1 hecha (pendiente de que Santi la vea)
+## Estado a 2 de diciembre de 2026 · Entrega 1 publicada; entrega 2a (importación de Excel) hecha
 
 - Hecho: app instalable con la marca, cuatro idiomas, las cinco secciones (Ahora con plano y campos, Horarios, Equipos con ficha, Resultados provisionales, Más con plano de servicios, enlaces, avisos e idioma), funciona sin conexión. Todo con datos ficticios de `datos/ejemplo/nacionales-2027.json` (48 binomios, 144 salidas), que traen `demoAhora` para que «Ahora» muestre el sábado 20-02-2027 a las 09:50.
-- Capturas: `docs/capturas/entrega-1/`.
+- Web pública: https://clubcanino.github.io/fmbb-2027/ (GitHub Pages desde `main`, repositorio `clubcanino/fmbb-2027`). Cada `git push` la actualiza en ~2 min: **antes de subir, `npm run huella` y `npm test`**.
+- Entrega 2a: importación de Excel en «Más → Administración» (`js/importar/leer.js`, `revisar.js`, `js/pantallas/admin.js`; SheetJS en `vendor/`, cargado solo ahí). Lee las dos plantillas, enseña crear/cambiar/igual/errores/avisos/ausentes y permite bajar un JSON de prueba. «Publicar» espera a Supabase (entrega 2b). Ver `datos/LEEME.md`.
+- Pendiente de Santi: proyecto de Supabase (`docs/supabase-pasos.md`), corregir `docs/calificaciones-propuesta.md`, un listado real de participantes y sorteo, reparto de campos de febrero.
+- Capturas: `docs/capturas/entrega-1/` y `docs/capturas/entrega-2a/`.
 - Para verla: `npm run servir` y abrir http://localhost:8780/ (en el móvil, misma Wi-Fi: `http://<ip-del-mac>:8780/`).
 - **Antes de publicar o de probar un cambio en el navegador: `npm run huella`.** Escribe en `sw.js` la `VERSION` con la huella de los archivos precacheados; sin eso la prueba `sw.test.mjs` falla y los móviles seguirían con la copia vieja. La app se recarga sola cuando entra una versión nueva.
 - Planos: `assets/plano.jpg` y `plano-movil.jpg` (completo, para «Más») y `plano-deportivo*.jpg` (60 % izquierdo, para «Ahora»). Las coordenadas de campos y puntos son porcentajes sobre cada imagen (las de «Ahora» = las del plano completo ÷ 0,6). La leyenda de zonas de Santi está en `plano/LEEME.md`. Agility en el campo de obediencia y Belleza en la sala de exposición (lila 2) son provisionales.

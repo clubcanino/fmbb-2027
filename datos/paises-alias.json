@@ -1,0 +1,272 @@
+{
+ "ES": [
+  "espana",
+  "spain",
+  "espagne",
+  "spanien",
+  "esp"
+ ],
+ "FR": [
+  "france",
+  "fra"
+ ],
+ "DE": [
+  "germany",
+  "allemagne",
+  "deutschland",
+  "ger",
+  "deu",
+  "alemania"
+ ],
+ "BE": [
+  "belgium",
+  "belgique",
+  "belgien",
+  "bel",
+  "belgie"
+ ],
+ "IT": [
+  "italy",
+  "italie",
+  "italien",
+  "ita"
+ ],
+ "NL": [
+  "netherlands",
+  "holanda",
+  "holland",
+  "pays-bas",
+  "niederlande",
+  "ned",
+  "nld",
+  "the netherlands"
+ ],
+ "PT": [
+  "portugal",
+  "por",
+  "prt"
+ ],
+ "AT": [
+  "austria",
+  "autriche",
+  "osterreich",
+  "aut"
+ ],
+ "CH": [
+  "switzerland",
+  "suisse",
+  "schweiz",
+  "sui",
+  "che",
+  "suiza"
+ ],
+ "FI": [
+  "finland",
+  "finlande",
+  "finnland",
+  "fin"
+ ],
+ "CZ": [
+  "czechia",
+  "czech republic",
+  "republica checa",
+  "tchequie",
+  "tschechien",
+  "cze"
+ ],
+ "HU": [
+  "hungary",
+  "hongrie",
+  "ungarn",
+  "hun"
+ ],
+ "PL": [
+  "poland",
+  "pologne",
+  "polen",
+  "pol"
+ ],
+ "GB": [
+  "uk",
+  "united kingdom",
+  "great britain",
+  "gran bretana",
+  "royaume-uni",
+  "vereinigtes konigreich",
+  "gbr",
+  "england",
+  "inglaterra"
+ ],
+ "US": [
+  "usa",
+  "united states",
+  "estados unidos",
+  "etats-unis",
+  "vereinigte staaten"
+ ],
+ "NO": [
+  "norway",
+  "nor"
+ ],
+ "SE": [
+  "sweden",
+  "swe"
+ ],
+ "DK": [
+  "denmark",
+  "den",
+  "dnk"
+ ],
+ "SI": [
+  "slovenia",
+  "slo",
+  "svn"
+ ],
+ "SK": [
+  "slovakia",
+  "svk"
+ ],
+ "BR": [
+  "brazil",
+  "bra"
+ ],
+ "LU": [
+  "lux"
+ ],
+ "IE": [
+  "ireland",
+  "irl"
+ ],
+ "HR": [
+  "croatia",
+  "cro",
+  "hrv"
+ ],
+ "RO": [
+  "romania",
+  "rou"
+ ],
+ "BG": [
+  "bulgaria",
+  "bul",
+  "bgr"
+ ],
+ "GR": [
+  "greece",
+  "gre",
+  "grc"
+ ],
+ "EE": [
+  "estonia",
+  "est"
+ ],
+ "LV": [
+  "latvia",
+  "lat",
+  "lva"
+ ],
+ "LT": [
+  "lithuania",
+  "ltu"
+ ],
+ "UA": [
+  "ukraine",
+  "ukr"
+ ],
+ "RS": [
+  "serbia",
+  "srb"
+ ],
+ "TR": [
+  "turkey",
+  "turkiye",
+  "tur"
+ ],
+ "IL": [
+  "israel",
+  "isr"
+ ],
+ "CA": [
+  "canada",
+  "can"
+ ],
+ "MX": [
+  "mexico",
+  "mex"
+ ],
+ "AR": [
+  "argentina",
+  "arg"
+ ],
+ "CL": [
+  "chile",
+  "chi",
+  "chl"
+ ],
+ "CO": [
+  "colombia",
+  "col"
+ ],
+ "JP": [
+  "japan",
+  "jpn"
+ ],
+ "KR": [
+  "korea",
+  "south korea",
+  "kor"
+ ],
+ "AU": [
+  "australia",
+  "aus"
+ ],
+ "NZ": [
+  "new zealand",
+  "nzl"
+ ],
+ "ZA": [
+  "south africa",
+  "rsa",
+  "zaf"
+ ],
+ "MA": [
+  "morocco",
+  "mar"
+ ],
+ "AD": [
+  "andorra",
+  "and"
+ ],
+ "MT": [
+  "malta",
+  "mlt"
+ ],
+ "CY": [
+  "cyprus",
+  "cyp"
+ ],
+ "IS": [
+  "iceland",
+  "isl"
+ ],
+ "BY": [
+  "belarus",
+  "blr"
+ ],
+ "RU": [
+  "russia",
+  "rus"
+ ],
+ "BA": [
+  "bosnia",
+  "bih"
+ ],
+ "MK": [
+  "macedonia",
+  "mkd"
+ ],
+ "ME": [
+  "montenegro",
+  "mne"
+ ]
+}
