@@ -57,6 +57,7 @@ async function arrancar() {
     aviso.textContent = t("comun.datosEjemplo");
   }
   const ctx = { datos, ahora, repintar: () => pintar(), textoError: () => t("comun.error") };
+  ctx.recargarDatos = async () => { ctx.datos = await cargarDatos(DATOS_URL, cargadorDatos); pintar(); };
   // Selector de idioma de la cabecera: cambia y repinta sin recargar
   const selector = document.getElementById("selector-idioma");
   selector.value = idiomaActual();

@@ -204,7 +204,20 @@
     "avisos": "Warnings",
     "ausentes": "Missing",
     "ausentesAyuda": "In the app but not in the Excel file. They are not deleted: withdrawals are recorded from administration.",
-    "conErrores": "Rows with errors are left out."
+    "conErrores": "Rows with errors are left out.",
+    "entrar": "Sign in",
+    "correo": "Your email",
+    "enviarEnlace": "Send me the sign-in link",
+    "enlaceEnviado": "Link sent to {correo}. Open it on this same phone or computer.",
+    "pendiente": "Your account ({correo}) has not been accepted by the administrator yet.",
+    "salir": "Sign out",
+    "publicando": "Publishing…",
+    "publicado": "Published: {creados} created, {cambiados} changed, {iguales} unchanged",
+    "errorPublicar": "Could not publish: {error}",
+    "sesion": "Signed in: {correo} · {rol}",
+    "soloAdmin": "Only the administrator can publish",
+    "cuentas": "Accounts",
+    "menu": "Administration"
   },
   "geo": {
     "miPosicion": "Where am I",

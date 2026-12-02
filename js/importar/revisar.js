@@ -115,3 +115,13 @@ export function aplicarPlan(plan, d) {
   }
   return { ...d, binomios, salidas };
 }
+
+/** Lo que se manda a Supabase (función importar): solo binomios y salidas que se crean o cambian. */
+export function planAJson(plan) {
+  const binomio = (x) => ({ disciplinaId: x.disciplinaId, dorsal: x.dorsal, pais: x.pais, guia: x.guia, perro: x.perro, variedad: x.variedad ?? null, categoria: x.categoria ?? null });
+  const salida = (x) => ({ disciplinaId: x.disciplinaId, dorsal: x.dorsal, fase: x.fase, dia: x.dia, campoId: x.campoId, orden: x.orden, horaPrevista: x.horaPrevista });
+  return {
+    binomios: [...plan.binomios.crear, ...plan.binomios.cambiar].map((c) => binomio(c.despues)),
+    salidas: [...plan.salidas.crear, ...plan.salidas.cambiar].map((c) => salida({ ...c.despues, dorsal: c.despues.dorsal })),
+  };
+}

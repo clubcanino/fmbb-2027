@@ -204,7 +204,20 @@
     "avisos": "Avisos",
     "ausentes": "Ausentes",
     "ausentesAyuda": "Están en la app y no vienen en el Excel. No se borran: si alguien se retira, se marca desde administración.",
-    "conErrores": "Las filas con error se dejan fuera."
+    "conErrores": "Las filas con error se dejan fuera.",
+    "entrar": "Entrar",
+    "correo": "Tu correo",
+    "enviarEnlace": "Enviarme el enlace de entrada",
+    "enlaceEnviado": "Enlace enviado a {correo}. Ábrelo desde este mismo móvil u ordenador.",
+    "pendiente": "Tu cuenta ({correo}) todavía no está aceptada por el administrador.",
+    "salir": "Salir",
+    "publicando": "Publicando…",
+    "publicado": "Publicado: {creados} creados, {cambiados} cambiados, {iguales} iguales",
+    "errorPublicar": "No se pudo publicar: {error}",
+    "sesion": "Sesión: {correo} · {rol}",
+    "soloAdmin": "Solo el administrador puede publicar",
+    "cuentas": "Cuentas",
+    "menu": "Administración"
   },
   "geo": {
     "miPosicion": "Dónde estoy",

@@ -204,7 +204,20 @@
     "avisos": "Hinweise",
     "ausentes": "Fehlend",
     "ausentesAyuda": "In der App, aber nicht in der Excel-Datei. Sie werden nicht gelöscht: Rückzüge werden in der Verwaltung erfasst.",
-    "conErrores": "Zeilen mit Fehlern bleiben außen vor."
+    "conErrores": "Zeilen mit Fehlern bleiben außen vor.",
+    "entrar": "Anmelden",
+    "correo": "Deine E-Mail",
+    "enviarEnlace": "Anmeldelink senden",
+    "enlaceEnviado": "Link an {correo} gesendet. Öffne ihn auf demselben Gerät.",
+    "pendiente": "Dein Konto ({correo}) wurde vom Administrator noch nicht freigegeben.",
+    "salir": "Abmelden",
+    "publicando": "Wird veröffentlicht…",
+    "publicado": "Veröffentlicht: {creados} neu, {cambiados} geändert, {iguales} unverändert",
+    "errorPublicar": "Veröffentlichen fehlgeschlagen: {error}",
+    "sesion": "Angemeldet: {correo} · {rol}",
+    "soloAdmin": "Nur der Administrator kann veröffentlichen",
+    "cuentas": "Konten",
+    "menu": "Verwaltung"
   },
   "geo": {
     "miPosicion": "Wo bin ich",

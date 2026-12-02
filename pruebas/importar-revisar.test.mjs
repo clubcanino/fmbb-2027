@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { revisar, excelDesdeDatos, aplicarPlan } from "../js/importar/revisar.js";
+import { revisar, excelDesdeDatos, aplicarPlan, planAJson } from "../js/importar/revisar.js";
 
 const ejemplo = () => JSON.parse(readFileSync(new URL("../datos/ejemplo/nacionales-2027.json", import.meta.url), "utf8"));
 
@@ -115,4 +115,17 @@ test("los errores de lectura que lleguen se conservan con su origen", () => {
   x.erroresLectura = { participantes: [{ fila: 7, mensaje: "país desconocido" }], sorteo: [] };
   const r = revisar(x, d);
   assert.deepEqual(r.errores, [{ origen: "participantes", fila: 7, mensaje: "país desconocido" }]);
+});
+
+test("planAJson lleva a Supabase solo lo que se crea o cambia, con la forma de importar()", () => {
+  const d = ejemplo();
+  const x = excelDesdeDatos(d);
+  x.participantes[0].perro = "Perro Cambiado";
+  x.participantes.push({ fila: 50, pais: "PT", disciplinaId: "igp", categoria: "IGP 3", guia: "Guía Nueva", perro: "Perro Nuevo", variedad: null, dorsal: 99 });
+  x.sorteo.push({ fila: 150, disciplinaId: "igp", categoria: "IGP 3", fase: "B", dia: "2027-02-19", campo: "Estadio", orden: 13, horaPrevista: "13:00", dorsal: 99 });
+  const j = planAJson(revisar(x, d));
+  assert.equal(j.binomios.length, 2);
+  assert.deepEqual(Object.keys(j.binomios[0]).sort(), ["categoria", "disciplinaId", "dorsal", "guia", "pais", "perro", "variedad"]);
+  assert.equal(j.salidas.length, 1);
+  assert.deepEqual(j.salidas[0], { disciplinaId: "igp", dorsal: 99, fase: "B", dia: "2027-02-19", campoId: "estadio", orden: 13, horaPrevista: "13:00" });
 });

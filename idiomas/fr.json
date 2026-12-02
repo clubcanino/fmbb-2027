@@ -204,7 +204,20 @@
     "avisos": "Avertissements",
     "ausentes": "Absents",
     "ausentesAyuda": "Présents dans l'app mais pas dans le fichier Excel. Ils ne sont pas supprimés : les retraits se saisissent depuis l'administration.",
-    "conErrores": "Les lignes en erreur sont laissées de côté."
+    "conErrores": "Les lignes en erreur sont laissées de côté.",
+    "entrar": "Se connecter",
+    "correo": "Votre e-mail",
+    "enviarEnlace": "M'envoyer le lien de connexion",
+    "enlaceEnviado": "Lien envoyé à {correo}. Ouvrez-le sur ce même appareil.",
+    "pendiente": "Votre compte ({correo}) n'a pas encore été accepté par l'administrateur.",
+    "salir": "Se déconnecter",
+    "publicando": "Publication…",
+    "publicado": "Publié : {creados} créés, {cambiados} modifiés, {iguales} inchangés",
+    "errorPublicar": "Publication impossible : {error}",
+    "sesion": "Session : {correo} · {rol}",
+    "soloAdmin": "Seul l'administrateur peut publier",
+    "cuentas": "Comptes",
+    "menu": "Administration"
   },
   "geo": {
     "miPosicion": "Où suis-je",
