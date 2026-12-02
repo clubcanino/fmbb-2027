@@ -284,5 +284,23 @@
     "enPausaHasta": "Paused until {hora}",
     "calificar": "Score",
     "total": "Total"
+  },
+  "agenda": {
+    "titulo": "My schedule",
+    "vacia": "You are not following anything yet. Tap “Follow” on a team, a country or a discipline and their next runs will appear here with a countdown.",
+    "ahoraMismo": "In the ring now!",
+    "faltan": "{t} to go",
+    "faltanDias": "{d} days",
+    "porDelante": "{n} ahead",
+    "nadiePorDelante": "Up next",
+    "siguiendo": "Following",
+    "dejarDeSeguir": "Unfollow",
+    "seguir": "Follow",
+    "seguirPais": "Follow {pais}",
+    "seguirDisciplina": "Follow {disciplina}",
+    "loQueSigues": "You follow",
+    "sinGuardar": "This browser cannot save what you follow",
+    "pasadas": "Already run",
+    "ver": "See my schedule"
   }
 }

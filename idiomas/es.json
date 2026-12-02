@@ -284,5 +284,23 @@
     "enPausaHasta": "En pausa hasta {hora}",
     "calificar": "Calificar",
     "total": "Total"
+  },
+  "agenda": {
+    "titulo": "Mi agenda",
+    "vacia": "Todavía no sigues nada. Toca «Seguir» en un binomio, en un país o en una disciplina y aquí verás sus próximas salidas con cuenta atrás.",
+    "ahoraMismo": "¡En pista ahora!",
+    "faltan": "Faltan {t}",
+    "faltanDias": "{d} días",
+    "porDelante": "{n} por delante",
+    "nadiePorDelante": "Es el siguiente",
+    "siguiendo": "Siguiendo",
+    "dejarDeSeguir": "Dejar de seguir",
+    "seguir": "Seguir",
+    "seguirPais": "Seguir a {pais}",
+    "seguirDisciplina": "Seguir {disciplina}",
+    "loQueSigues": "Lo que sigues",
+    "sinGuardar": "Este navegador no permite guardar lo que sigues",
+    "pasadas": "Ya han salido",
+    "ver": "Ver mi agenda"
   }
 }

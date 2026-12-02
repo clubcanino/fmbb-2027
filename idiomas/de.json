@@ -284,5 +284,23 @@
     "enPausaHasta": "Pause bis {hora}",
     "calificar": "Bewerten",
     "total": "Gesamt"
+  },
+  "agenda": {
+    "titulo": "Mein Plan",
+    "vacia": "Du folgst noch nichts. Tippe bei einem Team, einem Land oder einer Disziplin auf „Folgen“, und hier erscheinen die nächsten Starts mit Countdown.",
+    "ahoraMismo": "Jetzt auf dem Platz!",
+    "faltan": "Noch {t}",
+    "faltanDias": "{d} Tage",
+    "porDelante": "{n} davor",
+    "nadiePorDelante": "Als Nächstes dran",
+    "siguiendo": "Gefolgt",
+    "dejarDeSeguir": "Nicht mehr folgen",
+    "seguir": "Folgen",
+    "seguirPais": "{pais} folgen",
+    "seguirDisciplina": "{disciplina} folgen",
+    "loQueSigues": "Du folgst",
+    "sinGuardar": "Dieser Browser kann deine Favoriten nicht speichern",
+    "pasadas": "Schon gestartet",
+    "ver": "Meinen Plan ansehen"
   }
 }

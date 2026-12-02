@@ -1,0 +1,11 @@
+.agenda-entrada { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; padding: 0.7rem 0; border-bottom: 1px solid var(--gris-claro); }
+.agenda-entrada:last-child { border-bottom: 0; }
+.agenda-entrada .cuenta { text-align: center; min-width: 5.2rem; }
+.agenda-entrada .cuenta b { display: block; font-family: var(--titular); font-size: 1.35rem; line-height: 1.1; }
+.agenda-entrada .cuenta small { color: var(--gris); font-size: 0.75rem; }
+.agenda-entrada.enpista .cuenta b { color: var(--verde); }
+.agenda-entrada .donde { color: var(--gris); font-size: 0.85rem; }
+.boton-seguir { min-height: 44px; }
+.boton-seguir.activo { background: var(--amarillo); color: var(--oscuro); }
+.agenda-aviso { display: flex; align-items: center; gap: 0.6rem; background: var(--oscuro); color: var(--blanco); border-radius: var(--radio); padding: 0.7rem 1rem; margin: 0.6rem 0; text-decoration: none; }
+.agenda-aviso b { font-family: var(--titular); text-transform: uppercase; }

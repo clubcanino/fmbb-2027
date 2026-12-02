@@ -29,3 +29,7 @@ test("el panel de pista tiene su sección y sus parámetros", () => {
   assert.equal(seccionDesdeHash("#/pista/igp/2027-02-20"), "pista");
   assert.deepEqual(parametrosDesdeHash("#/pista/igp/2027-02-20"), ["igp", "2027-02-20"]);
 });
+
+test("Mi agenda tiene su sección", () => {
+  assert.equal(seccionDesdeHash("#/agenda"), "agenda");
+});

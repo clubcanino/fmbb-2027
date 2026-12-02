@@ -3,6 +3,7 @@ import { el, fichaBinomio, etiquetaEstado, titulo, horaCorta, montar } from "../
 import { estadoCampo, ordenDelDia, horaRealEstimada } from "../estado.js";
 import { botonPosicion } from "../posicion.js";
 import { enlaceGoogleMaps } from "../geo.js";
+import { avisoAgenda } from "./agenda.js";
 
 function textoRetraso(e) {
   if (e.sinActividad) return t("ahora.sinActividad");
@@ -85,6 +86,7 @@ export function pantallaAhora(raiz, ctx) {
   const dibujo = plano(datos, estados, null);
   montar(raiz,
     el("h2", {}, t("ahora.titulo")),
+    avisoAgenda(ctx),
     dibujo,
     datos.geo ? botonPosicion(dibujo, datos.geo, 1 / 0.6) : null,
     ...datos.campos.map((c) => tarjetaCampo(c, estados.get(c.id), datos)),

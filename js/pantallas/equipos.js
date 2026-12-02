@@ -1,5 +1,6 @@
 import { t } from "../i18n.js";
 import { el, bandera, nombrePais, fichaBinomio, titulo, etiquetaEstado, montar } from "../ui.js";
+import { botonSeguir } from "./agenda.js";
 
 function listaPaises(datos) {
   const cuenta = new Map();
@@ -7,7 +8,7 @@ function listaPaises(datos) {
   return [...cuenta.entries()].map(([pais, n]) => ({ pais, n, nombre: nombrePais(pais) })).sort((a, b) => a.nombre.localeCompare(b.nombre));
 }
 
-function fichaCompleta(b, datos, raiz) {
+function fichaCompleta(b, datos, raiz, repintar) {
   const disc = datos.disciplinas.find((d) => d.id === b.disciplinaId);
   const campos = new Map(datos.campos.map((c) => [c.id, c]));
   const salidas = datos.salidas.filter((s) => s.binomioId === b.id).sort((x, y) => (x.dia + x.horaPrevista).localeCompare(y.dia + y.horaPrevista));
@@ -24,7 +25,7 @@ function fichaCompleta(b, datos, raiz) {
       dato("equipos.disciplina", `${disc?.nombre || ""}${b.categoria ? " · " + b.categoria : ""}`),
       dato("equipos.dorsal", String(b.dorsal)),
       dato("equipos.variedad", b.variedad || "—"),
-      el("div", { style: { marginTop: "0.75rem" } }, el("button", { class: "secundario", disabled: true, title: t("comun.proximamente") }, "☆ ", t("comun.seguir"))),
+      el("div", { style: { marginTop: "0.75rem", display: "flex", gap: "0.5rem", flexWrap: "wrap" } }, botonSeguir("binomios", b.id, repintar), botonSeguir("paises", b.pais, repintar, t("agenda.seguirPais", { pais: nombrePais(b.pais) }))),
     ),
     el("h3", {}, t("equipos.salida")),
     el("div", { class: "tarjeta" }, salidas.length === 0 ? el("p", { class: "vacio" }, "—") : salidas.map((s) => el("div", { class: "fila" },
@@ -37,10 +38,11 @@ function fichaCompleta(b, datos, raiz) {
 
 export function pantallaEquipos(raiz, ctx) {
   const { datos, params } = ctx;
+  const repintar = () => { raiz.replaceChildren(); pantallaEquipos(raiz, ctx); };
   if (params[0] === "pais" && params[1]) {
     const pais = params[1].toUpperCase();
     const bs = datos.binomios.filter((b) => b.pais === pais);
-    montar(raiz, titulo(`${bandera(pais)} ${nombrePais(pais)}`, "#/equipos"));
+    montar(raiz, titulo(`${bandera(pais)} ${nombrePais(pais)}`, "#/equipos"), el("p", {}, botonSeguir("paises", pais, repintar, t("agenda.seguirPais", { pais: nombrePais(pais) }))));
     for (const d of datos.disciplinas) {
       const lista = bs.filter((b) => b.disciplinaId === d.id).sort((a, b) => a.dorsal - b.dorsal);
       if (!lista.length) continue;
@@ -49,7 +51,7 @@ export function pantallaEquipos(raiz, ctx) {
     return;
   }
   const b = params[0] && datos.binomios.find((x) => x.id === params[0]);
-  if (b) return fichaCompleta(b, datos, raiz);
+  if (b) return fichaCompleta(b, datos, raiz, repintar);
   montar(raiz, 
     el("h2", {}, t("equipos.titulo")),
     el("div", { class: "secundario-texto" }, t("equipos.porPais")),

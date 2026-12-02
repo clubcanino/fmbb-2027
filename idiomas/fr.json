@@ -284,5 +284,23 @@
     "enPausaHasta": "En pause jusqu'à {hora}",
     "calificar": "Noter",
     "total": "Total"
+  },
+  "agenda": {
+    "titulo": "Mon agenda",
+    "vacia": "Vous ne suivez encore rien. Touchez « Suivre » sur une équipe, un pays ou une discipline et leurs prochains passages apparaîtront ici avec un compte à rebours.",
+    "ahoraMismo": "Sur le terrain maintenant !",
+    "faltan": "Dans {t}",
+    "faltanDias": "{d} jours",
+    "porDelante": "{n} avant",
+    "nadiePorDelante": "C'est le prochain",
+    "siguiendo": "Suivi",
+    "dejarDeSeguir": "Ne plus suivre",
+    "seguir": "Suivre",
+    "seguirPais": "Suivre {pais}",
+    "seguirDisciplina": "Suivre {disciplina}",
+    "loQueSigues": "Vous suivez",
+    "sinGuardar": "Ce navigateur ne peut pas enregistrer vos suivis",
+    "pasadas": "Déjà passés",
+    "ver": "Voir mon agenda"
   }
 }

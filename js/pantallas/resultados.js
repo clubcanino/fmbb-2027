@@ -1,9 +1,11 @@
 import { t } from "../i18n.js";
 import { el, bandera, montar } from "../ui.js";
 import { clasificar } from "../clasificacion.js";
+import { botonSeguir } from "./agenda.js";
 
 export function pantallaResultados(raiz, ctx) {
   const { datos, params } = ctx;
+  const repintar = () => { raiz.replaceChildren(); pantallaResultados(raiz, ctx); };
   const disc = datos.disciplinas.find((d) => d.id === params[0]) || datos.disciplinas[0];
   const categoria = disc.categorias.includes(params[1]) ? params[1] : null;
   const enlace = (d, c) => `#/resultados/${d}${c ? "/" + encodeURIComponent(c) : ""}`;
@@ -15,6 +17,7 @@ export function pantallaResultados(raiz, ctx) {
       el("a", { class: `chip${categoria ? "" : " activo"}`, href: enlace(disc.id, null) }, t("resultados.todasCategorias")),
       disc.categorias.map((c) => el("a", { class: `chip${c === categoria ? " activo" : ""}`, href: enlace(disc.id, c) }, c)),
     ) : null,
+    el("p", {}, botonSeguir("disciplinas", disc.id, repintar, t("agenda.seguirDisciplina", { disciplina: disc.nombre }))),
     el("div", { class: "provisional" }, t("resultados.provisional")),
     filas.length === 0 ? el("p", { class: "vacio" }, t("resultados.sinResultados")) :
     el("table", { class: "clasificacion" },
