@@ -302,5 +302,11 @@
     "sinGuardar": "Este navegador no permite guardar lo que sigues",
     "pasadas": "Ya han salido",
     "ver": "Ver mi agenda"
+  },
+  "feria": {
+    "titulo": "Feria del Perro",
+    "expositores": "Expositores",
+    "escribir": "Escribir por WhatsApp",
+    "saludo": "Hola, os escribo desde la app del Mundial FMBB 2027 / Nacionales CEPPB."
   }
 }

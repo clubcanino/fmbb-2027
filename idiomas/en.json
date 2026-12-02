@@ -302,5 +302,11 @@
     "sinGuardar": "This browser cannot save what you follow",
     "pasadas": "Already run",
     "ver": "See my schedule"
+  },
+  "feria": {
+    "titulo": "Dog Fair",
+    "expositores": "Exhibitors",
+    "escribir": "Message on WhatsApp",
+    "saludo": "Hello, I am writing from the FMBB 2027 / CEPPB Nationals app."
   }
 }

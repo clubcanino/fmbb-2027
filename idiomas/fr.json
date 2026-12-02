@@ -302,5 +302,11 @@
     "sinGuardar": "Ce navigateur ne peut pas enregistrer vos suivis",
     "pasadas": "Déjà passés",
     "ver": "Voir mon agenda"
+  },
+  "feria": {
+    "titulo": "Foire du Chien",
+    "expositores": "Exposants",
+    "escribir": "Écrire sur WhatsApp",
+    "saludo": "Bonjour, je vous écris depuis l'app FMBB 2027 / Nationaux CEPPB."
   }
 }

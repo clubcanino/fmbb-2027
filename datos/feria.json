@@ -1,0 +1,18 @@
+{
+  "expositores": [
+    {
+      "id": "reyero",
+      "nombre": "Reyero sportDOG",
+      "whatsapp": "34606301096",
+      "logo": "marca/feria/reyero.jpg",
+      "web": "https://www.reyerosportdog.com"
+    },
+    {
+      "id": "wds",
+      "nombre": "WDS Tecnic Equipment",
+      "whatsapp": "34665661312",
+      "logo": "marca/feria/wds.jpg",
+      "web": "https://www.wdstequipment.com"
+    }
+  ]
+}

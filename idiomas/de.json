@@ -302,5 +302,11 @@
     "sinGuardar": "Dieser Browser kann deine Favoriten nicht speichern",
     "pasadas": "Schon gestartet",
     "ver": "Meinen Plan ansehen"
+  },
+  "feria": {
+    "titulo": "Hundemesse",
+    "expositores": "Aussteller",
+    "escribir": "Per WhatsApp schreiben",
+    "saludo": "Hallo, ich schreibe aus der App FMBB 2027 / CEPPB Nationals."
   }
 }
