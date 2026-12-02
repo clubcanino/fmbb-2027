@@ -80,7 +80,7 @@ export function pantallaMas(raiz, ctx) {
     el("h3", {}, t("agenda.titulo")),
     el("p", {}, el("a", { class: "boton secundario", href: "#/agenda" }, "★ ", t("agenda.ver"))),
     el("h3", {}, t("oficina.titulo")),
-    el("p", { style: { display: "flex", gap: "0.5rem", flexWrap: "wrap" } }, el("a", { class: "boton secundario", href: "#/oficina" }, "🪪 ", t("oficina.titulo")), el("a", { class: "boton secundario", href: "#/premiaciones" }, "🏆 ", t("premiaciones.titulo"))),
+    el("p", { style: { display: "flex", gap: "0.5rem", flexWrap: "wrap" } }, el("a", { class: "boton secundario", href: "#/oficina" }, "🪪 ", t("oficina.titulo")), el("a", { class: "boton secundario", href: "#/premiaciones" }, "🏆 ", t("premiaciones.titulo")), el("a", { class: "boton secundario", href: "#/viajes" }, "✈️ ", t("viajes.titulo"))),
     feria ? seccionFeria(feria) : null,
     restauracion ? seccionRestauracion(restauracion) : null,
     el("h3", {}, t("mas.enlaces")),

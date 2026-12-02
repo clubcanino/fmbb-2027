@@ -363,5 +363,19 @@
     "grupos": "Groups",
     "soloTelefono": "Phone only",
     "conServicios": "With online booking or ordering"
+  },
+  "viajes": {
+    "titulo": "Travel and getting here",
+    "ayuda": "Public transport, taxis, trains and airports to reach Bahía Sur. Links checked on {fecha}.",
+    "autobuses": "Buses",
+    "taxis": "Taxis",
+    "trenes": "Trains · San Fernando-Bahía Sur station",
+    "aeropuertos": "Airports",
+    "comoLlegar": "How to get here from there",
+    "ayuntamiento": "San Fernando City Council",
+    "turismo": "San Fernando Tourism",
+    "deportes": "Sports Department",
+    "webOficial": "Official website",
+    "pendiente": "Information being prepared"
   }
 }

@@ -363,5 +363,19 @@
     "grupos": "Gruppen",
     "soloTelefono": "Nur telefonisch",
     "conServicios": "Mit Online-Reservierung oder -Bestellung"
+  },
+  "viajes": {
+    "titulo": "Anreise",
+    "ayuda": "Öffentliche Verkehrsmittel, Taxis, Züge und Flughäfen nach Bahía Sur. Links geprüft am {fecha}.",
+    "autobuses": "Busse",
+    "taxis": "Taxis",
+    "trenes": "Züge · Bahnhof San Fernando-Bahía Sur",
+    "aeropuertos": "Flughäfen",
+    "comoLlegar": "Anreise von dort",
+    "ayuntamiento": "Stadtverwaltung San Fernando",
+    "turismo": "Tourismus San Fernando",
+    "deportes": "Sportamt",
+    "webOficial": "Offizielle Website",
+    "pendiente": "Information in Vorbereitung"
   }
 }

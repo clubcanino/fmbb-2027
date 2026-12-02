@@ -363,5 +363,19 @@
     "grupos": "Grupos",
     "soloTelefono": "Solo por teléfono",
     "conServicios": "Con reserva o pedido en línea"
+  },
+  "viajes": {
+    "titulo": "Viajes y cómo llegar",
+    "ayuda": "Transporte público, taxis, trenes y aeropuertos para llegar a Bahía Sur. Enlaces comprobados el {fecha}.",
+    "autobuses": "Autobuses",
+    "taxis": "Taxis",
+    "trenes": "Trenes · estación San Fernando-Bahía Sur",
+    "aeropuertos": "Aeropuertos",
+    "comoLlegar": "Cómo llegar desde aquí",
+    "ayuntamiento": "Ayuntamiento de San Fernando",
+    "turismo": "Turismo de San Fernando",
+    "deportes": "Delegación de Deportes",
+    "webOficial": "Web oficial",
+    "pendiente": "Información en preparación"
   }
 }
