@@ -19,3 +19,8 @@ test("un hash mal codificado no revienta: se devuelve tal cual", () => {
   assert.deepEqual(parametrosDesdeHash("#/equipos/%"), ["%"]);
   assert.deepEqual(parametrosDesdeHash("#/equipos/%E0"), ["%E0"]);
 });
+
+test("la administración tiene su propia sección", () => {
+  assert.equal(seccionDesdeHash("#/admin/importar"), "admin");
+  assert.deepEqual(parametrosDesdeHash("#/admin/importar"), ["importar"]);
+});

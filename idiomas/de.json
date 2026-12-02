@@ -85,7 +85,8 @@
     "patrocinadores": "Sponsoren",
     "organizan": "Veranstalter",
     "sinAvisos": "Keine Hinweise",
-    "version": "Version"
+    "version": "Version",
+    "administracion": "Verwaltung"
   },
   "estado": {
     "pendiente": "Ausstehend",
@@ -135,5 +136,29 @@
     "en": "English",
     "fr": "Français",
     "de": "Deutsch"
+  },
+  "admin": {
+    "titulo": "Verwaltung",
+    "importar": "Teilnehmer und Startreihenfolge importieren",
+    "participantes": "Vorlage Teilnehmer (Excel)",
+    "sorteo": "Vorlage Startreihenfolge (Excel)",
+    "elegir": "Datei wählen",
+    "leyendo": "Datei wird gelesen…",
+    "noExcel": "Diese Datei ist keine gültige Excel-Vorlage",
+    "vacio": "Das Blatt ist leer",
+    "revision": "Prüfung vor der Veröffentlichung",
+    "crear": "Anlegen",
+    "cambiar": "Ändern",
+    "igual": "Unverändert",
+    "errores": "Fehler",
+    "fila": "Zeile",
+    "publicar": "Veröffentlichen",
+    "descargar": "Test-JSON herunterladen",
+    "nadaQueHacer": "Nichts zu veröffentlichen",
+    "antes": "vorher",
+    "ayuda": "Lade beide Vorlagen hoch. Die App zeigt, was sie anlegen, ändern oder unverändert lassen würde, und die fehlerhaften Zeilen. Nichts wird ohne Bestätigung veröffentlicht.",
+    "binomios": "Teams",
+    "salidas": "Starts",
+    "volverApp": "Zurück zur App"
   }
 }

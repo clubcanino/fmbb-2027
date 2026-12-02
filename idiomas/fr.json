@@ -85,7 +85,8 @@
     "patrocinadores": "Sponsors",
     "organizan": "Organisé par",
     "sinAvisos": "Aucun avis",
-    "version": "Version"
+    "version": "Version",
+    "administracion": "Administration"
   },
   "estado": {
     "pendiente": "En attente",
@@ -135,5 +136,29 @@
     "en": "English",
     "fr": "Français",
     "de": "Deutsch"
+  },
+  "admin": {
+    "titulo": "Administration",
+    "importar": "Importer participants et ordre de passage",
+    "participantes": "Modèle participants (Excel)",
+    "sorteo": "Modèle ordre de passage (Excel)",
+    "elegir": "Choisir un fichier",
+    "leyendo": "Lecture du fichier…",
+    "noExcel": "Ce fichier n'est pas un modèle Excel valide",
+    "vacio": "La feuille est vide",
+    "revision": "Vérification avant publication",
+    "crear": "Créer",
+    "cambiar": "Modifier",
+    "igual": "Inchangé",
+    "errores": "Erreurs",
+    "fila": "Ligne",
+    "publicar": "Publier",
+    "descargar": "Télécharger le JSON de test",
+    "nadaQueHacer": "Rien à publier",
+    "antes": "avant",
+    "ayuda": "Chargez les deux modèles. L'app montre ce qu'elle créerait, modifierait ou laisserait tel quel, et les lignes en erreur. Rien n'est publié avant confirmation.",
+    "binomios": "Équipes",
+    "salidas": "Passages",
+    "volverApp": "Retour à l'app"
   }
 }

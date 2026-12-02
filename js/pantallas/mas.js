@@ -31,6 +31,6 @@ export function pantallaMas(raiz, ctx) {
     el("div", { class: "franja" }, el("img", { src: "marca/logos/franja_institucional-peq.png", alt: "CEPPB · FMBB · FCI · RSCE · San Fernando" })),
     el("h3", {}, t("mas.patrocinadores")),
     el("p", { class: "vacio" }, t("comun.proximamente")),
-    el("p", { class: "secundario-texto", style: { textAlign: "center" } }, t("mas.version"), " e1"),
+    el("p", { class: "secundario-texto", style: { textAlign: "center" } }, el("a", { href: "#/admin/importar" }, t("mas.administracion")), " · ", t("mas.version"), " e2a"),
   );
 }

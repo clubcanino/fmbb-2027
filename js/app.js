@@ -6,6 +6,7 @@ import { pantallaHorarios } from "./pantallas/horarios.js";
 import { pantallaEquipos } from "./pantallas/equipos.js";
 import { pantallaResultados } from "./pantallas/resultados.js";
 import { pantallaMas } from "./pantallas/mas.js";
+import { pantallaAdmin } from "./pantallas/admin.js";
 
 const DATOS_URL = "datos/ejemplo/nacionales-2027.json";
 
@@ -45,6 +46,7 @@ async function arrancar() {
     equipos: pantallaEquipos,
     resultados: pantallaResultados,
     mas: pantallaMas,
+    admin: pantallaAdmin,
   }, document.getElementById("pantalla"), ctx);
 }
 

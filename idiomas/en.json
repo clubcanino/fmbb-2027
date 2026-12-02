@@ -85,7 +85,8 @@
     "patrocinadores": "Sponsors",
     "organizan": "Organised by",
     "sinAvisos": "No notices",
-    "version": "Version"
+    "version": "Version",
+    "administracion": "Administration"
   },
   "estado": {
     "pendiente": "Pending",
@@ -135,5 +136,29 @@
     "en": "English",
     "fr": "Français",
     "de": "Deutsch"
+  },
+  "admin": {
+    "titulo": "Administration",
+    "importar": "Import participants and running order",
+    "participantes": "Participants template (Excel)",
+    "sorteo": "Running order template (Excel)",
+    "elegir": "Choose file",
+    "leyendo": "Reading the file…",
+    "noExcel": "That file is not a valid Excel template",
+    "vacio": "The sheet is empty",
+    "revision": "Review before publishing",
+    "crear": "Create",
+    "cambiar": "Change",
+    "igual": "Unchanged",
+    "errores": "Errors",
+    "fila": "Row",
+    "publicar": "Publish",
+    "descargar": "Download test JSON",
+    "nadaQueHacer": "Nothing to publish",
+    "antes": "before",
+    "ayuda": "Upload both templates. The app shows what it would create, change or leave as is, and the rows with errors. Nothing is published until you confirm.",
+    "binomios": "Teams",
+    "salidas": "Runs",
+    "volverApp": "Back to the app"
   }
 }

@@ -85,7 +85,8 @@
     "patrocinadores": "Patrocinadores",
     "organizan": "Organizan",
     "sinAvisos": "No hay avisos",
-    "version": "Versión"
+    "version": "Versión",
+    "administracion": "Administración"
   },
   "estado": {
     "pendiente": "Pendiente",
@@ -135,5 +136,29 @@
     "en": "English",
     "fr": "Français",
     "de": "Deutsch"
+  },
+  "admin": {
+    "titulo": "Administración",
+    "importar": "Importar participantes y sorteo",
+    "participantes": "Plantilla de participantes (Excel)",
+    "sorteo": "Plantilla de sorteo (Excel)",
+    "elegir": "Elegir archivo",
+    "leyendo": "Leyendo el archivo…",
+    "noExcel": "Ese archivo no es una plantilla de Excel válida",
+    "vacio": "La hoja está vacía",
+    "revision": "Revisión antes de publicar",
+    "crear": "Crear",
+    "cambiar": "Cambiar",
+    "igual": "Igual",
+    "errores": "Errores",
+    "fila": "Fila",
+    "publicar": "Publicar",
+    "descargar": "Descargar JSON de prueba",
+    "nadaQueHacer": "No hay nada que publicar",
+    "antes": "antes",
+    "ayuda": "Sube las dos plantillas. La app te enseña qué crearía, cambiaría o dejaría igual, y las filas con errores. No se publica nada hasta que confirmes.",
+    "binomios": "Binomios",
+    "salidas": "Salidas",
+    "volverApp": "Volver a la app"
   }
 }
