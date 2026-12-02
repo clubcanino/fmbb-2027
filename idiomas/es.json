@@ -43,7 +43,8 @@
     "deslizar": "Amplía con dos dedos, doble toque o ＋, y desliza para moverte",
     "zoomAmpliar": "Ampliar",
     "zoomReducir": "Reducir",
-    "zoomEntero": "Ver entero"
+    "zoomEntero": "Ver entero",
+    "ultimoAviso": "Último aviso"
   },
   "horarios": {
     "titulo": "Horarios",
@@ -246,7 +247,16 @@
     "codigoMal": "El código no es válido o ha caducado",
     "sinEntrar": "aún no ha entrado",
     "tuCuenta": "tu cuenta",
-    "anular": "Anular"
+    "anular": "Anular",
+    "avisosTitulo": "Avisos (mensajes de difusión)",
+    "avisoTexto": "Texto del aviso",
+    "avisoPara": "Para",
+    "avisoTodos": "Todo el mundo",
+    "publicarAviso": "Publicar aviso",
+    "avisoPublicado": "Aviso publicado",
+    "ocultar": "Ocultar",
+    "mostrar": "Volver a mostrar",
+    "avisoAyuda": "Lo que publiques aquí lo ve todo el mundo en la app al instante (y, cuando estén activos, llegará como notificación a quien siga esa disciplina)."
   },
   "geo": {
     "miPosicion": "Dónde estoy",

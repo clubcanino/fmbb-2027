@@ -43,7 +43,8 @@
     "deslizar": "Pinch, double-tap or ＋ to zoom, then drag to move around",
     "zoomAmpliar": "Zoom in",
     "zoomReducir": "Zoom out",
-    "zoomEntero": "Fit whole map"
+    "zoomEntero": "Fit whole map",
+    "ultimoAviso": "Latest notice"
   },
   "horarios": {
     "titulo": "Schedule",
@@ -246,7 +247,16 @@
     "codigoMal": "The code is not valid or has expired",
     "sinEntrar": "has not signed in yet",
     "tuCuenta": "your account",
-    "anular": "Cancel run"
+    "anular": "Cancel run",
+    "avisosTitulo": "Notices (broadcast messages)",
+    "avisoTexto": "Notice text",
+    "avisoPara": "For",
+    "avisoTodos": "Everyone",
+    "publicarAviso": "Publish notice",
+    "avisoPublicado": "Notice published",
+    "ocultar": "Hide",
+    "mostrar": "Show again",
+    "avisoAyuda": "What you publish here is visible to everyone in the app right away (and, once enabled, will reach followers of that discipline as a notification)."
   },
   "geo": {
     "miPosicion": "Where am I",

@@ -148,6 +148,17 @@ begin
   r := aplicar_accion(jsonb_build_object('id', 'aaaaaaaa-0000-0000-0000-000000000017', 'campeonatoId', 'nacionales-2027', 'disciplinaId', 'igp', 'salidaId', (select id from salida where binomio_id = b_fr), 'tipo', 'termina'));
   if (select estado from salida where disciplina_id = 'agility' and orden = 903) <> 'pendiente' then raise exception 'termina pasó a pista una salida de otra disciplina'; end if;
 
+  -- Avisos: el operador no puede; el administrador sí, y el público los ve
+  fallo := false;
+  begin
+    perform publicar_aviso('nacionales-2027', 'Prueba de aviso');
+  exception when others then fallo := true; end;
+  if not fallo then raise exception 'un operador pudo publicar un aviso'; end if;
+  perform set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
+  perform publicar_aviso('nacionales-2027', 'Prueba de aviso de administración', 'igp');
+  if (select count(*) from aviso where texto = 'Prueba de aviso de administración') <> 1 then raise exception 'el aviso no se guardó'; end if;
+  perform set_config('request.jwt.claims', '{"sub":"44444444-4444-4444-4444-444444444444","role":"authenticated"}', true);
+
   -- El público no ve perfiles ni acciones
   perform set_config('request.jwt.claims', '{"role":"anon"}', true);
   perform set_config('role', 'anon', true);

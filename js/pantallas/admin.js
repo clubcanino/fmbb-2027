@@ -6,6 +6,7 @@ import { sesionActual, enviarEnlace, entrarConCodigo, salir, miPerfil, rpc, escu
 import { seccionDesdeHash } from "../router.js";
 import { CAMPEONATO_ACTUAL, SUPABASE_URL } from "../config.js";
 import { pantallaCuentas } from "./admin-cuentas.js";
+import { pantallaAvisos } from "./admin-avisos.js";
 
 const estado = { participantes: null, sorteo: null, plan: null, pestana: "errores", fallo: {}, sesion: undefined, perfil: null, mensaje: "", publicando: false, correoEnlace: "" };
 let escuchando = false;
@@ -197,6 +198,7 @@ export function pantallaAdmin(raiz, ctx) {
   }
   if (!estado.sesion) return pantallaEntrada(raiz, repintar);
   if (ctx.params[0] === "cuentas") return pantallaCuentas(raiz, Object.assign(Object.create(ctx), { perfil: estado.perfil }));
+  if (ctx.params[0] === "avisos") return pantallaAvisos(raiz, Object.assign(Object.create(ctx), { perfil: estado.perfil }));
   const plan = estado.plan;
   montar(raiz,
     titulo(t("admin.menu"), "#/mas"),
@@ -204,6 +206,7 @@ export function pantallaAdmin(raiz, ctx) {
       el("a", { class: "chip activo", href: "#/admin/importar" }, t("admin.importar")),
       estado.perfil?.rol === "admin" ? el("a", { class: "chip", href: "#/admin/cuentas" }, t("admin.cuentas")) : null,
       estado.perfil && ["admin", "operador"].includes(estado.perfil.rol) ? el("a", { class: "chip", href: "#/pista" }, t("admin.pista")) : null,
+      estado.perfil && ["admin", "comunicacion"].includes(estado.perfil.rol) ? el("a", { class: "chip", href: "#/admin/avisos" }, "📣 ", t("mas.avisos")) : null,
     ),
     el("div", { class: "secundario-texto", style: { display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" } },
       t("admin.sesion", { correo: estado.sesion.user.email, rol: estado.perfil?.rol || "—" }),

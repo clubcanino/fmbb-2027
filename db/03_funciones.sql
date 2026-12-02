@@ -82,6 +82,33 @@ begin
   update binomio_correccion set estado = case when p_aprobar then 'aprobada' else 'rechazada' end, resuelta_en = now() where id = p_id;
 end $$;
 
+-- ---------- Avisos (mensajes de difusión) ----------
+-- Los publican el administrador y el perfil de comunicación. Un aviso se puede ocultar (publicado = false), nunca se borra.
+create or replace function publicar_aviso(p_campeonato text, p_texto text, p_disciplina text default null)
+returns aviso language plpgsql security definer set search_path = public as $$
+declare p perfil; r aviso;
+begin
+  p := mi_perfil();
+  if p.id is null or p.rol not in ('admin','comunicacion') then raise exception 'Solo administración o comunicación publican avisos' using errcode = '42501'; end if;
+  if length(trim(coalesce(p_texto, ''))) < 3 then raise exception 'El aviso está vacío'; end if;
+  if p_disciplina is not null and not exists (select 1 from disciplina where campeonato_id = p_campeonato and id = p_disciplina) then raise exception 'Disciplina inexistente'; end if;
+  insert into aviso (campeonato_id, texto, disciplina_id) values (p_campeonato, trim(p_texto), p_disciplina) returning * into r;
+  insert into accion (id, campeonato_id, disciplina_id, tipo, datos, autor) values (gen_random_uuid(), p_campeonato, p_disciplina, 'aviso', jsonb_build_object('avisoId', r.id, 'texto', r.texto), auth.uid());
+  return r;
+end $$;
+
+create or replace function ocultar_aviso(p_id uuid, p_publicado boolean default false)
+returns void language plpgsql security definer set search_path = public as $$
+declare p perfil; v aviso;
+begin
+  p := mi_perfil();
+  if p.id is null or p.rol not in ('admin','comunicacion') then raise exception 'Sin permiso' using errcode = '42501'; end if;
+  select * into v from aviso where id = p_id;
+  if v.id is null then raise exception 'Aviso inexistente'; end if;
+  insert into accion (id, campeonato_id, tipo, datos, antes, autor) values (gen_random_uuid(), v.campeonato_id, 'aviso_visible', jsonb_build_object('avisoId', v.id, 'publicado', p_publicado), jsonb_build_object('publicado', v.publicado), auth.uid());
+  update aviso set publicado = p_publicado where id = p_id;
+end $$;
+
 -- ---------- Datos para la app (misma forma que datos/ejemplo/*.json) ----------
 
 create or replace function datos_campeonato(p_id text)
@@ -300,6 +327,10 @@ revoke all on function aplicar_accion(jsonb) from public, anon;
 grant execute on function aplicar_accion(jsonb) to authenticated;
 revoke all on function admin_perfil(text, text, text, text[], boolean, text) from public, anon;
 grant execute on function admin_perfil(text, text, text, text[], boolean, text) to authenticated;
+revoke all on function publicar_aviso(text, text, text) from public, anon;
+grant execute on function publicar_aviso(text, text, text) to authenticated;
+revoke all on function ocultar_aviso(uuid, boolean) from public, anon;
+grant execute on function ocultar_aviso(uuid, boolean) to authenticated;
 revoke all on function admin_anula_salida(uuid) from public, anon;
 grant execute on function admin_anula_salida(uuid) to authenticated;
 revoke all on function jefe_corrige_binomio(uuid, jsonb) from public, anon;

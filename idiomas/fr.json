@@ -43,7 +43,8 @@
     "deslizar": "Pincez, touchez deux fois ou ＋ pour agrandir, puis faites glisser",
     "zoomAmpliar": "Agrandir",
     "zoomReducir": "Réduire",
-    "zoomEntero": "Voir en entier"
+    "zoomEntero": "Voir en entier",
+    "ultimoAviso": "Dernier avis"
   },
   "horarios": {
     "titulo": "Horaires",
@@ -246,7 +247,16 @@
     "codigoMal": "Le code n'est pas valide ou a expiré",
     "sinEntrar": "ne s'est pas encore connecté",
     "tuCuenta": "votre compte",
-    "anular": "Annuler"
+    "anular": "Annuler",
+    "avisosTitulo": "Avis (messages de diffusion)",
+    "avisoTexto": "Texte de l'avis",
+    "avisoPara": "Pour",
+    "avisoTodos": "Tout le monde",
+    "publicarAviso": "Publier l'avis",
+    "avisoPublicado": "Avis publié",
+    "ocultar": "Masquer",
+    "mostrar": "Réafficher",
+    "avisoAyuda": "Ce que vous publiez ici est visible par tous dans l'app immédiatement (et, une fois activées, arrivera en notification à ceux qui suivent la discipline)."
   },
   "geo": {
     "miPosicion": "Où suis-je",

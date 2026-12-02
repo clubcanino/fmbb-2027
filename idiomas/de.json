@@ -43,7 +43,8 @@
     "deslizar": "Mit zwei Fingern, Doppeltipp oder ＋ vergrößern, dann verschieben",
     "zoomAmpliar": "Vergrößern",
     "zoomReducir": "Verkleinern",
-    "zoomEntero": "Ganz anzeigen"
+    "zoomEntero": "Ganz anzeigen",
+    "ultimoAviso": "Letzter Hinweis"
   },
   "horarios": {
     "titulo": "Zeitplan",
@@ -246,7 +247,16 @@
     "codigoMal": "Der Code ist ungültig oder abgelaufen",
     "sinEntrar": "noch nicht angemeldet",
     "tuCuenta": "dein Konto",
-    "anular": "Annullieren"
+    "anular": "Annullieren",
+    "avisosTitulo": "Hinweise (Rundnachrichten)",
+    "avisoTexto": "Text des Hinweises",
+    "avisoPara": "Für",
+    "avisoTodos": "Alle",
+    "publicarAviso": "Hinweis veröffentlichen",
+    "avisoPublicado": "Hinweis veröffentlicht",
+    "ocultar": "Ausblenden",
+    "mostrar": "Wieder anzeigen",
+    "avisoAyuda": "Was du hier veröffentlichst, sehen alle sofort in der App (und, sobald aktiv, erhalten Follower der Disziplin eine Benachrichtigung)."
   },
   "geo": {
     "miPosicion": "Wo bin ich",
