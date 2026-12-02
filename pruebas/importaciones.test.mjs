@@ -27,3 +27,18 @@ test("cada import entre módulos de la app apunta a un archivo que existe y expo
   }
   assert.deepEqual(fallos, []);
 });
+
+test("cada pantalla importa los ayudantes de ui.js que usa (el, montar, titulo, fichaBinomio, bandera…)", () => {
+  const ayudantes = ["el", "montar", "titulo", "fichaBinomio", "etiquetaEstado", "bandera", "nombrePais", "formatoDia", "horaCorta"];
+  const fallos = [];
+  for (const ruta of archivos(join(raiz, "pantallas"))) {
+    const s = readFileSync(ruta, "utf8");
+    const imp = s.match(/import\s*\{([^}]*)\}\s*from\s*"\.\.\/ui\.js"/);
+    const importados = new Set(imp ? imp[1].split(",").map((x) => x.trim().split(/\s+as\s+/).pop()) : []);
+    for (const a of ayudantes) {
+      const usado = new RegExp(`(^|[^\\w.])${a}\\(`).test(s);
+      if (usado && !importados.has(a)) fallos.push(`${ruta.replace(raiz, "js")}: usa ${a}() sin importarlo`);
+    }
+  }
+  assert.deepEqual(fallos, []);
+});

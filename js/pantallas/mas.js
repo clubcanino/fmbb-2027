@@ -1,5 +1,5 @@
 import { t, IDIOMAS, idiomaActual, cargarIdioma, guardarIdioma, aplicarTraducciones } from "../i18n.js";
-import { el, montar } from "../ui.js";
+import { el, montar, titulo } from "../ui.js";
 import { botonPosicion } from "../posicion.js";
 import { enlaceGoogleMaps } from "../geo.js";
 import { cargarFeria, cargarRestauracion, enlaceWhatsApp } from "../feria.js";
