@@ -4,6 +4,9 @@
 export const DISCIPLINAS = { igp: "IGP", mondioring: "Mondioring", agility: "Agility", obediencia: "Obediencia", canicross: "Canicross", belleza: "Belleza" };
 
 const COLUMNAS_PARTICIPANTES = ["País", "Disciplina", "Categoría o grado", "Guía", "Perro", "Variedad", "Dorsal"];
+// Opcional: correo del guía (con él, el participante entra en la app y gestiona su perfil)
+const COLUMNA_CORREO = "Correo";
+const CORREO_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const COLUMNAS_SORTEO = ["Disciplina", "Categoría o grado", "Fase o manga", "Día", "Campo", "Orden de salida", "Hora prevista", "Dorsal"];
 const GUIA_EJEMPLO = "nombre apellido apellido";
 // Fila 2 de datos/plantilla_sorteo.xlsx: IGP · IGP 3 · B · 2027-02-20 · Estadio · 1 · 09:00 · 27
@@ -116,6 +119,7 @@ function errorColumnas(faltan) {
 export function leerParticipantes(hoja, nombresPais) {
   const { mapa, faltan } = mapearColumnas(hoja, COLUMNAS_PARTICIPANTES);
   if (faltan.length) return { filas: [], errores: errorColumnas(faltan) };
+  const columnaCorreo = mapearColumnas(hoja, [COLUMNA_CORREO]).mapa[COLUMNA_CORREO];
   const filas = [];
   const errores = [];
   hoja.forEach((h, i) => {
@@ -136,8 +140,10 @@ export function leerParticipantes(hoja, nombresPais) {
     if (!guia) problemas.push("falta el guía");
     if (!limpio(v("Perro"))) problemas.push("falta el perro");
     if (!dorsal) problemas.push(`dorsal «${limpio(v("Dorsal"))}» no es un número entero mayor que 0`);
+    const correo = columnaCorreo ? limpio(h[columnaCorreo]).toLowerCase() : "";
+    if (correo && !CORREO_VALIDO.test(correo)) problemas.push(`correo «${correo}» mal escrito`);
     if (problemas.length) { errores.push({ fila, mensaje: problemas.join("; ") }); return; }
-    filas.push({ fila, pais, disciplinaId: disc, categoria: limpio(v("Categoría o grado")) || null, guia, perro: limpio(v("Perro")), variedad: limpio(v("Variedad")) || null, dorsal });
+    filas.push({ fila, pais, disciplinaId: disc, categoria: limpio(v("Categoría o grado")) || null, guia, perro: limpio(v("Perro")), variedad: limpio(v("Variedad")) || null, dorsal, correo: correo || null });
   });
   return { filas, errores };
 }

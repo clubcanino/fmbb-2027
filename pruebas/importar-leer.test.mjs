@@ -98,3 +98,14 @@ test("lee el sorteo convirtiendo día y hora de Excel e ignora la fila de ejempl
   assert.deepEqual(r.filas.map((f) => f.fila), [3, 4]);
   assert.deepEqual(r.filas.map((f) => [f.disciplinaId, f.dia, f.horaPrevista, f.orden, f.dorsal, f.campo]), [["igp", "2027-02-19", "09:30", 1, 1, "Estadio"], ["igp", "2027-02-19", "09:50", 2, 2, "Estadio"]]);
 });
+
+test("la columna «Correo» es opcional: se lee en minúsculas y un correo mal escrito es un error de fila", () => {
+  const base = { "País": "España", "Disciplina": "IGP", "Categoría o grado": "IGP 3", "Guía": "G", "Perro": "P", "Variedad": "", "Dorsal": "1" };
+  const sin = leerParticipantes([base], nombres);
+  assert.equal(sin.errores.length, 0);
+  assert.equal(sin.filas[0].correo, null);
+  const con = leerParticipantes([{ ...base, Correo: " Ana.Lopez@Example.org " }, { ...base, Dorsal: "2", Correo: "sin-arroba" }], nombres);
+  assert.equal(con.filas[0].correo, "ana.lopez@example.org");
+  assert.equal(con.filas.length, 1);
+  assert.match(con.errores[0].mensaje, /correo/);
+});

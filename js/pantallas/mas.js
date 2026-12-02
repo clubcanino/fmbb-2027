@@ -57,6 +57,7 @@ let feria = null; // se carga una vez; mientras llega, la sección no aparece
 let restauracion = null;
 
 const AZULEJOS = [
+  { id: "mi", icono: "👤", clave: "mi.titulo", href: "#/mi" },
   { id: "plano", icono: "🗺️", clave: "mas.plano" },
   { id: "agenda", icono: "★", clave: "agenda.titulo", href: "#/agenda" },
   { id: "oficina", icono: "🪪", clave: "oficina.titulo", href: "#/oficina" },

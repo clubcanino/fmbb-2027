@@ -125,7 +125,16 @@ test("planAJson lleva a Supabase solo lo que se crea o cambia, con la forma de i
   x.sorteo.push({ fila: 150, disciplinaId: "igp", categoria: "IGP 3", fase: "B", dia: "2027-02-19", campo: "Estadio", orden: 13, horaPrevista: "13:00", dorsal: 99 });
   const j = planAJson(revisar(x, d));
   assert.equal(j.binomios.length, 2);
-  assert.deepEqual(Object.keys(j.binomios[0]).sort(), ["categoria", "disciplinaId", "dorsal", "guia", "pais", "perro", "variedad"]);
+  assert.deepEqual(Object.keys(j.binomios[0]).sort(), ["categoria", "correo", "disciplinaId", "dorsal", "guia", "pais", "perro", "variedad"]);
   assert.equal(j.salidas.length, 1);
   assert.deepEqual(j.salidas[0], { disciplinaId: "igp", dorsal: 99, fase: "B", dia: "2027-02-19", campoId: "estadio", orden: 13, horaPrevista: "13:00" });
+});
+
+test("un correo nuevo o cambiado cuenta como cambio del binomio y viaja en el JSON de publicación", async () => {
+  const { revisar, planAJson } = await import("../js/importar/revisar.js");
+  const datos = { binomios: [{ id: "x1", disciplinaId: "igp", dorsal: 1, pais: "ES", guia: "G", perro: "P", variedad: null, categoria: null }], salidas: [], disciplinas: [{ id: "igp" }], campos: [] };
+  const plan = revisar({ participantes: [{ fila: 2, pais: "ES", disciplinaId: "igp", categoria: null, guia: "G", perro: "P", variedad: null, dorsal: 1, correo: "g@example.org" }], sorteo: [], erroresLectura: { participantes: [], sorteo: [] } }, datos);
+  assert.equal(plan.binomios.cambiar.length, 1);
+  assert.deepEqual(plan.binomios.cambiar[0].campos, ["correo"]);
+  assert.equal(planAJson(plan).binomios[0].correo, "g@example.org");
 });

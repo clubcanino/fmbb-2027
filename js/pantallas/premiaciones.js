@@ -1,17 +1,22 @@
 // Sala de exposición (lila 2): «Exposición de belleza» o «Premiaciones» (programa de ceremonias + resultados de todo).
 import { t, idiomaActual } from "../i18n.js";
-import { el, montar, titulo, bandera, formatoDia } from "../ui.js";
-import { clasificar } from "../clasificacion.js";
+import { el, montar, titulo, bandera, formatoDia, nombrePais } from "../ui.js";
+import { clasificar, clasificarEquipos } from "../clasificacion.js";
 import { cargarLugares, lugarPorNombre, botonesNavegacion } from "../navegacion.js";
 
 function tablaCorta(disc, datos) {
   const filas = clasificar(disc.id, null, datos).slice(0, 5);
   const n = datos.binomios.filter((b) => b.disciplinaId === disc.id).length;
+  const equipos = clasificarEquipos(disc.id, null, datos).slice(0, 3);
   return el("div", { class: "tarjeta" },
     el("div", { class: "cabecera" }, el("h3", {}, disc.nombre), el("a", { href: `#/resultados/${disc.id}`, class: "secundario-texto" }, t("premiaciones.verCompleta"), " ›")),
     n === 0 ? el("p", { class: "vacio" }, t("premiaciones.sinParticipantes")) :
     filas.length === 0 ? el("p", { class: "vacio" }, t("resultados.sinResultados")) :
     filas.map((f) => el("div", { class: "fila" }, el("span", { class: "puesto" }, f.puesto), el("span", { class: "dorsal" }, f.binomio.dorsal), el("div", { style: { flex: 1 } }, el("div", { class: "guia" }, bandera(f.binomio.pais), " ", f.binomio.guia), el("div", { class: "secundario-texto" }, f.binomio.perro)), el("b", {}, f.total))),
+    equipos.length ? [
+      el("div", { class: "secundario-texto", style: { marginTop: "0.5rem" } }, t("resultados.porEquipos"), " · ", el("a", { href: `#/resultados/${disc.id}/equipos` }, t("premiaciones.verCompleta"), " ›")),
+      equipos.map((e) => el("div", { class: "fila" }, el("span", { class: "puesto" }, e.puesto), el("div", { style: { flex: 1 } }, el("div", { class: "guia" }, bandera(e.pais), " ", nombrePais(e.pais)), !e.completo ? el("div", { class: "secundario-texto" }, t("resultados.equipoIncompleto")) : null), el("b", {}, e.total))),
+    ] : null,
   );
 }
 

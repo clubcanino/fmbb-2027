@@ -27,3 +27,29 @@ export function clasificar(disciplinaId, categoria, d) {
     return { puesto, ...f };
   });
 }
+
+/**
+ * Clasificación por equipos (países): suma de los mejores N totales individuales de cada país
+ * (N = disciplina.equipoCuentan, 3 por defecto). Un país con menos de N resultados es «incompleto» y va detrás.
+ */
+export function clasificarEquipos(disciplinaId, categoria, d) {
+  const disc = d.disciplinas.find((x) => x.id === disciplinaId);
+  const cuentan = Number(disc?.equipoCuentan) > 0 ? Number(disc.equipoCuentan) : 3;
+  const signo = MENOR_GANA.has(disc?.tipo) ? -1 : 1;
+  const porPais = new Map();
+  for (const f of clasificar(disciplinaId, categoria, d)) {
+    const lista = porPais.get(f.binomio.pais) || [];
+    lista.push(f);
+    porPais.set(f.binomio.pais, lista);
+  }
+  const equipos = [...porPais.entries()].map(([pais, filas]) => {
+    const mejores = [...filas].sort((a, b) => signo * (b.total - a.total)).slice(0, cuentan);
+    return { pais, cuentan: mejores, total: mejores.reduce((s, f) => s + f.total, 0), completo: mejores.length >= cuentan, participantes: filas.length };
+  });
+  equipos.sort((a, b) => (b.completo - a.completo) || signo * (b.total - a.total) || a.pais.localeCompare(b.pais));
+  let puesto = 0;
+  return equipos.map((e, i) => {
+    if (i === 0 || e.total !== equipos[i - 1].total || e.completo !== equipos[i - 1].completo) puesto = i + 1;
+    return { puesto, ...e };
+  });
+}

@@ -82,6 +82,36 @@ begin
   update binomio_correccion set estado = case when p_aprobar then 'aprobada' else 'rechazada' end, resuelta_en = now() where id = p_id;
 end $$;
 
+-- ---------- Participantes ----------
+-- Lo que ve un usuario con sesión: sus binomios (mismo correo), los de su equipo si es jefe, y su rol.
+create or replace function mis_binomios()
+returns jsonb language sql stable security definer set search_path = public as $$
+  select jsonb_build_object(
+    'correo', mi_correo(),
+    'rol', (select p.rol from perfil p where p.user_id = auth.uid() and p.aceptado limit 1),
+    'pais', (select p.pais from perfil p where p.user_id = auth.uid() and p.aceptado limit 1),
+    'propios', coalesce((select jsonb_agg(jsonb_build_object('id', b.id, 'campeonatoId', b.campeonato_id, 'disciplinaId', b.disciplina_id, 'dorsal', b.dorsal, 'pais', b.pais, 'guia', b.guia, 'perro', b.perro, 'fotoUrl', b.foto_url) order by b.campeonato_id, b.disciplina_id, b.dorsal)
+                        from binomio b where mi_correo() is not null and lower(b.correo) = mi_correo()), '[]'::jsonb),
+    'equipo', coalesce((select jsonb_agg(jsonb_build_object('id', b.id, 'campeonatoId', b.campeonato_id, 'disciplinaId', b.disciplina_id, 'dorsal', b.dorsal, 'pais', b.pais, 'guia', b.guia, 'perro', b.perro, 'fotoUrl', b.foto_url, 'conCuenta', b.correo is not null) order by b.campeonato_id, b.disciplina_id, b.dorsal)
+                       from binomio b join perfil p on p.user_id = auth.uid() and p.aceptado and p.rol = 'jefe_equipo' and p.pais = b.pais and (p.campeonato_id is null or p.campeonato_id = b.campeonato_id)
+                       where correo_confirmado()), '[]'::jsonb)
+  );
+$$;
+
+-- Foto del binomio: la pone el participante, su jefe de equipo o el administrador (sin aprobación). p_url null la quita.
+create or replace function poner_foto(p_binomio uuid, p_url text)
+returns binomio language plpgsql security definer set search_path = public as $$
+declare b binomio;
+begin
+  if not puede_editar_binomio(p_binomio) then raise exception 'Sin permiso para cambiar esta foto' using errcode = '42501'; end if;
+  if p_url is not null and p_url not like 'https://%' then raise exception 'La foto debe ser una URL https'; end if;
+  select * into b from binomio where id = p_binomio;
+  insert into accion (id, campeonato_id, disciplina_id, tipo, datos, antes, autor)
+  values (gen_random_uuid(), b.campeonato_id, b.disciplina_id, 'foto', jsonb_build_object('binomioId', b.id, 'fotoUrl', p_url), jsonb_build_object('fotoUrl', b.foto_url), auth.uid());
+  update binomio set foto_url = p_url, actualizado_en = now() where id = p_binomio returning * into b;
+  return b;
+end $$;
+
 -- ---------- Avisos (mensajes de difusión) ----------
 -- Los publican el administrador y el perfil de comunicación. Un aviso se puede ocultar (publicado = false), nunca se borra.
 create or replace function publicar_aviso(p_campeonato text, p_texto text, p_disciplina text default null)
@@ -117,9 +147,9 @@ returns jsonb language sql stable security definer set search_path = public as $
     'campeonato', (select jsonb_build_object('id', c.id, 'nombre', c.nombre, 'sede', c.sede, 'desde', to_char(c.desde, 'YYYY-MM-DD'), 'hasta', to_char(c.hasta, 'YYYY-MM-DD')) from campeonato c where c.id = p_id),
     'geo', (select c.geo from campeonato c where c.id = p_id),
     'oficina', (select c.oficina from campeonato c where c.id = p_id),
-    'disciplinas', coalesce((select jsonb_agg(jsonb_build_object('id', d.id, 'nombre', d.nombre, 'tipo', d.tipo, 'campoId', d.campo_id, 'categorias', d.categorias) order by d.orden, d.id) from disciplina d where d.campeonato_id = p_id), '[]'::jsonb),
-    'campos', coalesce((select jsonb_agg(jsonb_build_object('id', k.id, 'nombre', k.nombre, 'x', k.x, 'y', k.y, 'etiqueta', k.etiqueta, 'videoUrl', k.video_url, 'lat', k.lat, 'lng', k.lng) order by k.id) from campo k where k.campeonato_id = p_id), '[]'::jsonb),
-    'binomios', coalesce((select jsonb_agg(jsonb_build_object('id', b.id, 'disciplinaId', b.disciplina_id, 'dorsal', b.dorsal, 'pais', b.pais, 'guia', b.guia, 'perro', b.perro, 'variedad', b.variedad, 'categoria', b.categoria, 'fotoUrl', b.foto_url, 'estado', b.estado) order by b.disciplina_id, b.dorsal) from binomio b where b.campeonato_id = p_id), '[]'::jsonb),
+    'disciplinas', coalesce((select jsonb_agg(jsonb_build_object('id', d.id, 'nombre', d.nombre, 'tipo', d.tipo, 'campoId', d.campo_id, 'categorias', d.categorias, 'equipoCuentan', d.equipo_cuentan) order by d.orden, d.id) from disciplina d where d.campeonato_id = p_id), '[]'::jsonb),
+    'campos', coalesce((select jsonb_agg(jsonb_build_object('id', k.id, 'nombre', k.nombre, 'x', k.x, 'y', k.y, 'etiqueta', k.etiqueta, 'videoUrl', k.video_url, 'lat', k.lat, 'lng', k.lng, 'fuera', k.fuera, 'antelacionMin', k.antelacion_min, 'direccion', k.direccion) order by k.id) from campo k where k.campeonato_id = p_id), '[]'::jsonb),
+    'binomios', coalesce((select jsonb_agg(jsonb_build_object('id', b.id, 'disciplinaId', b.disciplina_id, 'dorsal', b.dorsal, 'pais', b.pais, 'guia', b.guia, 'perro', b.perro, 'variedad', b.variedad, 'categoria', b.categoria, 'fotoUrl', b.foto_url, 'estado', b.estado, 'conCuenta', b.correo is not null) order by b.disciplina_id, b.dorsal) from binomio b where b.campeonato_id = p_id), '[]'::jsonb),
     'salidas', coalesce((select jsonb_agg(jsonb_build_object('id', s.id, 'disciplinaId', s.disciplina_id, 'binomioId', s.binomio_id, 'fase', s.fase, 'dia', to_char(s.dia, 'YYYY-MM-DD'), 'campoId', s.campo_id, 'orden', s.orden, 'horaPrevista', to_char(s.hora_prevista, 'HH24:MI'), 'estado', s.estado, 'horaEntrada', s.hora_entrada, 'horaSalida', s.hora_salida) order by s.dia, s.campo_id, s.orden) from salida s where s.campeonato_id = p_id), '[]'::jsonb),
     'calificaciones', coalesce((select jsonb_agg(jsonb_build_object('salidaId', q.salida_id, 'total', q.total, 'detalle', q.detalle)) from calificacion q join salida s on s.id = q.salida_id where s.campeonato_id = p_id), '[]'::jsonb),
     'actividades', coalesce((select jsonb_agg(jsonb_build_object('id', a.id, 'nombre', a.nombre, 'dia', to_char(a.dia, 'YYYY-MM-DD'), 'hora', to_char(a.hora, 'HH24:MI'), 'lugar', a.lugar) order by a.dia, a.hora) from actividad a where a.campeonato_id = p_id), '[]'::jsonb),
@@ -132,7 +162,8 @@ returns jsonb language sql stable security definer set search_path = public as $
 $$;
 
 -- ---------- Importación (plantillas de Excel) ----------
--- p_json: {"binomios":[{disciplinaId,dorsal,pais,categoria,guia,perro,variedad}], "salidas":[{disciplinaId,dorsal,fase,dia,campoId,orden,horaPrevista}]}
+-- p_json: {"binomios":[{disciplinaId,dorsal,pais,categoria,guia,perro,variedad,correo?}], "salidas":[{disciplinaId,dorsal,fase,dia,campoId,orden,horaPrevista}]}
+-- El correo (opcional) solo se cambia si viene: un Excel sin esa columna no borra correos.
 -- Crea o actualiza; no toca fotos, estados, calificaciones ni seguidores. Todo o nada.
 create or replace function importar(p_campeonato text, p_json jsonb)
 returns jsonb language plpgsql security definer set search_path = public as $$
@@ -157,13 +188,15 @@ begin
     end if;
     select * into existente from binomio where campeonato_id = p_campeonato and disciplina_id = b->>'disciplinaId' and dorsal = (b->>'dorsal')::int;
     if existente is null then
-      insert into binomio (campeonato_id, disciplina_id, dorsal, pais, guia, perro, variedad, categoria)
-      values (p_campeonato, b->>'disciplinaId', (b->>'dorsal')::int, upper(b->>'pais'), b->>'guia', b->>'perro', nullif(b->>'variedad',''), nullif(b->>'categoria',''));
+      insert into binomio (campeonato_id, disciplina_id, dorsal, pais, guia, perro, variedad, categoria, correo)
+      values (p_campeonato, b->>'disciplinaId', (b->>'dorsal')::int, upper(b->>'pais'), b->>'guia', b->>'perro', nullif(b->>'variedad',''), nullif(b->>'categoria',''), lower(nullif(b->>'correo','')));
       n_crear := n_crear + 1;
     elsif existente.pais is distinct from upper(b->>'pais') or existente.guia is distinct from (b->>'guia') or existente.perro is distinct from (b->>'perro')
-          or existente.variedad is distinct from nullif(b->>'variedad','') or existente.categoria is distinct from nullif(b->>'categoria','') then
-      cambios := cambios || jsonb_build_object('tabla', 'binomio', 'id', existente.id, 'antes', jsonb_build_object('pais', existente.pais, 'guia', existente.guia, 'perro', existente.perro, 'variedad', existente.variedad, 'categoria', existente.categoria));
-      update binomio set pais = upper(b->>'pais'), guia = b->>'guia', perro = b->>'perro', variedad = nullif(b->>'variedad',''), categoria = nullif(b->>'categoria',''), actualizado_en = now()
+          or existente.variedad is distinct from nullif(b->>'variedad','') or existente.categoria is distinct from nullif(b->>'categoria','')
+          or (nullif(b->>'correo','') is not null and existente.correo is distinct from lower(b->>'correo')) then
+      cambios := cambios || jsonb_build_object('tabla', 'binomio', 'id', existente.id, 'antes', jsonb_build_object('pais', existente.pais, 'guia', existente.guia, 'perro', existente.perro, 'variedad', existente.variedad, 'categoria', existente.categoria, 'correo', existente.correo));
+      update binomio set pais = upper(b->>'pais'), guia = b->>'guia', perro = b->>'perro', variedad = nullif(b->>'variedad',''), categoria = nullif(b->>'categoria',''),
+        correo = coalesce(lower(nullif(b->>'correo','')), correo), actualizado_en = now()
       where id = existente.id;
       n_cambiar := n_cambiar + 1;
     else

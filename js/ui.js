@@ -41,6 +41,7 @@ export function nombrePais(pais) {
 export function fichaBinomio(b, extra = {}) {
   if (!b) return el("span", { class: "secundario-texto" }, "—");
   return el("div", { class: "binomio" },
+    extra.foto && b.fotoUrl ? el("img", { class: "foto-mini", src: b.fotoUrl, alt: "", loading: "lazy" }) : null,
     el("span", { class: "dorsal" }, b.dorsal),
     el("div", { class: "nombres" },
       el("div", { class: "guia" }, el("span", { class: "bandera" }, bandera(b.pais)), " ", b.guia),

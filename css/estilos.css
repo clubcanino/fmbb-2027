@@ -201,3 +201,5 @@ details.plegable > summary { cursor: pointer; list-style: none; display: flex; a
 details.plegable > summary::-webkit-details-marker { display: none; }
 details.plegable > summary::after { content: "›"; margin-left: auto; font-size: 1.4rem; line-height: 1; color: var(--rojo); transform: rotate(90deg); transition: transform 0.15s; }
 details.plegable[open] > summary::after { transform: rotate(-90deg); }
+
+.binomio .foto-mini { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; margin-right: 0.4rem; }

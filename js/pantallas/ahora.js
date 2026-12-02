@@ -6,6 +6,8 @@ import { enlaceGoogleMaps } from "../geo.js";
 import { avisoAgenda } from "./agenda.js";
 import { hacerAmpliable } from "../zoom.js";
 import { tarjetaCeremonia } from "./ceremonia.js";
+import { botonesNavegacion } from "../navegacion.js";
+import { texto } from "../texto.js";
 
 function textoRetraso(e) {
   if (e.sinActividad) return t("ahora.sinActividad");
@@ -31,10 +33,23 @@ export function marcoPlano(dibujo) {
 const ICONO_DISCIPLINA = { IGP: "🛡️", Mondioring: "🦺", Agility: "🐕", Belleza: "🎀", Obediencia: "🎯", Canicross: "🏃" };
 export const ICONO_SERVICIO = { secretaria: "📋", oficina: "🪪", veterinario: "🩺", aparcamiento: "🅿️", paseo: "🐾", aseos: "🚻", restauracion: "🍽️", feria: "🎪", encuentro: "📍", canicross: "🏃", hotel: "🏨", village: "🪪", premiaciones: "🏆", caravanas: "🚐", arco: "🏁" };
 
+/** Campos fuera del recinto (p. ej. el rastro de la fase A de IGP): sin burbuja en el plano; ubicación y aviso de presentación. */
+function tarjetaFuera(campos) {
+  return el("div", { class: "tarjeta", style: { borderLeft: "6px solid var(--amarillo)" } },
+    el("h3", {}, "📍 ", t("ahora.fueraRecinto")),
+    campos.map((c) => el("div", { style: { marginTop: "0.4rem" } },
+      el("div", { class: "guia" }, c.nombre, c.antelacionMin ? ` · ${t("ahora.antelacion", { minutos: c.antelacionMin })}` : ""),
+      c.direccion ? el("div", { class: "secundario-texto" }, texto(c.direccion)) : null,
+      c.lat != null ? el("div", { style: { marginTop: "0.3rem" } }, botonesNavegacion(c.lat, c.lng, c.nombre)) : el("div", { class: "secundario-texto" }, t("participante.ubicacionPendiente")),
+      el("a", { href: `#/ahora/${c.id}`, class: "secundario-texto" }, t("ahora.ordenSalida"), " ›"),
+    )),
+  );
+}
+
 export function plano(datos, estados, campoActivo) {
   return el("div", { class: "plano" },
     el("img", { src: "assets/plano.jpg", alt: datos.campeonato.sede, width: 1600, height: 828 }),
-    datos.campos.map((c) => {
+    datos.campos.filter((c) => !c.fuera).map((c) => {
       const e = estados.get(c.id);
       const disc = disciplinaDeCampo(c, datos, e);
       const destino = c.id === "estructura" ? "#/premiaciones" : `#/ahora/${c.id}`;
@@ -124,6 +139,7 @@ export function pantallaAhora(raiz, ctx) {
     tarjetaCeremonia(ctx),
     marcoPlano(dibujo),
     datos.geo ? botonPosicion(dibujo, datos.geo, 1) : null,
-    ...datos.campos.map((c) => tarjetaCampo(c, estados.get(c.id), datos)),
+    ...datos.campos.filter((c) => !c.fuera).map((c) => tarjetaCampo(c, estados.get(c.id), datos)),
+    datos.campos.some((c) => c.fuera) ? tarjetaFuera(datos.campos.filter((c) => c.fuera)) : null,
   );
 }

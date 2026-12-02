@@ -14,7 +14,8 @@
    "campoId": "estadio",
    "categorias": [
     "IGP 3"
-   ]
+   ],
+   "equipoCuentan": 3
   },
   {
    "id": "mondioring",
@@ -25,7 +26,8 @@
     "Grado 1",
     "Grado 2",
     "Grado 3"
-   ]
+   ],
+   "equipoCuentan": 3
   },
   {
    "id": "agility",
@@ -37,7 +39,8 @@
     "Medium",
     "Intermediate",
     "Large"
-   ]
+   ],
+   "equipoCuentan": 3
   },
   {
    "id": "belleza",
@@ -48,7 +51,8 @@
     "Clase abierta",
     "Clase trabajo",
     "Clase campeones"
-   ]
+   ],
+   "equipoCuentan": 3
   },
   {
    "id": "obediencia",
@@ -57,14 +61,16 @@
    "campoId": "obediencia",
    "categorias": [
     "Clase 3"
-   ]
+   ],
+   "equipoCuentan": 3
   },
   {
    "id": "canicross",
    "nombre": "Canicross",
    "tipo": "Canicross",
    "campoId": null,
-   "categorias": []
+   "categorias": [],
+   "equipoCuentan": 3
   }
  ],
  "campos": [
@@ -76,7 +82,10 @@
    "etiqueta": "arriba",
    "videoUrl": "https://example.org/directo/estadio",
    "lat": 36.47012,
-   "lng": -6.20745
+   "lng": -6.20745,
+   "fuera": false,
+   "antelacionMin": 0,
+   "direccion": null
   },
   {
    "id": "futbol",
@@ -86,7 +95,10 @@
    "etiqueta": "derecha",
    "videoUrl": "https://example.org/directo/futbol",
    "lat": 36.46988,
-   "lng": -6.2093
+   "lng": -6.2093,
+   "fuera": false,
+   "antelacionMin": 0,
+   "direccion": null
   },
   {
    "id": "obediencia",
@@ -96,7 +108,10 @@
    "etiqueta": "derecha",
    "videoUrl": null,
    "lat": 36.46953,
-   "lng": -6.210044
+   "lng": -6.210044,
+   "fuera": false,
+   "antelacionMin": 0,
+   "direccion": null
   },
   {
    "id": "pista-agility",
@@ -106,7 +121,10 @@
    "etiqueta": "izquierda",
    "videoUrl": null,
    "lat": 36.469281,
-   "lng": -6.209569
+   "lng": -6.209569,
+   "fuera": false,
+   "antelacionMin": 0,
+   "direccion": null
   },
   {
    "id": "estructura",
@@ -116,7 +134,28 @@
    "etiqueta": "derecha",
    "videoUrl": null,
    "lat": 36.470977,
-   "lng": -6.208696
+   "lng": -6.208696,
+   "fuera": false,
+   "antelacionMin": 0,
+   "direccion": null
+  },
+  {
+   "id": "rastro-1",
+   "nombre": "Campo de rastro 1 (IGP fase A)",
+   "x": 0,
+   "y": 0,
+   "etiqueta": "arriba",
+   "videoUrl": null,
+   "lat": null,
+   "lng": null,
+   "fuera": true,
+   "antelacionMin": 60,
+   "direccion": {
+    "es": "Ubicación pendiente de publicar por la organización",
+    "en": "Location to be published by the organisers",
+    "fr": "Lieu à publier par l'organisation",
+    "de": "Ort wird von der Organisation noch veröffentlicht"
+   }
   }
  ],
  "binomios": [
@@ -128,7 +167,8 @@
    "guia": "Guía Ejemplo 1",
    "perro": "Perro Ejemplo 1 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "IGP 3"
+   "categoria": "IGP 3",
+   "conCuenta": false
   },
   {
    "id": "b002",
@@ -138,7 +178,8 @@
    "guia": "Guía Ejemplo 2",
    "perro": "Perro Ejemplo 2 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "IGP 3"
+   "categoria": "IGP 3",
+   "conCuenta": false
   },
   {
    "id": "b003",
@@ -148,7 +189,8 @@
    "guia": "Guía Ejemplo 3",
    "perro": "Perro Ejemplo 3 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "IGP 3"
+   "categoria": "IGP 3",
+   "conCuenta": false
   },
   {
    "id": "b004",
@@ -158,7 +200,8 @@
    "guia": "Guía Ejemplo 4",
    "perro": "Perro Ejemplo 4 de la Bahía",
    "variedad": "Tervueren",
-   "categoria": "IGP 3"
+   "categoria": "IGP 3",
+   "conCuenta": false
   },
   {
    "id": "b005",
@@ -168,7 +211,8 @@
    "guia": "Guía Ejemplo 5",
    "perro": "Perro Ejemplo 5 de la Bahía",
    "variedad": "Groenendael",
-   "categoria": "IGP 3"
+   "categoria": "IGP 3",
+   "conCuenta": false
   },
   {
    "id": "b006",
@@ -178,7 +222,8 @@
    "guia": "Guía Ejemplo 6",
    "perro": "Perro Ejemplo 6 de la Bahía",
    "variedad": "Laekenois",
-   "categoria": "IGP 3"
+   "categoria": "IGP 3",
+   "conCuenta": false
   },
   {
    "id": "b007",
@@ -188,7 +233,8 @@
    "guia": "Guía Ejemplo 7",
    "perro": "Perro Ejemplo 7 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "IGP 3"
+   "categoria": "IGP 3",
+   "conCuenta": false
   },
   {
    "id": "b008",
@@ -198,7 +244,8 @@
    "guia": "Guía Ejemplo 8",
    "perro": "Perro Ejemplo 8 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "IGP 3"
+   "categoria": "IGP 3",
+   "conCuenta": false
   },
   {
    "id": "b009",
@@ -208,7 +255,8 @@
    "guia": "Guía Ejemplo 9",
    "perro": "Perro Ejemplo 9 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "IGP 3"
+   "categoria": "IGP 3",
+   "conCuenta": false
   },
   {
    "id": "b010",
@@ -218,7 +266,8 @@
    "guia": "Guía Ejemplo 10",
    "perro": "Perro Ejemplo 10 de la Bahía",
    "variedad": "Tervueren",
-   "categoria": "IGP 3"
+   "categoria": "IGP 3",
+   "conCuenta": false
   },
   {
    "id": "b011",
@@ -228,7 +277,8 @@
    "guia": "Guía Ejemplo 11",
    "perro": "Perro Ejemplo 11 de la Bahía",
    "variedad": "Groenendael",
-   "categoria": "IGP 3"
+   "categoria": "IGP 3",
+   "conCuenta": false
   },
   {
    "id": "b012",
@@ -238,7 +288,8 @@
    "guia": "Guía Ejemplo 12",
    "perro": "Perro Ejemplo 12 de la Bahía",
    "variedad": "Laekenois",
-   "categoria": "IGP 3"
+   "categoria": "IGP 3",
+   "conCuenta": false
   },
   {
    "id": "b013",
@@ -248,7 +299,8 @@
    "guia": "Guía Ejemplo 13",
    "perro": "Perro Ejemplo 13 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Grado 1"
+   "categoria": "Grado 1",
+   "conCuenta": false
   },
   {
    "id": "b014",
@@ -258,7 +310,8 @@
    "guia": "Guía Ejemplo 14",
    "perro": "Perro Ejemplo 14 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Grado 2"
+   "categoria": "Grado 2",
+   "conCuenta": false
   },
   {
    "id": "b015",
@@ -268,7 +321,8 @@
    "guia": "Guía Ejemplo 15",
    "perro": "Perro Ejemplo 15 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Grado 3"
+   "categoria": "Grado 3",
+   "conCuenta": false
   },
   {
    "id": "b016",
@@ -278,7 +332,8 @@
    "guia": "Guía Ejemplo 16",
    "perro": "Perro Ejemplo 16 de la Bahía",
    "variedad": "Tervueren",
-   "categoria": "Grado 1"
+   "categoria": "Grado 1",
+   "conCuenta": false
   },
   {
    "id": "b017",
@@ -288,7 +343,8 @@
    "guia": "Guía Ejemplo 17",
    "perro": "Perro Ejemplo 17 de la Bahía",
    "variedad": "Groenendael",
-   "categoria": "Grado 2"
+   "categoria": "Grado 2",
+   "conCuenta": false
   },
   {
    "id": "b018",
@@ -298,7 +354,8 @@
    "guia": "Guía Ejemplo 18",
    "perro": "Perro Ejemplo 18 de la Bahía",
    "variedad": "Laekenois",
-   "categoria": "Grado 3"
+   "categoria": "Grado 3",
+   "conCuenta": false
   },
   {
    "id": "b019",
@@ -308,7 +365,8 @@
    "guia": "Guía Ejemplo 19",
    "perro": "Perro Ejemplo 19 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Grado 1"
+   "categoria": "Grado 1",
+   "conCuenta": false
   },
   {
    "id": "b020",
@@ -318,7 +376,8 @@
    "guia": "Guía Ejemplo 20",
    "perro": "Perro Ejemplo 20 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Grado 2"
+   "categoria": "Grado 2",
+   "conCuenta": false
   },
   {
    "id": "b021",
@@ -328,7 +387,8 @@
    "guia": "Guía Ejemplo 21",
    "perro": "Perro Ejemplo 21 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Grado 3"
+   "categoria": "Grado 3",
+   "conCuenta": false
   },
   {
    "id": "b022",
@@ -338,7 +398,8 @@
    "guia": "Guía Ejemplo 22",
    "perro": "Perro Ejemplo 22 de la Bahía",
    "variedad": "Tervueren",
-   "categoria": "Grado 1"
+   "categoria": "Grado 1",
+   "conCuenta": false
   },
   {
    "id": "b023",
@@ -348,7 +409,8 @@
    "guia": "Guía Ejemplo 23",
    "perro": "Perro Ejemplo 23 de la Bahía",
    "variedad": "Groenendael",
-   "categoria": "Grado 2"
+   "categoria": "Grado 2",
+   "conCuenta": false
   },
   {
    "id": "b024",
@@ -358,7 +420,8 @@
    "guia": "Guía Ejemplo 24",
    "perro": "Perro Ejemplo 24 de la Bahía",
    "variedad": "Laekenois",
-   "categoria": "Grado 3"
+   "categoria": "Grado 3",
+   "conCuenta": false
   },
   {
    "id": "b025",
@@ -368,7 +431,8 @@
    "guia": "Guía Ejemplo 25",
    "perro": "Perro Ejemplo 25 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Small"
+   "categoria": "Small",
+   "conCuenta": false
   },
   {
    "id": "b026",
@@ -378,7 +442,8 @@
    "guia": "Guía Ejemplo 26",
    "perro": "Perro Ejemplo 26 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Medium"
+   "categoria": "Medium",
+   "conCuenta": false
   },
   {
    "id": "b027",
@@ -388,7 +453,8 @@
    "guia": "Guía Ejemplo 27",
    "perro": "Perro Ejemplo 27 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Intermediate"
+   "categoria": "Intermediate",
+   "conCuenta": false
   },
   {
    "id": "b028",
@@ -398,7 +464,8 @@
    "guia": "Guía Ejemplo 28",
    "perro": "Perro Ejemplo 28 de la Bahía",
    "variedad": "Tervueren",
-   "categoria": "Large"
+   "categoria": "Large",
+   "conCuenta": false
   },
   {
    "id": "b029",
@@ -408,7 +475,8 @@
    "guia": "Guía Ejemplo 29",
    "perro": "Perro Ejemplo 29 de la Bahía",
    "variedad": "Groenendael",
-   "categoria": "Small"
+   "categoria": "Small",
+   "conCuenta": false
   },
   {
    "id": "b030",
@@ -418,7 +486,8 @@
    "guia": "Guía Ejemplo 30",
    "perro": "Perro Ejemplo 30 de la Bahía",
    "variedad": "Laekenois",
-   "categoria": "Medium"
+   "categoria": "Medium",
+   "conCuenta": false
   },
   {
    "id": "b031",
@@ -428,7 +497,8 @@
    "guia": "Guía Ejemplo 31",
    "perro": "Perro Ejemplo 31 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Intermediate"
+   "categoria": "Intermediate",
+   "conCuenta": false
   },
   {
    "id": "b032",
@@ -438,7 +508,8 @@
    "guia": "Guía Ejemplo 32",
    "perro": "Perro Ejemplo 32 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Large"
+   "categoria": "Large",
+   "conCuenta": false
   },
   {
    "id": "b033",
@@ -448,7 +519,8 @@
    "guia": "Guía Ejemplo 33",
    "perro": "Perro Ejemplo 33 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Small"
+   "categoria": "Small",
+   "conCuenta": false
   },
   {
    "id": "b034",
@@ -458,7 +530,8 @@
    "guia": "Guía Ejemplo 34",
    "perro": "Perro Ejemplo 34 de la Bahía",
    "variedad": "Tervueren",
-   "categoria": "Medium"
+   "categoria": "Medium",
+   "conCuenta": false
   },
   {
    "id": "b035",
@@ -468,7 +541,8 @@
    "guia": "Guía Ejemplo 35",
    "perro": "Perro Ejemplo 35 de la Bahía",
    "variedad": "Groenendael",
-   "categoria": "Intermediate"
+   "categoria": "Intermediate",
+   "conCuenta": false
   },
   {
    "id": "b036",
@@ -478,7 +552,8 @@
    "guia": "Guía Ejemplo 36",
    "perro": "Perro Ejemplo 36 de la Bahía",
    "variedad": "Laekenois",
-   "categoria": "Large"
+   "categoria": "Large",
+   "conCuenta": false
   },
   {
    "id": "b037",
@@ -488,7 +563,8 @@
    "guia": "Guía Ejemplo 37",
    "perro": "Perro Ejemplo 37 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Clase abierta"
+   "categoria": "Clase abierta",
+   "conCuenta": false
   },
   {
    "id": "b038",
@@ -498,7 +574,8 @@
    "guia": "Guía Ejemplo 38",
    "perro": "Perro Ejemplo 38 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Clase trabajo"
+   "categoria": "Clase trabajo",
+   "conCuenta": false
   },
   {
    "id": "b039",
@@ -508,7 +585,8 @@
    "guia": "Guía Ejemplo 39",
    "perro": "Perro Ejemplo 39 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Clase campeones"
+   "categoria": "Clase campeones",
+   "conCuenta": false
   },
   {
    "id": "b040",
@@ -518,7 +596,8 @@
    "guia": "Guía Ejemplo 40",
    "perro": "Perro Ejemplo 40 de la Bahía",
    "variedad": "Tervueren",
-   "categoria": "Clase abierta"
+   "categoria": "Clase abierta",
+   "conCuenta": false
   },
   {
    "id": "b041",
@@ -528,7 +607,8 @@
    "guia": "Guía Ejemplo 41",
    "perro": "Perro Ejemplo 41 de la Bahía",
    "variedad": "Groenendael",
-   "categoria": "Clase trabajo"
+   "categoria": "Clase trabajo",
+   "conCuenta": false
   },
   {
    "id": "b042",
@@ -538,7 +618,8 @@
    "guia": "Guía Ejemplo 42",
    "perro": "Perro Ejemplo 42 de la Bahía",
    "variedad": "Laekenois",
-   "categoria": "Clase campeones"
+   "categoria": "Clase campeones",
+   "conCuenta": false
   },
   {
    "id": "b043",
@@ -548,7 +629,8 @@
    "guia": "Guía Ejemplo 43",
    "perro": "Perro Ejemplo 43 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Clase abierta"
+   "categoria": "Clase abierta",
+   "conCuenta": false
   },
   {
    "id": "b044",
@@ -558,7 +640,8 @@
    "guia": "Guía Ejemplo 44",
    "perro": "Perro Ejemplo 44 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Clase trabajo"
+   "categoria": "Clase trabajo",
+   "conCuenta": false
   },
   {
    "id": "b045",
@@ -568,7 +651,8 @@
    "guia": "Guía Ejemplo 45",
    "perro": "Perro Ejemplo 45 de la Bahía",
    "variedad": "Malinois",
-   "categoria": "Clase campeones"
+   "categoria": "Clase campeones",
+   "conCuenta": false
   },
   {
    "id": "b046",
@@ -578,7 +662,8 @@
    "guia": "Guía Ejemplo 46",
    "perro": "Perro Ejemplo 46 de la Bahía",
    "variedad": "Tervueren",
-   "categoria": "Clase abierta"
+   "categoria": "Clase abierta",
+   "conCuenta": false
   },
   {
    "id": "b047",
@@ -588,7 +673,8 @@
    "guia": "Guía Ejemplo 47",
    "perro": "Perro Ejemplo 47 de la Bahía",
    "variedad": "Groenendael",
-   "categoria": "Clase trabajo"
+   "categoria": "Clase trabajo",
+   "conCuenta": false
   },
   {
    "id": "b048",
@@ -598,7 +684,8 @@
    "guia": "Guía Ejemplo 48",
    "perro": "Perro Ejemplo 48 de la Bahía",
    "variedad": "Laekenois",
-   "categoria": "Clase campeones"
+   "categoria": "Clase campeones",
+   "conCuenta": false
   }
  ],
  "salidas": [
@@ -608,7 +695,7 @@
    "binomioId": "b001",
    "fase": "A",
    "dia": "2027-02-19",
-   "campoId": "estadio",
+   "campoId": "rastro-1",
    "orden": 1,
    "horaPrevista": "09:00",
    "estado": "terminado",
@@ -621,7 +708,7 @@
    "binomioId": "b002",
    "fase": "A",
    "dia": "2027-02-19",
-   "campoId": "estadio",
+   "campoId": "rastro-1",
    "orden": 2,
    "horaPrevista": "09:20",
    "estado": "terminado",
@@ -634,7 +721,7 @@
    "binomioId": "b003",
    "fase": "A",
    "dia": "2027-02-19",
-   "campoId": "estadio",
+   "campoId": "rastro-1",
    "orden": 3,
    "horaPrevista": "09:40",
    "estado": "terminado",
@@ -647,7 +734,7 @@
    "binomioId": "b004",
    "fase": "A",
    "dia": "2027-02-19",
-   "campoId": "estadio",
+   "campoId": "rastro-1",
    "orden": 4,
    "horaPrevista": "10:00",
    "estado": "terminado",
@@ -660,7 +747,7 @@
    "binomioId": "b005",
    "fase": "A",
    "dia": "2027-02-19",
-   "campoId": "estadio",
+   "campoId": "rastro-1",
    "orden": 5,
    "horaPrevista": "10:20",
    "estado": "terminado",
@@ -673,7 +760,7 @@
    "binomioId": "b006",
    "fase": "A",
    "dia": "2027-02-19",
-   "campoId": "estadio",
+   "campoId": "rastro-1",
    "orden": 6,
    "horaPrevista": "10:40",
    "estado": "terminado",
@@ -686,7 +773,7 @@
    "binomioId": "b007",
    "fase": "A",
    "dia": "2027-02-19",
-   "campoId": "estadio",
+   "campoId": "rastro-1",
    "orden": 7,
    "horaPrevista": "11:00",
    "estado": "terminado",
@@ -699,7 +786,7 @@
    "binomioId": "b008",
    "fase": "A",
    "dia": "2027-02-19",
-   "campoId": "estadio",
+   "campoId": "rastro-1",
    "orden": 8,
    "horaPrevista": "11:20",
    "estado": "terminado",
@@ -712,7 +799,7 @@
    "binomioId": "b009",
    "fase": "A",
    "dia": "2027-02-19",
-   "campoId": "estadio",
+   "campoId": "rastro-1",
    "orden": 9,
    "horaPrevista": "11:40",
    "estado": "terminado",
@@ -725,7 +812,7 @@
    "binomioId": "b010",
    "fase": "A",
    "dia": "2027-02-19",
-   "campoId": "estadio",
+   "campoId": "rastro-1",
    "orden": 10,
    "horaPrevista": "12:00",
    "estado": "terminado",
@@ -738,7 +825,7 @@
    "binomioId": "b011",
    "fase": "A",
    "dia": "2027-02-19",
-   "campoId": "estadio",
+   "campoId": "rastro-1",
    "orden": 11,
    "horaPrevista": "12:20",
    "estado": "terminado",
@@ -751,7 +838,7 @@
    "binomioId": "b012",
    "fase": "A",
    "dia": "2027-02-19",
-   "campoId": "estadio",
+   "campoId": "rastro-1",
    "orden": 12,
    "horaPrevista": "12:40",
    "estado": "terminado",

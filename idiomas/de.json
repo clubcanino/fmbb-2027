@@ -44,7 +44,9 @@
     "zoomAmpliar": "Vergrößern",
     "zoomReducir": "Verkleinern",
     "zoomEntero": "Ganz anzeigen",
-    "ultimoAviso": "Letzte Mitteilung"
+    "ultimoAviso": "Letzte Mitteilung",
+    "fueraRecinto": "Außerhalb des Geländes",
+    "antelacion": "{minutos} Min. vorher melden"
   },
   "horarios": {
     "titulo": "Zeitplan",
@@ -81,7 +83,12 @@
     "total": "Gesamt",
     "categoria": "Kategorie",
     "sinResultados": "In dieser Disziplin gibt es noch keine Ergebnisse",
-    "todasCategorias": "Alle Kategorien"
+    "todasCategorias": "Alle Kategorien",
+    "individual": "Einzel",
+    "porEquipos": "Mannschaft",
+    "equiposAyuda": "Jedes Land addiert seine {n} besten Einzelergebnisse.",
+    "cuentan": "Zählen",
+    "equipoIncompleto": "unvollständige Mannschaft"
   },
   "mas": {
     "titulo": "Mehr",
@@ -429,5 +436,34 @@
     "encuentro": "Treffpunkt",
     "hora": "Uhrzeit",
     "pasada": "Bereits stattgefunden"
+  },
+  "participante": {
+    "titulo": "Teilnehmerprofil",
+    "noExiste": "Dieser Teilnehmer steht nicht auf der Liste",
+    "horarios": "Mein Zeitplan",
+    "resultados": "Meine Ergebnisse",
+    "encuentros": "Treffpunkte",
+    "ubicaciones": "Wichtige Orte",
+    "fase": "Phase",
+    "estimada": "voraussichtlich",
+    "sinSalidas": "Noch keine Startreihenfolge veröffentlicht",
+    "presentarse": "Melde dich um {hora} ({minutos} Min. vorher)",
+    "ubicacionPendiente": "Ort wird noch veröffentlicht",
+    "puestoGeneral": "Gesamtrang (von {n})",
+    "puestoEquipo": "Team {pais}",
+    "verFicha": "Profil ansehen",
+    "esTuyo": "Bist du das? Melde dich mit der E-Mail an, die du der Organisation gegeben hast, um dein Foto hochzuladen.",
+    "sinCuenta": "Dieser Teilnehmer hat noch kein Konto: Organisation oder Teamleiter können seine E-Mail hinzufügen."
+  },
+  "mi": {
+    "titulo": "Mein Profil",
+    "ayudaEntrar": "Melde dich mit der E-Mail deiner Anmeldung an. Du bekommst einen Link und einen sechsstelligen Code; kein Passwort nötig.",
+    "misBinomios": "Meine Teams",
+    "sinBinomios": "Kein Team mit dieser E-Mail. Wenn du startest, bitte deinen Teamleiter oder die Organisation, sie in deinem Eintrag zu ergänzen.",
+    "miEquipo": "Mein Team · {pais}",
+    "adminAyuda": "Als Administrator kannst du das Foto jedes Teilnehmers über sein Profil ändern.",
+    "cambiarFoto": "Foto ändern",
+    "subiendo": "Foto wird hochgeladen…",
+    "fotoSubida": "Foto gespeichert"
   }
 }

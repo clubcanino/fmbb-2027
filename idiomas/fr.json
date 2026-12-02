@@ -44,7 +44,9 @@
     "zoomAmpliar": "Agrandir",
     "zoomReducir": "Réduire",
     "zoomEntero": "Voir en entier",
-    "ultimoAviso": "Dernière annonce"
+    "ultimoAviso": "Dernière annonce",
+    "fueraRecinto": "Hors du site",
+    "antelacion": "se présenter {minutos} min avant"
   },
   "horarios": {
     "titulo": "Horaires",
@@ -81,7 +83,12 @@
     "total": "Total",
     "categoria": "Catégorie",
     "sinResultados": "Pas encore de résultats dans cette discipline",
-    "todasCategorias": "Toutes les catégories"
+    "todasCategorias": "Toutes les catégories",
+    "individual": "Individuel",
+    "porEquipos": "Par équipes",
+    "equiposAyuda": "Chaque pays additionne ses {n} meilleurs résultats individuels.",
+    "cuentan": "Comptent",
+    "equipoIncompleto": "équipe incomplète"
   },
   "mas": {
     "titulo": "Plus",
@@ -429,5 +436,34 @@
     "encuentro": "Point de rencontre",
     "hora": "Heure",
     "pasada": "Terminée"
+  },
+  "participante": {
+    "titulo": "Fiche du participant",
+    "noExiste": "Ce participant n'est pas dans la liste",
+    "horarios": "Mes horaires",
+    "resultados": "Mes résultats",
+    "encuentros": "Points de rendez-vous",
+    "ubicaciones": "Lieux utiles",
+    "fase": "Phase",
+    "estimada": "estimée",
+    "sinSalidas": "Pas encore de tirage publié",
+    "presentarse": "Présente-toi à {hora} ({minutos} min avant)",
+    "ubicacionPendiente": "Lieu à publier",
+    "puestoGeneral": "Classement général (sur {n})",
+    "puestoEquipo": "Équipe {pais}",
+    "verFicha": "Voir la fiche",
+    "esTuyo": "C'est toi ? Connecte-toi avec l'e-mail donné à l'organisation pour ajouter ta photo.",
+    "sinCuenta": "Ce participant n'a pas encore de compte : l'organisation ou le chef d'équipe peuvent ajouter son e-mail."
+  },
+  "mi": {
+    "titulo": "Mon profil",
+    "ayudaEntrar": "Connecte-toi avec l'e-mail de ton inscription. Tu recevras un lien et un code à six chiffres ; pas de mot de passe.",
+    "misBinomios": "Mes binômes",
+    "sinBinomios": "Aucun binôme avec cet e-mail. Si tu participes, demande à ton chef d'équipe ou à l'organisation de l'ajouter à ta fiche.",
+    "miEquipo": "Mon équipe · {pais}",
+    "adminAyuda": "En tant qu'administrateur, tu peux changer la photo de n'importe quel participant depuis sa fiche.",
+    "cambiarFoto": "Changer la photo",
+    "subiendo": "Envoi de la photo…",
+    "fotoSubida": "Photo enregistrée"
   }
 }

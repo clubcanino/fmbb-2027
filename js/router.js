@@ -1,5 +1,5 @@
 // Navegación por #/seccion/parametros. Sección desconocida o vacía → Ahora.
-export const SECCIONES = ["ahora", "horarios", "equipos", "resultados", "mas", "admin", "pista", "agenda", "oficina", "premiaciones", "viajes", "ayuntamiento", "alojamiento", "salud", "patrocinadores"];
+export const SECCIONES = ["ahora", "horarios", "equipos", "resultados", "mas", "admin", "pista", "agenda", "oficina", "premiaciones", "viajes", "ayuntamiento", "alojamiento", "salud", "patrocinadores", "participante", "mi"];
 
 function partes(hash) {
   return String(hash || "").replace(/^#\/?/, "").split("/").filter(Boolean);

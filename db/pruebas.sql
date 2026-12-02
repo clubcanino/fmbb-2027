@@ -8,7 +8,8 @@ values
   ('11111111-1111-1111-1111-111111111111', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'prueba-admin@example.org', '', now(), '{"provider":"email","providers":["email"]}', '{}', now(), now()),
   ('22222222-2222-2222-2222-222222222222', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'prueba-jefe-fr@example.org', '', now(), '{"provider":"email","providers":["email"]}', '{}', now(), now()),
   ('33333333-3333-3333-3333-333333333333', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'prueba-sin-perfil@example.org', '', now(), '{"provider":"email","providers":["email"]}', '{}', now(), now()),
-  ('44444444-4444-4444-4444-444444444444', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'prueba-operador@example.org', '', now(), '{"provider":"email","providers":["email"]}', '{}', now(), now());
+  ('44444444-4444-4444-4444-444444444444', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'prueba-operador@example.org', '', now(), '{"provider":"email","providers":["email"]}', '{}', now(), now()),
+  ('55555555-5555-5555-5555-555555555555', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'prueba-participante@example.org', '', now(), '{"provider":"email","providers":["email"]}', '{}', now(), now());
 
 insert into perfil (user_id, correo, rol, aceptado) values ('11111111-1111-1111-1111-111111111111', 'prueba-admin@example.org', 'admin', true);
 insert into perfil (user_id, correo, rol, pais, aceptado) values ('22222222-2222-2222-2222-222222222222', 'prueba-jefe-fr@example.org', 'jefe_equipo', 'FR', true);
@@ -22,14 +23,18 @@ begin
   perform set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
   perform set_config('role', 'authenticated', true);
   r := importar('nacionales-2027', '{"binomios":[
-      {"disciplinaId":"igp","dorsal":901,"pais":"ES","guia":"Prueba ES","perro":"Perro ES"},
+      {"disciplinaId":"igp","dorsal":901,"pais":"ES","guia":"Prueba ES","perro":"Perro ES","correo":"Prueba-Participante@example.org"},
       {"disciplinaId":"igp","dorsal":902,"pais":"FR","guia":"Prueba FR","perro":"Perro FR"}],
     "salidas":[
       {"disciplinaId":"igp","dorsal":901,"fase":"B","dia":"2027-02-20","campoId":"estadio","orden":901,"horaPrevista":"17:00"},
       {"disciplinaId":"igp","dorsal":902,"fase":"B","dia":"2027-02-20","campoId":"estadio","orden":902,"horaPrevista":"17:20"}]}'::jsonb);
   if (r->>'creados')::int <> 4 then raise exception 'importar debía crear 4, creó %', r; end if;
   r := importar('nacionales-2027', '{"binomios":[{"disciplinaId":"igp","dorsal":901,"pais":"ES","guia":"Prueba ES","perro":"Perro ES"}],"salidas":[]}'::jsonb);
-  if (r->>'iguales')::int <> 1 then raise exception 'volver a importar lo mismo debía dar 1 igual: %', r; end if;
+  if (r->>'iguales')::int <> 1 then raise exception 'volver a importar lo mismo (sin columna de correo) debía dar 1 igual: %', r; end if;
+  if (select correo from binomio where disciplina_id = 'igp' and dorsal = 901) <> 'prueba-participante@example.org' then raise exception 'el correo no se guardó en minúsculas o se borró al reimportar sin correo'; end if;
+  r := datos_campeonato('nacionales-2027');
+  if r::text like '%prueba-participante@example.org%' then raise exception 'datos_campeonato publica correos'; end if;
+  if (select x->>'conCuenta' from jsonb_array_elements(r->'binomios') x where (x->>'dorsal')::int = 901) <> 'true' then raise exception 'datos_campeonato no marca conCuenta'; end if;
   select id into b_es from binomio where disciplina_id = 'igp' and dorsal = 901;
   select id into b_fr from binomio where disciplina_id = 'igp' and dorsal = 902;
   select id into s1 from salida where binomio_id = b_es;
@@ -65,9 +70,34 @@ begin
   exception when others then fallo := true; end;
   if not fallo then raise exception 'un jefe de equipo pudo importar'; end if;
 
+  -- 5. Participante (sin perfil, mismo correo que el binomio 901): foto de su binomio sí, de otro no; un jefe, la de su país
+  perform set_config('request.jwt.claims', '{"sub":"55555555-5555-5555-5555-555555555555","role":"authenticated"}', true);
+  if not puede_editar_binomio(b_es) then raise exception 'el participante no puede editar su propio binomio'; end if;
+  if puede_editar_binomio(b_fr) then raise exception 'el participante puede editar un binomio ajeno'; end if;
+  if jsonb_array_length(mis_binomios()->'propios') <> 1 then raise exception 'mis_binomios no devuelve el binomio del participante: %', mis_binomios(); end if;
+  perform poner_foto(b_es, 'https://example.org/foto.jpg');
+  if (select foto_url from binomio where id = b_es) <> 'https://example.org/foto.jpg' then raise exception 'poner_foto no guardó la foto'; end if;
+  fallo := false;
+  begin
+    perform poner_foto(b_fr, 'https://example.org/foto.jpg');
+  exception when others then fallo := true; end;
+  if not fallo then raise exception 'el participante pudo poner la foto de otro'; end if;
+  fallo := false;
+  begin
+    perform poner_foto(b_es, 'http://inseguro.example.org/foto.jpg');
+  exception when others then fallo := true; end;
+  if not fallo then raise exception 'se aceptó una foto sin https'; end if;
+  if binomio_de_foto('binomios/' || b_es || '.jpg') <> b_es or binomio_de_foto('otra/cosa.jpg') is not null then raise exception 'binomio_de_foto no saca el id de la ruta'; end if;
+  perform set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated"}', true);
+  if not puede_editar_binomio(b_fr) or puede_editar_binomio(b_es) then raise exception 'el jefe de FR debía poder con FR y no con ES'; end if;
+  if not exists (select 1 from jsonb_array_elements(mis_binomios()->'equipo') x where (x->>'id')::uuid = b_fr) then raise exception 'mis_binomios no devuelve el equipo del jefe'; end if;
+  if exists (select 1 from jsonb_array_elements(mis_binomios()->'equipo') x where (x->>'id')::uuid = b_es) then raise exception 'mis_binomios da al jefe de FR un binomio de ES'; end if;
+  perform poner_foto(b_fr, null);
+
   -- 4. Usuario sin perfil: no puede nada
   perform set_config('request.jwt.claims', '{"sub":"33333333-3333-3333-3333-333333333333","role":"authenticated"}', true);
   if tiene_perfil() or (mi_perfil()).id is not null then raise exception 'mi_perfil devolvió algo para un usuario sin perfil'; end if;
+  if puede_editar_binomio(b_es) or puede_editar_binomio(b_fr) then raise exception 'un usuario sin perfil ni correo de participante puede editar binomios'; end if;
   fallo := false;
   begin
     perform aplicar_accion(jsonb_build_object('id', gen_random_uuid(), 'campeonatoId', 'nacionales-2027', 'disciplinaId', 'igp', 'salidaId', s1, 'tipo', 'entra'));

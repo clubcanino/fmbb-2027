@@ -44,7 +44,9 @@
     "zoomAmpliar": "Zoom in",
     "zoomReducir": "Zoom out",
     "zoomEntero": "Whole map",
-    "ultimoAviso": "Latest notice"
+    "ultimoAviso": "Latest notice",
+    "fueraRecinto": "Off-site",
+    "antelacion": "report {minutos} min before"
   },
   "horarios": {
     "titulo": "Schedule",
@@ -81,7 +83,12 @@
     "total": "Total",
     "categoria": "Category",
     "sinResultados": "No results yet in this discipline",
-    "todasCategorias": "All categories"
+    "todasCategorias": "All categories",
+    "individual": "Individual",
+    "porEquipos": "Teams",
+    "equiposAyuda": "Each country adds up its {n} best individual results.",
+    "cuentan": "Counting",
+    "equipoIncompleto": "incomplete team"
   },
   "mas": {
     "titulo": "More",
@@ -429,5 +436,34 @@
     "encuentro": "Meeting point",
     "hora": "Time",
     "pasada": "Already held"
+  },
+  "participante": {
+    "titulo": "Competitor profile",
+    "noExiste": "This competitor is not on the list",
+    "horarios": "My schedule",
+    "resultados": "My results",
+    "encuentros": "Meeting points",
+    "ubicaciones": "Places of interest",
+    "fase": "Phase",
+    "estimada": "estimated",
+    "sinSalidas": "No draw published yet",
+    "presentarse": "Report at {hora} ({minutos} min before)",
+    "ubicacionPendiente": "Location to be published",
+    "puestoGeneral": "Overall place (of {n})",
+    "puestoEquipo": "Team {pais}",
+    "verFicha": "View profile",
+    "esTuyo": "Is this you? Sign in with the email you gave the organisers to upload your photo.",
+    "sinCuenta": "This competitor has no account yet: the organisers or the team leader can add their email."
+  },
+  "mi": {
+    "titulo": "My profile",
+    "ayudaEntrar": "Sign in with the email you used to enter. You'll get a link and a six-digit code; no password needed.",
+    "misBinomios": "My teams",
+    "sinBinomios": "No team matches this email. If you're competing, ask your team leader or the organisers to add it to your entry.",
+    "miEquipo": "My team · {pais}",
+    "adminAyuda": "As administrator you can change any competitor's photo from their profile.",
+    "cambiarFoto": "Change photo",
+    "subiendo": "Uploading photo…",
+    "fotoSubida": "Photo saved"
   }
 }

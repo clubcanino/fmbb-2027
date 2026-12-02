@@ -27,6 +27,11 @@ create table if not exists campo (
   lng double precision,
   primary key (campeonato_id, id)
 );
+-- Campos fuera del recinto (p. ej. los campos de rastro de la fase A de IGP): sin burbuja en el plano; el participante
+-- recibe ubicación y hora, y debe presentarse con antelación (minutos).
+alter table campo add column if not exists fuera boolean not null default false;
+alter table campo add column if not exists antelacion_min int not null default 0 check (antelacion_min between 0 and 240);
+alter table campo add column if not exists direccion jsonb;
 
 create table if not exists disciplina (
   campeonato_id text not null references campeonato(id),
@@ -39,6 +44,8 @@ create table if not exists disciplina (
   primary key (campeonato_id, id),
   foreign key (campeonato_id, campo_id) references campo(campeonato_id, id)
 );
+-- Clasificación por equipos: cuántos resultados individuales (los mejores) suman por país
+alter table disciplina add column if not exists equipo_cuentan int not null default 3 check (equipo_cuentan between 1 and 10);
 
 create table if not exists binomio (
   id uuid primary key default gen_random_uuid(),
@@ -57,6 +64,10 @@ create table if not exists binomio (
   unique (campeonato_id, disciplina_id, dorsal),
   foreign key (campeonato_id, disciplina_id) references disciplina(campeonato_id, id)
 );
+-- Correo del guía (viene del Excel, opcional): con él, el participante entra en la app con su correo y gestiona su perfil.
+-- Nunca sale en los datos públicos (datos_campeonato solo dice si tiene cuenta).
+alter table binomio add column if not exists correo text check (correo is null or correo ~ '^[^\s@]+@[^\s@]+\.[^\s@]{2,}$');
+create index if not exists binomio_correo on binomio (lower(correo));
 
 create table if not exists salida (
   id uuid primary key default gen_random_uuid(),

@@ -3,6 +3,8 @@
 import { normalizarCabecera } from "./leer.js";
 
 const CAMPOS_BINOMIO = ["pais", "categoria", "guia", "perro", "variedad"];
+// El correo no sale en los datos públicos (solo «conCuenta»): un correo del Excel cuenta como cambio si el binomio no tenía cuenta
+// o si el correo conocido es otro; si ya tenía cuenta, se manda igualmente y la base de datos decide.
 const CAMPOS_SALIDA = ["campoId", "orden", "horaPrevista", "dia"];
 
 const claveBinomio = (b) => `${b.disciplinaId}#${b.dorsal}`;
@@ -43,11 +45,12 @@ export function revisar(excel, d) {
     vistos.set(clave, p.fila);
     categoriaExcel.set(clave, p.categoria ?? null);
     const actual = binomiosActuales.get(clave);
-    const despues = { disciplinaId: p.disciplinaId, dorsal: p.dorsal, pais: p.pais, categoria: p.categoria ?? null, guia: p.guia, perro: p.perro, variedad: p.variedad ?? null };
+    const despues = { disciplinaId: p.disciplinaId, dorsal: p.dorsal, pais: p.pais, categoria: p.categoria ?? null, guia: p.guia, perro: p.perro, variedad: p.variedad ?? null, correo: p.correo ?? null };
     if (!actual) { binomios.crear.push({ fila: p.fila, despues }); continue; }
     const campos = diferencias(actual, despues, CAMPOS_BINOMIO);
+    if (p.correo && !actual.conCuenta && actual.correo !== p.correo) campos.push("correo");
     if (campos.length) binomios.cambiar.push({ fila: p.fila, antes: actual, despues: { ...actual, ...despues }, campos });
-    else binomios.igual.push({ fila: p.fila, antes: actual });
+    else binomios.igual.push({ fila: p.fila, antes: actual, correo: p.correo ?? null });
   }
 
   // Salidas
@@ -118,10 +121,12 @@ export function aplicarPlan(plan, d) {
 
 /** Lo que se manda a Supabase (función importar): solo binomios y salidas que se crean o cambian. */
 export function planAJson(plan) {
-  const binomio = (x) => ({ disciplinaId: x.disciplinaId, dorsal: x.dorsal, pais: x.pais, guia: x.guia, perro: x.perro, variedad: x.variedad ?? null, categoria: x.categoria ?? null });
+  const binomio = (x) => ({ disciplinaId: x.disciplinaId, dorsal: x.dorsal, pais: x.pais, guia: x.guia, perro: x.perro, variedad: x.variedad ?? null, categoria: x.categoria ?? null, correo: x.correo ?? null });
   const salida = (x) => ({ disciplinaId: x.disciplinaId, dorsal: x.dorsal, fase: x.fase, dia: x.dia, campoId: x.campoId, orden: x.orden, horaPrevista: x.horaPrevista });
   return {
-    binomios: [...plan.binomios.crear, ...plan.binomios.cambiar].map((c) => binomio(c.despues)),
+    binomios: [...plan.binomios.crear, ...plan.binomios.cambiar].map((c) => binomio(c.despues))
+      // Iguales con correo en el Excel: se mandan para que la base de datos actualice el correo si fuera otro
+      .concat(plan.binomios.igual.filter((c) => c.correo).map((c) => binomio({ ...c.antes, correo: c.correo }))),
     salidas: [...plan.salidas.crear, ...plan.salidas.cambiar].map((c) => salida({ ...c.despues, dorsal: c.despues.dorsal })),
   };
 }

@@ -44,7 +44,9 @@
     "zoomAmpliar": "Ampliar",
     "zoomReducir": "Reducir",
     "zoomEntero": "Ver entero",
-    "ultimoAviso": "Último aviso"
+    "ultimoAviso": "Último aviso",
+    "fueraRecinto": "Fuera del recinto",
+    "antelacion": "presentarse {minutos} min antes"
   },
   "horarios": {
     "titulo": "Horarios",
@@ -81,7 +83,12 @@
     "total": "Total",
     "categoria": "Categoría",
     "sinResultados": "Todavía no hay resultados en esta disciplina",
-    "todasCategorias": "Todas las categorías"
+    "todasCategorias": "Todas las categorías",
+    "individual": "Individual",
+    "porEquipos": "Por equipos",
+    "equiposAyuda": "Cada país suma sus {n} mejores resultados individuales.",
+    "cuentan": "Cuentan",
+    "equipoIncompleto": "equipo incompleto"
   },
   "mas": {
     "titulo": "Más",
@@ -429,5 +436,34 @@
     "encuentro": "Punto de encuentro",
     "hora": "Hora",
     "pasada": "Celebrada"
+  },
+  "participante": {
+    "titulo": "Ficha del participante",
+    "noExiste": "Este participante no está en la lista",
+    "horarios": "Mis horarios",
+    "resultados": "Mis resultados",
+    "encuentros": "Puntos de encuentro",
+    "ubicaciones": "Ubicaciones de interés",
+    "fase": "Fase",
+    "estimada": "estimada",
+    "sinSalidas": "Todavía no hay sorteo publicado",
+    "presentarse": "Preséntate a las {hora} ({minutos} min antes)",
+    "ubicacionPendiente": "Ubicación pendiente de publicar",
+    "puestoGeneral": "Puesto general (de {n})",
+    "puestoEquipo": "Equipo de {pais}",
+    "verFicha": "Ver ficha",
+    "esTuyo": "¿Eres este participante? Entra con el correo que diste a la organización para subir tu foto.",
+    "sinCuenta": "Este participante aún no tiene cuenta: la organización o el jefe de equipo pueden añadir su correo."
+  },
+  "mi": {
+    "titulo": "Mi perfil",
+    "ayudaEntrar": "Entra con el correo que diste en la inscripción. Recibirás un enlace y un código de seis cifras; no hace falta contraseña.",
+    "misBinomios": "Mis binomios",
+    "sinBinomios": "No hay ningún binomio con este correo. Si eres participante, pide a tu jefe de equipo o a la organización que lo añadan a tu ficha.",
+    "miEquipo": "Mi equipo · {pais}",
+    "adminAyuda": "Como administrador puedes cambiar la foto de cualquier participante desde su ficha.",
+    "cambiarFoto": "Cambiar foto",
+    "subiendo": "Subiendo la foto…",
+    "fotoSubida": "Foto guardada"
   }
 }

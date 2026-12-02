@@ -51,3 +51,30 @@ test("en Agility (penalización) gana el total más bajo", () => {
   const c = clasificar("igp", null, d);
   assert.deepEqual(c.map((x) => [x.puesto, x.binomio.id, x.total]), [[1, "b1", 280], [1, "b3", 280], [3, "b2", 295]]);
 });
+
+test("clasificación por equipos: suma de los mejores N de cada país; los equipos incompletos van detrás", async () => {
+  const { clasificarEquipos } = await import("../js/clasificacion.js");
+  const d = datos();
+  d.disciplinas[0].equipoCuentan = 2;
+  d.binomios.push(
+    { id: "b4", disciplinaId: "igp", dorsal: 4, pais: "ES", guia: "G4", perro: "P4", categoria: "IGP 3" },
+    { id: "b5", disciplinaId: "igp", dorsal: 5, pais: "ES", guia: "G5", perro: "P5", categoria: "IGP 3" },
+    { id: "b6", disciplinaId: "igp", dorsal: 6, pais: "FR", guia: "G6", perro: "P6", categoria: "IGP 3" },
+  );
+  d.salidas.push({ id: "s4", disciplinaId: "igp", binomioId: "b4" }, { id: "s5", disciplinaId: "igp", binomioId: "b5" }, { id: "s6", disciplinaId: "igp", binomioId: "b6" });
+  d.calificaciones.push({ salidaId: "s4", total: 250 }, { salidaId: "s5", total: 290 }, { salidaId: "s6", total: 200 });
+  const e = clasificarEquipos("igp", null, d);
+  // ES: mejores 2 de (280, 250, 290) = 570 · FR: 295 + 200 = 495 · DE: solo 1 (280) → incompleto, al final
+  assert.deepEqual(e.map((x) => [x.puesto, x.pais, x.total, x.completo]), [[1, "ES", 570, true], [2, "FR", 495, true], [3, "DE", 280, false]]);
+  assert.deepEqual(e[0].cuentan.map((f) => f.binomio.id), ["b5", "b1"]);
+});
+
+test("por equipos en Agility gana la menor penalización y por defecto cuentan 3", async () => {
+  const { clasificarEquipos } = await import("../js/clasificacion.js");
+  const d = { disciplinas: [{ id: "ag", tipo: "Agility", categorias: [] }],
+    binomios: [1, 2, 3, 4, 5, 6].map((n) => ({ id: `b${n}`, disciplinaId: "ag", dorsal: n, pais: n <= 3 ? "ES" : "FR" })),
+    salidas: [1, 2, 3, 4, 5, 6].map((n) => ({ id: `s${n}`, disciplinaId: "ag", binomioId: `b${n}` })),
+    calificaciones: [{ salidaId: "s1", total: 5 }, { salidaId: "s2", total: 10 }, { salidaId: "s3", total: 0 }, { salidaId: "s4", total: 0 }, { salidaId: "s5", total: 0 }, { salidaId: "s6", total: 20 }] };
+  const e = clasificarEquipos("ag", null, d);
+  assert.deepEqual(e.map((x) => [x.puesto, x.pais, x.total]), [[1, "ES", 15], [2, "FR", 20]]);
+});
