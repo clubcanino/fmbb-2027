@@ -6,12 +6,10 @@ let cache = null;
 async function cargar() { if (cache) return cache; try { const r = await fetch("datos/patrocinadores.json", { cache: "no-cache" }); cache = r.ok ? await r.json() : { niveles: [] }; } catch { cache = { niveles: [] }; } return cache; }
 
 export function tarjetaPatrocinador(s, ctx, grande = false) {
-  const nombresDisc = (s.disciplinas || []).map((d) => ctx.datos.disciplinas.find((x) => x.id === d)?.nombre || d);
   const dentro = [
     s.logo ? el("img", { src: s.logo, alt: s.nombre, loading: "lazy", style: { width: grande ? "220px" : "140px", height: grande ? "110px" : "70px", objectFit: "contain" } })
            : el("span", { class: "nombre", style: { fontSize: grande ? "1.4rem" : "1.05rem" } }, s.nombre),
     s.logo ? el("span", { class: "nombre" }, s.nombre) : el("span", { class: "secundario-texto" }, t("patrocinadores.sinLogo")),
-    nombresDisc.length ? el("span", { class: "secundario-texto" }, t("patrocinadores.porDisciplina"), " ", nombresDisc.join(", "), s.nota ? ` · ${s.nota}` : "") : s.nota ? el("span", { class: "secundario-texto" }, s.nota) : null,
   ];
   return s.web ? el("a", { class: "expositor patrocinador", href: s.web, target: "_blank", rel: "noopener" }, ...dentro) : el("div", { class: "expositor patrocinador" }, ...dentro);
 }
