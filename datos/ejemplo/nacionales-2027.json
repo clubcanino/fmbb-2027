@@ -2025,7 +2025,16 @@
   {
    "id": "p4",
    "tipo": "hotel",
-   "nombre": "Hotel",
+   "nombre": "Hotel Bahía Sur (entrada)",
+   "x": 20.2,
+   "y": 39,
+   "lat": 36.467733,
+   "lng": -6.208678
+  },
+  {
+   "id": "p9",
+   "tipo": "apartamentos",
+   "nombre": "Apartamentos turísticos Bahía Sur",
    "x": 34,
    "y": 38,
    "lat": 36.468506,

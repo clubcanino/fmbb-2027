@@ -113,7 +113,7 @@ function seccionUbicaciones(b, datos) {
   const items = [];
   if (miCampo) items.push({ icono: "🏟️", nombre: `${miCampo.nombre}${disc && disc.nombre !== miCampo.nombre ? " · " + disc.nombre : ""}`, href: `#/ahora/${miCampo.id}`, lat: miCampo.lat, lng: miCampo.lng });
   for (const c of datos.campos.filter((c) => c.fuera)) items.push({ icono: "📍", nombre: c.nombre, lat: c.lat, lng: c.lng, direccion: c.direccion });
-  const interes = { village: "#/oficina", premiaciones: "#/premiaciones", hotel: null, aparcamiento: null, caravanas: null, feria: "#/mas/feria", canicross: null, arco: null };
+  const interes = { village: "#/oficina", premiaciones: "#/premiaciones", hotel: "#/alojamiento", apartamentos: "#/alojamiento", aparcamiento: null, caravanas: null, feria: "#/mas/feria", canicross: null, arco: null };
   for (const p of datos.puntos || []) if (p.tipo in interes) items.push({ icono: ICONO_SERVICIO[p.tipo] || "•", nombre: p.tipo === "village" ? t("oficina.titulo") : t(`servicio.${p.tipo}`), href: interes[p.tipo], lat: p.lat, lng: p.lng });
   return el("div", { class: "tarjeta" }, items.map((i) => el("div", { class: "fila" },
     el("span", { class: "servicio" }, i.icono),

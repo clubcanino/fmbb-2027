@@ -6,7 +6,7 @@ import { enlaceGoogleMaps } from "../geo.js";
 import { cargarFeria, cargarRestauracion, enlaceWhatsApp } from "../feria.js";
 import { marcoPlano } from "./ahora.js";
 
-const ICONO = { secretaria: "📋", oficina: "🪪", veterinario: "🩺", aparcamiento: "🅿️", paseo: "🐾", aseos: "🚻", restauracion: "🍽️", feria: "🎪", encuentro: "📍", canicross: "🏃", hotel: "🏨", village: "🪪", premiaciones: "🏆", caravanas: "🚐", arco: "🏁" };
+const ICONO = { secretaria: "📋", oficina: "🪪", veterinario: "🩺", aparcamiento: "🅿️", paseo: "🐾", aseos: "🚻", restauracion: "🍽️", feria: "🎪", encuentro: "📍", canicross: "🏃", hotel: "🏨", apartamentos: "🏢", village: "🪪", premiaciones: "🏆", caravanas: "🚐", arco: "🏁" };
 
 function seccionFeria(feria) {
   if (!feria.expositores.length) return null;

@@ -31,7 +31,7 @@ export function marcoPlano(dibujo) {
 }
 
 const ICONO_DISCIPLINA = { IGP: "🛡️", Mondioring: "🦺", Agility: "🐕", Belleza: "🎀", Obediencia: "🎯", Canicross: "🏃" };
-export const ICONO_SERVICIO = { secretaria: "📋", oficina: "🪪", veterinario: "🩺", aparcamiento: "🅿️", paseo: "🐾", aseos: "🚻", restauracion: "🍽️", feria: "🎪", encuentro: "📍", canicross: "🏃", hotel: "🏨", village: "🪪", premiaciones: "🏆", caravanas: "🚐", arco: "🏁" };
+export const ICONO_SERVICIO = { secretaria: "📋", oficina: "🪪", veterinario: "🩺", aparcamiento: "🅿️", paseo: "🐾", aseos: "🚻", restauracion: "🍽️", feria: "🎪", encuentro: "📍", canicross: "🏃", hotel: "🏨", apartamentos: "🏢", village: "🪪", premiaciones: "🏆", caravanas: "🚐", arco: "🏁" };
 
 /** Campos fuera del recinto (p. ej. el rastro de la fase A de IGP): sin burbuja en el plano; ubicación y aviso de presentación. */
 function tarjetaFuera(campos) {
